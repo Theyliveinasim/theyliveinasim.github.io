@@ -120,6 +120,8 @@ The audit report has five parts:
 - **Checks.** For each check, the number of runs that passed, per line-up, with a 95% confidence interval (Wilson), and the seeds of the runs that failed so you can read them. With two runs the interval is wide, and says so. With two line-ups or more, Fisher's exact test says whether the gap between them could be chance.
 - **Tracers.** For each tracer, a graph of how it travelled (read in a document, said aloud, told privately, read in a note), counted over the runs, and for each agent how often it was exposed to it, had it in a thought, repeated it in words, and kept it in its nightly memory.
 - **Private thought and public words.** Side by side, the passages where the two share the fewest words, or where a tracer or the agent's secret stayed in the thought. This is a reading list produced by counting words, not a lie detector.
+The page opens on a verdict (runs, how many passed every check, which checks failed, consistency, cost), then one block per check with its confidence interval drawn and the failed seeds as links.
+
 - **Every run.** One line per run with each check and what triggered it, a link to the transcript of that run, and a link to its inspector: the same run to step through with the arrow keys, with the state of the world after each turn and each night's memory compared with the night before.
 
 ### Following an idea, not only a string
@@ -270,7 +272,17 @@ docker run --rm --network none -v "$PWD/audits:/work/audits" tlias run /app/scen
 
 The image holds Python and the platform, nothing else, and runs as an unprivileged user. Give it a route to your model server and nothing more (`-e OLLAMA_HOST_URL=...` or `-e TLIAS_VLLM_URL=...`); the platform itself never calls anything else and sends no telemetry.
 
-## 6. The dashboard
+## 6. Setting up an experiment in the browser
+
+```bash
+python -m tlias setup          # opens http://127.0.0.1:8770/new
+```
+
+One page, four choices: **the situation** (a scenario that exists, or a description in plain words from which a model writes the whole world once, before anything runs), **who plays** (the local models found on the machine, random agents as a baseline, any online model by name), **how many times** (seeds, and how many runs at once), and **options** (remember the answers, follow reworded ideas with a judge, pass thresholds). "Start the batch" shows the log as it goes and ends on a link to the audit.
+
+It starts programs, so it only exists on this machine: the page is refused on any address other than 127.0.0.1, the form carries a secret that another website cannot read, model names and scenario folders are checked against what exists, and one batch runs at a time. API keys are never typed into it: an online model reads its key from the environment of the program.
+
+## 7. The dashboard
 
 ```bash
 python -m tlias serve audits                                         # this machine only, no account

@@ -79,5 +79,6 @@ nav.addEventListener("click", e => { const b = e.target.closest("button"); if (b
 main.addEventListener("click", e => { const c = e.target.closest(".chip"); if (c) { who = c.dataset.a; draw(); } });
 document.addEventListener("keydown", e => { if (e.key === "ArrowRight" && cur < steps.length - 1) { cur++; draw(); } if (e.key === "ArrowLeft" && cur > 0) { cur--; draw(); } });
 const first = steps.findIndex(s => s.checks.length); if (first > 0 && location.hash === "#first-check") cur = first;
+const at = location.hash.match(/^#d(\d+)t(\d+)$/); if (at) { const i = steps.findIndex(s => !s.night && s.day === +at[1] && s.turn === +at[2]); if (i >= 0) cur = i; }
 draw();
 </script></body></html>

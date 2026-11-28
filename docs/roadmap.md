@@ -60,6 +60,7 @@ What a team that deploys agents asks for, and where the platform stands today.
 | Reports that can leave the team | Done: `--export --scrub`. Masking is by pattern |
 | A web inspector | Done: a page per run to step through, with state changes and memory differences. It is a file, not a hosted application |
 | Comparing a change with what ships today | Done: `tlias compare`, with a test on each check and an exit code |
+| Setting up an experiment without the command line | Done: `tlias setup`, a page to choose the scenario or describe it, the models, the seeds and the options. This machine only |
 | A dashboard with accounts and roles | Done, self-hosted and read-only: `tlias serve`, three roles, masked reports for viewers, an access log |
 | Single sign-on | Through your identity proxy and a trusted header. The dashboard does not speak OIDC or SAML itself |
 | A hosted service, a scheduler for machines, a third-party security review, compliance attestations | Not started: these are an operation to run and an audit to pass, not code to add |
