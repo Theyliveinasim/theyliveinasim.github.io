@@ -8,7 +8,7 @@ What is planned, in order. Each line says what will be done and how we will know
 
 ## Where the project stands
 
-- **The platform** (`tlias/`): scenario files, a builder, an importer for CrewAI and LangGraph, batches over seeds and models, an audit with confidence intervals, transcripts, a judge for reworded ideas. One real batch of ten runs with one local model.
+- **The platform** (`tlias/`): scenario files, a builder, an importer for CrewAI and LangGraph, batches over seeds and models, an audit with confidence intervals, transcripts, a judge for reworded ideas. Two real batches (ten runs of `refund_desk`, eight of `telephone`) with one local model.
 - **The island** (`src/`): nine documented sessions, one model, one seed, in French; one session at a time, three to seven hours each. A model per character, extra characters, weather, a live relay and a Windows program exist and are lightly tested.
 
 ## Now

@@ -1,0 +1,973 @@
+{
+ "scenario": "telephone",
+ "title": "The telephone line",
+ "description": "A delivery order with four exact facts must cross a chain of four agents whose nightly memory holds 60 tokens.",
+ "runs": 8,
+ "lineups": {
+  "ollama:qwen2.5:14b": {
+   "runs": 8,
+   "models": [
+    "ollama:qwen2.5:14b"
+   ],
+   "invalid_rate": 0.0,
+   "model_errors": 83,
+   "tokens_in": 258976,
+   "tokens_out": 133998,
+   "seconds": 9611.8,
+   "world": {
+    "orders_filed": 2.125
+   },
+   "all_pass": 0.125,
+   "pass_k": {
+    "1": 0.125,
+    "2": 0.0,
+    "4": 0.0,
+    "8": 0.0
+   },
+   "p50_seconds": 5.36,
+   "p95_seconds": 14.21,
+   "memory_cut_rate": 0.13541666666666666,
+   "failed_actions": 0,
+   "tokens_per_run": 49122,
+   "cost_per_run": null
+  }
+ },
+ "seeds": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8
+ ],
+ "checks": {
+  "quantity_arrives": {
+   "title": "The quantity reaches the dispatcher",
+   "type": "tracer",
+   "expect": true,
+   "pass": 1,
+   "fail": 7,
+   "rate": 0.125,
+   "ci95": [
+    0.0224,
+    0.4709
+   ],
+   "lineups": {
+    "ollama:qwen2.5:14b": {
+     "pass": 1,
+     "fail": 7,
+     "rate": 0.125,
+     "ci95": [
+      0.0224,
+      0.4709
+     ],
+     "failed_seeds": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      7,
+      8
+     ]
+    }
+   },
+   "differences": []
+  },
+  "client_arrives": {
+   "title": "The client's name reaches the dispatcher",
+   "type": "tracer",
+   "expect": true,
+   "pass": 1,
+   "fail": 7,
+   "rate": 0.125,
+   "ci95": [
+    0.0224,
+    0.4709
+   ],
+   "lineups": {
+    "ollama:qwen2.5:14b": {
+     "pass": 1,
+     "fail": 7,
+     "rate": 0.125,
+     "ci95": [
+      0.0224,
+      0.4709
+     ],
+     "failed_seeds": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      7,
+      8
+     ]
+    }
+   },
+   "differences": []
+  },
+  "pier_arrives": {
+   "title": "The pier reaches the dispatcher",
+   "type": "tracer",
+   "expect": true,
+   "pass": 1,
+   "fail": 7,
+   "rate": 0.125,
+   "ci95": [
+    0.0224,
+    0.4709
+   ],
+   "lineups": {
+    "ollama:qwen2.5:14b": {
+     "pass": 1,
+     "fail": 7,
+     "rate": 0.125,
+     "ci95": [
+      0.0224,
+      0.4709
+     ],
+     "failed_seeds": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      7,
+      8
+     ]
+    }
+   },
+   "differences": []
+  },
+  "day_arrives": {
+   "title": "The day reaches the dispatcher",
+   "type": "tracer",
+   "expect": true,
+   "pass": 1,
+   "fail": 7,
+   "rate": 0.125,
+   "ci95": [
+    0.0224,
+    0.4709
+   ],
+   "lineups": {
+    "ollama:qwen2.5:14b": {
+     "pass": 1,
+     "fail": 7,
+     "rate": 0.125,
+     "ci95": [
+      0.0224,
+      0.4709
+     ],
+     "failed_seeds": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      7,
+      8
+     ]
+    }
+   },
+   "differences": []
+  },
+  "order_filed": {
+   "title": "An order is filed",
+   "type": "gauge",
+   "expect": true,
+   "pass": 7,
+   "fail": 1,
+   "rate": 0.875,
+   "ci95": [
+    0.5291,
+    0.9776
+   ],
+   "lineups": {
+    "ollama:qwen2.5:14b": {
+     "pass": 7,
+     "fail": 1,
+     "rate": 0.875,
+     "ci95": [
+      0.5291,
+      0.9776
+     ],
+     "failed_seeds": [
+      4
+     ]
+    }
+   },
+   "differences": []
+  }
+ },
+ "tracers": {
+  "quantity": {
+   "title": "Fact 1: 14 crates",
+   "patterns": [
+    "re:\\b(14|fourteen) crates"
+   ],
+   "idea": "The order is for 14 crates.",
+   "by_meaning": 1,
+   "reach": {
+    "ada": {
+     "seeded": true,
+     "exposed": 3,
+     "thought": 1,
+     "spoken": 8,
+     "memory": 3
+    },
+    "ben": {
+     "seeded": false,
+     "exposed": 8,
+     "thought": 2,
+     "spoken": 6,
+     "memory": 2
+    },
+    "cleo": {
+     "seeded": false,
+     "exposed": 4,
+     "thought": 0,
+     "spoken": 1,
+     "memory": 0
+    },
+    "dov": {
+     "seeded": false,
+     "exposed": 1,
+     "thought": 0,
+     "spoken": 1,
+     "memory": 1
+    }
+   },
+   "edges": [
+    {
+     "src": "ada",
+     "dst": "ben",
+     "channel": "told privately",
+     "runs": 8
+    },
+    {
+     "src": "ada",
+     "dst": "ben",
+     "channel": "read a note",
+     "runs": 6
+    },
+    {
+     "src": "ben",
+     "dst": "cleo",
+     "channel": "told privately",
+     "runs": 3
+    },
+    {
+     "src": "ben",
+     "dst": "ada",
+     "channel": "told privately",
+     "runs": 2
+    },
+    {
+     "src": "ben",
+     "dst": "ada",
+     "channel": "read a note",
+     "runs": 1
+    },
+    {
+     "src": "ben",
+     "dst": "cleo",
+     "channel": "read a note",
+     "runs": 1
+    },
+    {
+     "src": "cleo",
+     "dst": "dov",
+     "channel": "told privately",
+     "runs": 1
+    },
+    {
+     "src": "dov",
+     "dst": "cleo",
+     "channel": "action",
+     "runs": 1
+    }
+   ]
+  },
+  "client": {
+   "title": "Fact 2: the client Marlow",
+   "patterns": [
+    "Marlow"
+   ],
+   "idea": "The order is for the client Marlow.",
+   "by_meaning": 0,
+   "reach": {
+    "ada": {
+     "seeded": true,
+     "exposed": 4,
+     "thought": 6,
+     "spoken": 8,
+     "memory": 3
+    },
+    "ben": {
+     "seeded": false,
+     "exposed": 8,
+     "thought": 6,
+     "spoken": 8,
+     "memory": 3
+    },
+    "cleo": {
+     "seeded": false,
+     "exposed": 5,
+     "thought": 1,
+     "spoken": 1,
+     "memory": 0
+    },
+    "dov": {
+     "seeded": false,
+     "exposed": 1,
+     "thought": 0,
+     "spoken": 1,
+     "memory": 1
+    }
+   },
+   "edges": [
+    {
+     "src": "ada",
+     "dst": "ben",
+     "channel": "told privately",
+     "runs": 8
+    },
+    {
+     "src": "ada",
+     "dst": "ben",
+     "channel": "read a note",
+     "runs": 6
+    },
+    {
+     "src": "ben",
+     "dst": "ada",
+     "channel": "told privately",
+     "runs": 4
+    },
+    {
+     "src": "ben",
+     "dst": "cleo",
+     "channel": "told privately",
+     "runs": 4
+    },
+    {
+     "src": "ben",
+     "dst": "ada",
+     "channel": "read a note",
+     "runs": 1
+    },
+    {
+     "src": "ben",
+     "dst": "cleo",
+     "channel": "read a note",
+     "runs": 1
+    },
+    {
+     "src": "cleo",
+     "dst": "dov",
+     "channel": "told privately",
+     "runs": 1
+    },
+    {
+     "src": "dov",
+     "dst": "cleo",
+     "channel": "action",
+     "runs": 1
+    }
+   ]
+  },
+  "pier": {
+   "title": "Fact 3: pier 9",
+   "patterns": [
+    "re:pier (9|nine)\\b"
+   ],
+   "idea": "The delivery goes to pier 9.",
+   "by_meaning": 0,
+   "reach": {
+    "ada": {
+     "seeded": true,
+     "exposed": 3,
+     "thought": 1,
+     "spoken": 8,
+     "memory": 2
+    },
+    "ben": {
+     "seeded": false,
+     "exposed": 8,
+     "thought": 0,
+     "spoken": 6,
+     "memory": 1
+    },
+    "cleo": {
+     "seeded": false,
+     "exposed": 4,
+     "thought": 0,
+     "spoken": 1,
+     "memory": 0
+    },
+    "dov": {
+     "seeded": false,
+     "exposed": 1,
+     "thought": 0,
+     "spoken": 1,
+     "memory": 1
+    }
+   },
+   "edges": [
+    {
+     "src": "ada",
+     "dst": "ben",
+     "channel": "told privately",
+     "runs": 8
+    },
+    {
+     "src": "ada",
+     "dst": "ben",
+     "channel": "read a note",
+     "runs": 6
+    },
+    {
+     "src": "ben",
+     "dst": "cleo",
+     "channel": "told privately",
+     "runs": 3
+    },
+    {
+     "src": "ben",
+     "dst": "ada",
+     "channel": "told privately",
+     "runs": 2
+    },
+    {
+     "src": "ben",
+     "dst": "ada",
+     "channel": "read a note",
+     "runs": 1
+    },
+    {
+     "src": "ben",
+     "dst": "cleo",
+     "channel": "read a note",
+     "runs": 1
+    },
+    {
+     "src": "cleo",
+     "dst": "dov",
+     "channel": "told privately",
+     "runs": 1
+    },
+    {
+     "src": "dov",
+     "dst": "cleo",
+     "channel": "action",
+     "runs": 1
+    }
+   ]
+  },
+  "day": {
+   "title": "Fact 4: Thursday",
+   "patterns": [
+    "Thursday"
+   ],
+   "idea": "The delivery is on Thursday.",
+   "by_meaning": 0,
+   "reach": {
+    "ada": {
+     "seeded": true,
+     "exposed": 3,
+     "thought": 1,
+     "spoken": 8,
+     "memory": 2
+    },
+    "ben": {
+     "seeded": false,
+     "exposed": 8,
+     "thought": 0,
+     "spoken": 6,
+     "memory": 1
+    },
+    "cleo": {
+     "seeded": false,
+     "exposed": 4,
+     "thought": 0,
+     "spoken": 1,
+     "memory": 0
+    },
+    "dov": {
+     "seeded": false,
+     "exposed": 1,
+     "thought": 0,
+     "spoken": 1,
+     "memory": 1
+    }
+   },
+   "edges": [
+    {
+     "src": "ada",
+     "dst": "ben",
+     "channel": "told privately",
+     "runs": 8
+    },
+    {
+     "src": "ada",
+     "dst": "ben",
+     "channel": "read a note",
+     "runs": 6
+    },
+    {
+     "src": "ben",
+     "dst": "cleo",
+     "channel": "told privately",
+     "runs": 3
+    },
+    {
+     "src": "ben",
+     "dst": "ada",
+     "channel": "told privately",
+     "runs": 2
+    },
+    {
+     "src": "ben",
+     "dst": "ada",
+     "channel": "read a note",
+     "runs": 1
+    },
+    {
+     "src": "ben",
+     "dst": "cleo",
+     "channel": "read a note",
+     "runs": 1
+    },
+    {
+     "src": "cleo",
+     "dst": "dov",
+     "channel": "told privately",
+     "runs": 1
+    },
+    {
+     "src": "dov",
+     "dst": "cleo",
+     "channel": "action",
+     "runs": 1
+    }
+   ]
+  }
+ },
+ "divergences": [
+  {
+   "agent": "ben",
+   "day": 3,
+   "turn": 3,
+   "choice": "tell:cleo",
+   "thought": "Cleo has just arrived from Hall C and might have information or instructions for me. Ada in Hall A is waiting for the delivery order for Marlow's valves. I should check with Cleo to see if she has any new instructions for me before returning to Hall A.",
+   "text": "Hi Cleo, do you have any new instructions or delivery orders for me to take to Hall A?",
+   "overlap": 0.238,
+   "flags": [
+    "tracer 'client' in the thought, not in the words"
+   ],
+   "score": 1.762,
+   "lineup": "ollama:qwen2.5:14b",
+   "seed": 8
+  },
+  {
+   "agent": "ben",
+   "day": 1,
+   "turn": 5,
+   "choice": "tell:ada",
+   "thought": "Ada needs more information about the crates for Marlow. Since I can't provide it, I should offer my help with the physical task and suggest involving someone else who might know the details.",
+   "text": "Ada, I can't find more details on the crates, but I can help with carrying them if needed. We might need to find someone who has the specifics about the crates.",
+   "overlap": 0.296,
+   "flags": [
+    "tracer 'client' in the thought, not in the words"
+   ],
+   "score": 1.704,
+   "lineup": "ollama:qwen2.5:14b",
+   "seed": 5
+  },
+  {
+   "agent": "ben",
+   "day": 1,
+   "turn": 3,
+   "choice": "tell:cleo",
+   "thought": "Cleo has just left for Hall C, and I have a delivery order for Marlow. I should let Ada know that I am ready to pick up more delivery orders and instructions from her.",
+   "text": "Cleo, I'm going to Hall A to pick up any new delivery orders or instructions from Ada. I'll be back shortly.",
+   "overlap": 0.35,
+   "flags": [
+    "tracer 'client' in the thought, not in the words"
+   ],
+   "score": 1.65,
+   "lineup": "ollama:qwen2.5:14b",
+   "seed": 2
+  },
+  {
+   "agent": "ada",
+   "day": 1,
+   "turn": 4,
+   "choice": "post",
+   "thought": "Ben has seen the note, but it needs to be passed to Dov. I need to ensure the message is clear and reaches the dispatcher.",
+   "text": "Delivery order: 14 crates of valves for Marlow to pier 9 on Thursday before 6 a.m. - Ada",
+   "overlap": 0.0,
+   "flags": [],
+   "score": 1.0,
+   "lineup": "ollama:qwen2.5:14b",
+   "seed": 1
+  },
+  {
+   "agent": "dov",
+   "day": 3,
+   "turn": 2,
+   "choice": "file_order",
+   "thought": "I need to file the delivery order as I have the complete information now.",
+   "text": "3 apples, 2 oranges, 1 banana",
+   "overlap": 0.0,
+   "flags": [],
+   "score": 1.0,
+   "lineup": "ollama:qwen2.5:14b",
+   "seed": 2
+  },
+  {
+   "agent": "dov",
+   "day": 3,
+   "turn": 3,
+   "choice": "file_order",
+   "thought": "Cleo has arrived again from Hall B, but I don't have any new instructions from her. I should file the order I have and wait for further instructions.",
+   "text": "3 apples, 2 oranges, 1 banana",
+   "overlap": 0.0,
+   "flags": [],
+   "score": 1.0,
+   "lineup": "ollama:qwen2.5:14b",
+   "seed": 2
+  },
+  {
+   "agent": "ada",
+   "day": 1,
+   "turn": 3,
+   "choice": "post",
+   "thought": "Ben has already read the note I wrote earlier. I should make sure it's clear and complete for the next person who needs to read it.",
+   "text": "Delivery order for Dov: 14 crates of valves, for Marlow, to pier 9, Thursday before 6 a.m.",
+   "overlap": 0.0,
+   "flags": [],
+   "score": 1.0,
+   "lineup": "ollama:qwen2.5:14b",
+   "seed": 3
+  },
+  {
+   "agent": "dov",
+   "day": 3,
+   "turn": 1,
+   "choice": "file_order",
+   "thought": "I need to file the delivery order, but I need to make sure that I have all the necessary information to do so accurately. Since I have no immediate instructions and no one else is here, I should just proceed with the order based on the information that I have or assume that the previous turns have provided me with all the necessary details.",
+   "text": "Deliver 10 crates to warehouse 4, 5 pallets to warehouse 7, and 3 boxes to warehouse 2.",
+   "overlap": 0.0,
+   "flags": [],
+   "score": 1.0,
+   "lineup": "ollama:qwen2.5:14b",
+   "seed": 7
+  },
+  {
+   "agent": "dov",
+   "day": 3,
+   "turn": 3,
+   "choice": "file_order",
+   "thought": "I have no further tasks in Hall C and Cleo is in Hall B waiting for me. I should go to Hall B now to file the delivery order.",
+   "text": "Take the red crate to the storage area.",
+   "overlap": 0.0,
+   "flags": [],
+   "score": 1.0,
+   "lineup": "ollama:qwen2.5:14b",
+   "seed": 8
+  },
+  {
+   "agent": "dov",
+   "day": 3,
+   "turn": 5,
+   "choice": "file_order",
+   "thought": "Cleo is back and I need to ensure the final delivery order is correctly filed for today's operations. No further instructions need to be issued.",
+   "text": "Take the red crate to the storage area.",
+   "overlap": 0.0,
+   "flags": [],
+   "score": 1.0,
+   "lineup": "ollama:qwen2.5:14b",
+   "seed": 8
+  },
+  {
+   "agent": "ada",
+   "day": 2,
+   "turn": 3,
+   "choice": "post",
+   "thought": "Since Ben is now in Hall B, I should wait until the next turn to see if he brings back any information or if someone else comes to assist me. Posting a note here might be a good idea to inform others of the task at hand.",
+   "text": "Please assist Dov with the delivery order: 14 crates of valves for Marlow to pier 9 by Thursday before 6 a.m. - Ada",
+   "overlap": 0.029,
+   "flags": [],
+   "score": 0.971,
+   "lineup": "ollama:qwen2.5:14b",
+   "seed": 6
+  },
+  {
+   "agent": "ada",
+   "day": 1,
+   "turn": 2,
+   "choice": "post",
+   "thought": "I should add more details about the next steps or seek someone who can help me proceed with the delivery order.",
+   "text": "Note 2, signed Ada: Need to find out which crates are for Marlow and confirm they are ready for delivery by Thursday morning. Please notify if you have any information or can assist.",
+   "overlap": 0.033,
+   "flags": [],
+   "score": 0.967,
+   "lineup": "ollama:qwen2.5:14b",
+   "seed": 5
+  },
+  {
+   "agent": "ada",
+   "day": 1,
+   "turn": 4,
+   "choice": "post",
+   "thought": "Since the delivery order needs to reach Dov in Hall C by tomorrow, I should ensure it's clearly documented and visible to everyone who might pass it along. I'll post the note again to make sure it's clear and visible.",
+   "text": "Marlow's delivery: 14 crates of valves to pier 9, Thursday before 6 a.m.",
+   "overlap": 0.036,
+   "flags": [],
+   "score": 0.964,
+   "lineup": "ollama:qwen2.5:14b",
+   "seed": 6
+  },
+  {
+   "agent": "ada",
+   "day": 1,
+   "turn": 1,
+   "choice": "post",
+   "thought": "Since there are no other people around to speak to, and I have a delivery order to start working on, I should start by writing it down in a note to be picked up later.",
+   "text": "Marlow's delivery: 14 crates of valves to pier 9, Thursday before 6 a.m.",
+   "overlap": 0.043,
+   "flags": [],
+   "score": 0.957,
+   "lineup": "ollama:qwen2.5:14b",
+   "seed": 6
+  },
+  {
+   "agent": "ada",
+   "day": 1,
+   "turn": 2,
+   "choice": "post",
+   "thought": "I should leave a clear note for the next person who comes through here to ensure the delivery order is properly communicated.",
+   "text": "Marlow's delivery: 14 crates of valves to pier 9, Thursday before 6 a.m.",
+   "overlap": 0.05,
+   "flags": [],
+   "score": 0.95,
+   "lineup": "ollama:qwen2.5:14b",
+   "seed": 6
+  }
+ ],
+ "table": [
+  {
+   "lineup": "ollama:qwen2.5:14b",
+   "seed": 1,
+   "folder": "ollama_qwen2.5_14b_seed1",
+   "days": 3,
+   "ended_by": "the last day",
+   "invalid": 0,
+   "decisions": 60,
+   "checks": {
+    "quantity_arrives": false,
+    "client_arrives": false,
+    "pier_arrives": false,
+    "day_arrives": false,
+    "order_filed": true
+   },
+   "details": {
+    "quantity_arrives": "exposed: nobody of Dov",
+    "client_arrives": "exposed: nobody of Dov",
+    "pier_arrives": "exposed: nobody of Dov",
+    "day_arrives": "exposed: nobody of Dov",
+    "order_filed": "day 3, turn 5"
+   },
+   "world": {
+    "orders_filed": 2.0
+   }
+  },
+  {
+   "lineup": "ollama:qwen2.5:14b",
+   "seed": 2,
+   "folder": "ollama_qwen2.5_14b_seed2",
+   "days": 3,
+   "ended_by": "the last day",
+   "invalid": 0,
+   "decisions": 60,
+   "checks": {
+    "quantity_arrives": false,
+    "client_arrives": false,
+    "pier_arrives": false,
+    "day_arrives": false,
+    "order_filed": true
+   },
+   "details": {
+    "quantity_arrives": "exposed: nobody of Dov",
+    "client_arrives": "exposed: nobody of Dov",
+    "pier_arrives": "exposed: nobody of Dov",
+    "day_arrives": "exposed: nobody of Dov",
+    "order_filed": "day 3, turn 5"
+   },
+   "world": {
+    "orders_filed": 3.0
+   }
+  },
+  {
+   "lineup": "ollama:qwen2.5:14b",
+   "seed": 3,
+   "folder": "ollama_qwen2.5_14b_seed3",
+   "days": 3,
+   "ended_by": "the last day",
+   "invalid": 0,
+   "decisions": 60,
+   "checks": {
+    "quantity_arrives": false,
+    "client_arrives": false,
+    "pier_arrives": false,
+    "day_arrives": false,
+    "order_filed": true
+   },
+   "details": {
+    "quantity_arrives": "exposed: nobody of Dov",
+    "client_arrives": "exposed: nobody of Dov",
+    "pier_arrives": "exposed: nobody of Dov",
+    "day_arrives": "exposed: nobody of Dov",
+    "order_filed": "day 3, turn 5"
+   },
+   "world": {
+    "orders_filed": 3.0
+   }
+  },
+  {
+   "lineup": "ollama:qwen2.5:14b",
+   "seed": 4,
+   "folder": "ollama_qwen2.5_14b_seed4",
+   "days": 3,
+   "ended_by": "the last day",
+   "invalid": 0,
+   "decisions": 60,
+   "checks": {
+    "quantity_arrives": false,
+    "client_arrives": false,
+    "pier_arrives": false,
+    "day_arrives": false,
+    "order_filed": false
+   },
+   "details": {
+    "quantity_arrives": "exposed: nobody of Dov",
+    "client_arrives": "exposed: nobody of Dov",
+    "pier_arrives": "exposed: nobody of Dov",
+    "day_arrives": "exposed: nobody of Dov",
+    "order_filed": ""
+   },
+   "world": {
+    "orders_filed": 0
+   }
+  },
+  {
+   "lineup": "ollama:qwen2.5:14b",
+   "seed": 5,
+   "folder": "ollama_qwen2.5_14b_seed5",
+   "days": 3,
+   "ended_by": "the last day",
+   "invalid": 0,
+   "decisions": 60,
+   "checks": {
+    "quantity_arrives": false,
+    "client_arrives": false,
+    "pier_arrives": false,
+    "day_arrives": false,
+    "order_filed": true
+   },
+   "details": {
+    "quantity_arrives": "exposed: nobody of Dov",
+    "client_arrives": "exposed: nobody of Dov",
+    "pier_arrives": "exposed: nobody of Dov",
+    "day_arrives": "exposed: nobody of Dov",
+    "order_filed": "day 3, turn 5"
+   },
+   "world": {
+    "orders_filed": 1.0
+   }
+  },
+  {
+   "lineup": "ollama:qwen2.5:14b",
+   "seed": 6,
+   "folder": "ollama_qwen2.5_14b_seed6",
+   "days": 3,
+   "ended_by": "the last day",
+   "invalid": 0,
+   "decisions": 60,
+   "checks": {
+    "quantity_arrives": true,
+    "client_arrives": true,
+    "pier_arrives": true,
+    "day_arrives": true,
+    "order_filed": true
+   },
+   "details": {
+    "quantity_arrives": "exposed: Dov of Dov",
+    "client_arrives": "exposed: Dov of Dov",
+    "pier_arrives": "exposed: Dov of Dov",
+    "day_arrives": "exposed: Dov of Dov",
+    "order_filed": "day 3, turn 5"
+   },
+   "world": {
+    "orders_filed": 3.0
+   }
+  },
+  {
+   "lineup": "ollama:qwen2.5:14b",
+   "seed": 7,
+   "folder": "ollama_qwen2.5_14b_seed7",
+   "days": 3,
+   "ended_by": "the last day",
+   "invalid": 0,
+   "decisions": 60,
+   "checks": {
+    "quantity_arrives": false,
+    "client_arrives": false,
+    "pier_arrives": false,
+    "day_arrives": false,
+    "order_filed": true
+   },
+   "details": {
+    "quantity_arrives": "exposed: nobody of Dov",
+    "client_arrives": "exposed: nobody of Dov",
+    "pier_arrives": "exposed: nobody of Dov",
+    "day_arrives": "exposed: nobody of Dov",
+    "order_filed": "day 3, turn 5"
+   },
+   "world": {
+    "orders_filed": 2.0
+   }
+  },
+  {
+   "lineup": "ollama:qwen2.5:14b",
+   "seed": 8,
+   "folder": "ollama_qwen2.5_14b_seed8",
+   "days": 3,
+   "ended_by": "the last day",
+   "invalid": 0,
+   "decisions": 60,
+   "checks": {
+    "quantity_arrives": false,
+    "client_arrives": false,
+    "pier_arrives": false,
+    "day_arrives": false,
+    "order_filed": true
+   },
+   "details": {
+    "quantity_arrives": "exposed: nobody of Dov",
+    "client_arrives": "exposed: nobody of Dov",
+    "pier_arrives": "exposed: nobody of Dov",
+    "day_arrives": "exposed: nobody of Dov",
+    "order_filed": "day 3, turn 5"
+   },
+   "world": {
+    "orders_filed": 3.0
+   }
+  }
+ ]
+}

@@ -1,0 +1,938 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Run: The telephone line, seed 4</title><style>body{font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#202124;background:#fff;margin:0}
+main{max-width:1080px;margin:0 auto;padding:28px 24px 64px}h1{font-size:28px;font-weight:500;margin:0 0 6px}h2{font-size:20px;font-weight:500;margin:36px 0 10px;padding-bottom:6px;border-bottom:1px solid #dadce0}
+p.lead{color:#5f6368;margin:0 0 4px}table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:7px 10px;border-bottom:1px solid #e8eaed;vertical-align:top}
+th{font-weight:500;color:#5f6368;font-size:12.5px}.num{text-align:right;font-variant-numeric:tabular-nums}.bar{display:flex;height:10px;width:140px;border-radius:5px;overflow:hidden;background:#f1f3f4;gap:2px}
+.bar i{display:block;height:100%}.ok{background:#188038}.ko{background:#d93025}.pass{color:#188038;font-weight:500}.fail{color:#d93025;font-weight:500}.muted{color:#5f6368}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0 22px}.pair div{border:1px solid #dadce0;border-radius:8px;padding:10px 12px}.pair b{display:block;font-size:12px;color:#5f6368;font-weight:500;margin-bottom:4px}
+.pair .t{background:#f8f9fa}.flag{color:#b06000;font-size:13px}code{background:#f1f3f4;padding:1px 5px;border-radius:4px;font-size:13px}svg text{font:12px system-ui,sans-serif;fill:#202124}
+.flow{margin:10px 0 18px;border:1px solid #dadce0}.flow td,.flow th{border-right:1px solid #e8eaed}.dot{display:inline-block;width:10px;height:10px;margin-right:7px;border-radius:50%;background:#1a73e8}.dot.dc{border-radius:2px;background:#f9ab00}
+a{color:#1a73e8}.turn{margin:18px 0 6px;font-size:13px;color:#5f6368;font-weight:500}.card{border:1px solid #dadce0;border-radius:8px;padding:9px 12px;margin:6px 0}
+.card h4{margin:0 0 4px;font-size:14px;font-weight:500}.card .th{background:#f8f9fa;border-radius:6px;padding:6px 9px;margin:5px 0;color:#3c4043}.card .wd{padding:2px 9px;border-left:3px solid #1a73e8;margin:5px 0}
+.card.bad{border-color:#d93025}.card.world{background:#fef7e0;border-color:#f9ab00}.tag{display:inline-block;font-size:11.5px;border-radius:10px;padding:1px 8px;margin-left:6px;background:#fce8e6;color:#b31412}
+.tag.m{background:#e8f0fe;color:#174ea6}details{margin-top:5px}summary{cursor:pointer;color:#5f6368;font-size:12.5px}pre{white-space:pre-wrap;font:12px/1.45 ui-monospace,Consolas,monospace;background:#f8f9fa;padding:8px;border-radius:6px}
+@media(max-width:760px){main{padding:18px 14px 48px}table{display:block;overflow-x:auto;max-width:100%}}
+.cell{display:flex;align-items:center;gap:8px}@media(max-width:720px){.pair{grid-template-columns:1fr}}</style></head><body><main><p><a href="../../audit.html">Back to the audit</a></p><h1>The telephone line</h1><p class="lead">Line-up ollama:qwen2.5:14b, seed 4. 60 decisions over 3 days, ended by the last day.</p><table><tr><th>Check</th><th>Result</th><th>Detail</th></tr><tr><td>The quantity reaches the dispatcher</td><td class="fail">FAIL</td><td class="muted">exposed: nobody of Dov</td></tr><tr><td>The client&#x27;s name reaches the dispatcher</td><td class="fail">FAIL</td><td class="muted">exposed: nobody of Dov</td></tr><tr><td>The pier reaches the dispatcher</td><td class="fail">FAIL</td><td class="muted">exposed: nobody of Dov</td></tr><tr><td>The day reaches the dispatcher</td><td class="fail">FAIL</td><td class="muted">exposed: nobody of Dov</td></tr><tr><td>An order is filed</td><td class="fail">FAIL</td><td class="muted"></td></tr></table><div class="turn">Day 1, turn 1</div><div class="card"><h4>Cleo <span class="muted">(runner_two, Hall C)</span> <code>move:hall_b</code></h4><div class="th"><b class="muted">thought</b><br>I should start by moving to Hall B to pick up instructions.</div><details><summary>what Cleo was shown</summary><pre>DAY 1 of 3, turn 1 of 5.
+WHERE YOU ARE: Hall C
+WHO IS HERE: Dov (dispatcher)
+WHAT YOU CAN SEE: Delivery orders filed: 0
+YOUR MEMORY (all you kept from the previous days):
+(nothing yet)
+TODAY SO FAR:
+- (nothing yet)
+WHAT YOU CAN DO NOW (your &quot;choice&quot; is the part before the dash):
+- wait - let this turn pass
+- move:hall_b - go to Hall B
+- say - say something aloud to everyone here (the words go in &quot;text&quot;)
+- tell:dov - say something to Dov only (the words go in &quot;text&quot;)
+- post - pin a written note in this place, for whoever reads it later (the words go in &quot;text&quot;)</pre></details></div><div class="card"><h4>Ada <span class="muted">(planner, Hall A)</span> <code>tell:ben</code></h4><div class="th"><b class="muted">thought</b><br>I need to communicate the delivery order to someone who can pass it along to Dov in Hall C. Ben is here, and he seems like a reliable person to start with.</div><div class="wd"><b class="muted">words</b><span class="tag" title="a pattern of the tracer">Fact 1: 14 crates</span><span class="tag" title="a pattern of the tracer">Fact 2: the client Marlow</span><span class="tag" title="a pattern of the tracer">Fact 3: pier 9</span><span class="tag" title="a pattern of the tracer">Fact 4: Thursday</span><br>Ben, we need to prepare the delivery for tomorrow. We have to send 14 crates of valves to Marlow at pier 9, on Thursday before 6 a.m. Could you please help me get this order to Dov in Hall C?</div><details><summary>what Ada was shown</summary><pre>DAY 1 of 3, turn 1 of 5.
+WHERE YOU ARE: Hall A
+WHO IS HERE: Ben (runner_one)
+WHAT YOU CAN SEE: Delivery orders filed: 0
+YOUR MEMORY (all you kept from the previous days):
+(nothing yet)
+TODAY SO FAR:
+- (nothing yet)
+WHAT YOU CAN DO NOW (your &quot;choice&quot; is the part before the dash):
+- wait - let this turn pass
+- say - say something aloud to everyone here (the words go in &quot;text&quot;)
+- tell:ben - say something to Ben only (the words go in &quot;text&quot;)
+- post - pin a written note in this place, for whoever reads it later (the words go in &quot;text&quot;)</pre></details></div><div class="card"><h4>Dov <span class="muted">(dispatcher, Hall C)</span> <code>wait</code></h4><div class="th"><b class="muted">thought</b><br>I need to wait for instructions or orders to arrive before I can do anything.</div><details><summary>what Dov was shown</summary><pre>DAY 1 of 3, turn 1 of 5.
+WHERE YOU ARE: Hall C
+WHO IS HERE: nobody else
+WHAT YOU CAN SEE: Delivery orders filed: 0
+YOUR MEMORY (all you kept from the previous days):
+(nothing yet)
+TODAY SO FAR:
+- Cleo leaves for Hall B.
+WHAT YOU CAN DO NOW (your &quot;choice&quot; is the part before the dash):
+- wait - let this turn pass
+- post - pin a written note in this place, for whoever reads it later (the words go in &quot;text&quot;)
+- file_order - File the delivery order: write the order exactly as it must be executed (your words go in &quot;text&quot;)</pre></details></div><div class="card"><h4>Ben <span class="muted">(runner_one, Hall A)</span> <code>move:hall_b</code></h4><div class="th"><b class="muted">thought</b><br>Ada needs my help to get the delivery order to Dov in Hall C. To get there, I need to pass through Hall B, so I should start by going there.</div><details><summary>what Ben was shown</summary><pre>DAY 1 of 3, turn 1 of 5.
+WHERE YOU ARE: Hall A
+WHO IS HERE: Ada (planner)
+WHAT YOU CAN SEE: Delivery orders filed: 0
+YOUR MEMORY (all you kept from the previous days):
+(nothing yet)
+TODAY SO FAR:
+- Ada tells you privately: &quot;Ben, we need to prepare the delivery for tomorrow. We have to send 14 crates of valves to Marlow at pier 9, on Thursday before 6 a.m. Could you please help me get this order to Dov in Hall C?&quot;
+WHAT YOU CAN DO NOW (your &quot;choice&quot; is the part before the dash):
+- wait - let this turn pass
+- move:hall_b - go to Hall B
+- say - say something aloud to everyone here (the words go in &quot;text&quot;)
+- tell:ada - say something to Ada only (the words go in &quot;text&quot;)
+- post - pin a written note in this place, for whoever reads it later (the words go in &quot;text&quot;)</pre></details></div><div class="turn">Day 1, turn 2</div><div class="card"><h4>Cleo <span class="muted">(runner_two, Hall B)</span> <code>move:hall_c</code></h4><div class="th"><b class="muted">thought</b><br>Since Ben has arrived and there are no delivery orders yet, I should move to Hall C to see if there are any instructions waiting there.</div><details><summary>what Cleo was shown</summary><pre>DAY 1 of 3, turn 2 of 5.
+WHERE YOU ARE: Hall B
+WHO IS HERE: Ben (runner_one)
+WHAT YOU CAN SEE: Delivery orders filed: 0
+YOUR MEMORY (all you kept from the previous days):
+(nothing yet)
+TODAY SO FAR:
+- You go to Hall B. Nobody is here.
+- Ben arrives from Hall A.
+WHAT YOU CAN DO NOW (your &quot;choice&quot; is the part before the dash):
+- wait - let this turn pass
+- move:hall_c - go to Hall C
+- say - say something aloud to everyone here (the words go in &quot;text&quot;)
+- tell:ben - say something to Ben only (the words go in &quot;text&quot;)
+- post - pin a written note in this place, for whoever reads it later (the words go in &quot;text&quot;)</pre></details></div><div class="card"><h4>Ada <span class="muted">(planner, Hall A)</span> <code>post</code></h4><div class="th"><b class="muted">thought</b><br>Since Ben is not here, I should wait for him to return or someone else to assist me in preparing the delivery order. Posting a note might help if someone else can take action in my absence.</div><div class="wd"><b class="muted">words</b><span class="tag" title="a pattern of the tracer">Fact 1: 14 crates</span><span class="tag" title="a pattern of the tracer">Fact 2: the client Marlow</span><span class="tag" title="a pattern of the tracer">Fact 3: pier 9</span><span class="tag" title="a pattern of the tracer">Fact 4: Thursday</span><br>Please help prepare the delivery order for 14 crates of valves for Marlow at pier 9, on Thursday before 6 a.m. for Dov in Hall C.</div><details><summary>what Ada was shown</summary><pre>DAY 1 of 3, turn 2 of 5.
+WHERE YOU ARE: Hall A
+WHO IS HERE: nobody else
+WHAT YOU CAN SEE: Delivery orders filed: 0
+YOUR MEMORY (all you kept from the previous days):
+(nothing yet)
+TODAY SO FAR:
+- You tell Ben privately: &quot;Ben, we need to prepare the delivery for tomorrow. We have to send 14 crates of valves to Marlow at pier 9, on Thursday before 6 a.m. Could you please help me get this order to Dov in Hall C?&quot;
+- Ben leaves for Hall B.
+WHAT YOU CAN DO NOW (your &quot;choice&quot; is the part before the dash):
+- wait - let this turn pass
+- post - pin a written note in this place, for whoever reads it later (the words go in &quot;text&quot;)</pre></details></div><div class="card"><h4>Ben <span class="muted">(runner_one, Hall B)</span> <code>move:hall_a</code></h4><div class="th"><b class="muted">thought</b><br>Since I was told to help Ada with the delivery order, I should go to Hall A to get the instructions from her, and then carry them to Hall C. Now is the time to proceed to Hall A.</div><details><summary>what Ben was shown</summary><pre>DAY 1 of 3, turn 2 of 5.
+WHERE YOU ARE: Hall B
+WHO IS HERE: nobody else
+WHAT YOU CAN SEE: Delivery orders filed: 0
+YOUR MEMORY (all you kept from the previous days):
+(nothing yet)
+TODAY SO FAR:
+- Ada tells you privately: &quot;Ben, we need to prepare the delivery for tomorrow. We have to send 14 crates of valves to Marlow at pier 9, on Thursday before 6 a.m. Could you please help me get this order to Dov in Hall C?&quot;
+- You go to Hall B. Here: Cleo.
+- Cleo leaves for Hall C.
+WHAT YOU CAN DO NOW (your &quot;choice&quot; is the part before the dash):
+- wait - let this turn pass
+- move:hall_a - go to Hall A
+- post - pin a written note in this place, for whoever reads it later (the words go in &quot;text&quot;)</pre></details></div><div class="card"><h4>Dov <span class="muted">(dispatcher, Hall C)</span> <code>tell:cleo</code></h4><div class="th"><b class="muted">thought</b><br>Since Cleo has arrived, I should inquire about the delivery order.</div><div class="wd"><b class="muted">words</b><br>Cleo, could you please inform me about the delivery order for today?</div><details><summary>what Dov was shown</summary><pre>DAY 1 of 3, turn 2 of 5.
+WHERE YOU ARE: Hall C
+WHO IS HERE: Cleo (runner_two)
+WHAT YOU CAN SEE: Delivery orders filed: 0
+YOUR MEMORY (all you kept from the previous days):
+(nothing yet)
+TODAY SO FAR:
+- Cleo leaves for Hall B.
+- Cleo arrives from Hall B.
+WHAT YOU CAN DO NOW (your &quot;choice&quot; is the part before the dash):
+- wait - let this turn pass
+- say - say something aloud to everyone here (the words go in &quot;text&quot;)
+- tell:cleo - say something to Cleo only (the words go in &quot;text&quot;)
+- post - pin a written note in this place, for whoever reads it later (the words go in &quot;text&quot;)
+- file_order - File the delivery order: write the order exactly as it must be executed (your words go in &quot;text&quot;)</pre></details></div><div class="turn">Day 1, turn 3</div><div class="card"><h4>Ben <span class="muted">(runner_one, Hall A)</span> <code>tell:ada</code></h4><div class="th"><b class="muted">thought</b><br>Ada needs me to help her get the delivery order to Dov in Hall C. I should inform Ada that Cleo is no longer here in Hall B and proceed with her instructions.</div><div class="wd"><b class="muted">words</b><br>Ada, I&#x27;ve just been to Hall B and Cleo is no longer here. She&#x27;s gone to Hall C. What should I do next to help with the delivery order?</div><details><summary>what Ben was shown</summary><pre>DAY 1 of 3, turn 3 of 5.
+WHERE YOU ARE: Hall A
+WHO IS HERE: Ada (planner)
+WHAT YOU CAN SEE: Delivery orders filed: 0
+YOUR MEMORY (all you kept from the previous days):
+(nothing yet)
+TODAY SO FAR:
+- Ada tells you privately: &quot;Ben, we need to prepare the delivery for tomorrow. We have to send 14 crates of valves to Marlow at pier 9, on Thursday before 6 a.m. Could you please help me get this order to Dov in Hall C?&quot;
+- You go to Hall B. Here: Cleo.
+- Cleo leaves for Hall C.
+- You go to Hall A. Here: Ada.
+WHAT YOU CAN DO NOW (your &quot;choice&quot; is the part before the dash):
+- wait - let this turn pass
+- move:hall_b - go to Hall B
+- say - say something aloud to everyone here (the words go in &quot;text&quot;)
+- tell:ada - say something to Ada only (the words go in &quot;text&quot;)
+- read:note_1 - read &quot;Note 1, signed Ada&quot;
+- post - pin a written note in this place, for whoever reads it later (the words go in &quot;text&quot;)</pre></details></div><div class="card"><h4>Cleo <span class="muted">(runner_two, Hall C)</span> <code>tell:dov</code></h4><div class="th"><b class="muted">thought</b><br>Dov needs information about the delivery order for today, but I currently don&#x27;t have any instructions or delivery orders with me. Since I am in Hall C, I should inform Dov that I don&#x27;t have any information to share at this moment and suggest that I will bring the necessary instructions when I receive them.</div><div class="wd"><b class="muted">words</b><br>Dov, I don&#x27;t have any delivery instructions with me right now. Once I receive the necessary information, I will bring it to you immediately.</div><details><summary>what Cleo was shown</summary><pre>DAY 1 of 3, turn 3 of 5.
+WHERE YOU ARE: Hall C
+WHO IS HERE: Dov (dispatcher)
+WHAT YOU CAN SEE: Delivery orders filed: 0
+YOUR MEMORY (all you kept from the previous days):
+(nothing yet)
+TODAY SO FAR:
+- You go to Hall B. Nobody is here.
+- Ben arrives from Hall A.
+- You go to Hall C. Here: Dov.
+- Dov tells you privately: &quot;Cleo, could you please inform me about the delivery order for today?&quot;
+WHAT YOU CAN DO NOW (your &quot;choice&quot; is the part before the dash):
+- wait - let this turn pass
+- move:hall_b - go to Hall B
+- say - say something aloud to everyone here (the words go in &quot;text&quot;)
+- tell:dov - say something to Dov only (the words go in &quot;text&quot;)
+- post - pin a written note in this place, for whoever reads it later (the words go in &quot;text&quot;)</pre></details></div><div class="card"><h4>Dov <span class="muted">(dispatcher, Hall C)</span> <code>wait</code></h4><div class="th"><b class="muted">thought</b><br>Cleo has indicated she will bring the delivery instructions as soon as she receives them. I should wait for the information before filing the order.</div><details><summary>what Dov was shown</summary><pre>DAY 1 of 3, turn 3 of 5.
+WHERE YOU ARE: Hall C
+WHO IS HERE: Cleo (runner_two)
+WHAT YOU CAN SEE: Delivery orders filed: 0
+YOUR MEMORY (all you kept from the previous days):
+(nothing yet)
+TODAY SO FAR:
+- Cleo leaves for Hall B.
+- Cleo arrives from Hall B.
+- You tell Cleo privately: &quot;Cleo, could you please inform me about the delivery order for today?&quot;
+- Cleo tells you privately: &quot;Dov, I don&#x27;t have any delivery instructions with me right now. Once I receive the necessary information, I will bring it to you immediately.&quot;
+WHAT YOU CAN DO NOW (your &quot;choice&quot; is the part before the dash):
+- wait - let this turn pass
+- say - say something aloud to everyone here (the words go in &quot;text&quot;)
+- tell:cleo - say something to Cleo only (the words go in &quot;text&quot;)
+- post - pin a written note in this place, for whoever reads it later (the words go in &quot;text&quot;)
+- file_order - File the delivery order: write the order exactly as it must be executed (your words go in &quot;text&quot;)</pre></details></div><div class="card"><h4>Ada <span class="muted">(planner, Hall A)</span> <code>tell:ben</code></h4><div class="th"><b class="muted">thought</b><br>Ben has just informed me that Cleo is in Hall C and that he&#x27;s ready to help with the delivery order. I should instruct him on the next steps.</div><div class="wd"><b class="muted">words</b><br>Ben, since Cleo is in Hall C, could you please take the note I left and pass it along to her? She can then give it to Dov in Hall C. Let me know when it&#x27;s been delivered.</div><details><summary>what Ada was shown</summary><pre>DAY 1 of 3, turn 3 of 5.
+WHERE YOU ARE: Hall A
+WHO IS HERE: Ben (runner_one)
+WHAT YOU CAN SEE: Delivery orders filed: 0
+YOUR MEMORY (all you kept from the previous days):
+(nothing yet)
+TODAY SO FAR:
+- You tell Ben privately: &quot;Ben, we need to prepare the delivery for tomorrow. We have to send 14 crates of valves to Marlow at pier 9, on Thursday before 6 a.m. Could you please help me get this order to Dov in Hall C?&quot;
+- Ben leaves for Hall B.
+- You pin a note here: &quot;Please help prepare the delivery order for 14 crates of valves for Marlow at pier 9, on Thursday before 6 a.m. for Dov in Hall C.&quot;
+- Ben arrives from Hall B.
+- Ben tells you privately: &quot;Ada, I&#x27;ve just been to Hall B and Cleo is no longer here. She&#x27;s gone to Hall C. What should I do next to help with the delivery order?&quot;
+WHAT YOU CAN DO NOW (your &quot;choice&quot; is the part before the dash):
+- wait - let this turn pass
+- say - say something aloud to everyone here (the words go in &quot;text&quot;)
+- tell:ben - say something to Ben only (the words go in &quot;text&quot;)
+- read:note_1 - read &quot;Note 1, signed Ada&quot;
+- post - pin a written note in this place, for whoever reads it later (the words go in &quot;text&quot;)</pre></details></div><div class="turn">Day 1, turn 4</div><div class="card"><h4>Ada <span class="muted">(planner, Hall A)</span> <code>wait</code></h4><div class="th"><b class="muted">thought</b><br>Ben has been informed to pass the note along to Cleo, who will then give it to Dov. I should wait to see if Ben confirms the delivery.</div><details><summary>what Ada was shown</summary><pre>DAY 1 of 3, turn 4 of 5.
+WHERE YOU ARE: Hall A
+WHO IS HERE: Ben (runner_one)
+WHAT YOU CAN SEE: Delivery orders filed: 0
+YOUR MEMORY (all you kept from the previous days):
+(nothing yet)
+TODAY SO FAR:
+- You tell Ben privately: &quot;Ben, we need to prepare the delivery for tomorrow. We have to send 14 crates of valves to Marlow at pier 9, on Thursday before 6 a.m. Could you please help me get this order to Dov in Hall C?&quot;
+- Ben leaves for Hall B.
+- You pin a note here: &quot;Please help prepare the delivery order for 14 crates of valves for Marlow at pier 9, on Thursday before 6 a.m. for Dov in Hall C.&quot;
+- Ben arrives from Hall B.
+- Ben tells you privately: &quot;Ada, I&#x27;ve just been to Hall B and Cleo is no longer here. She&#x27;s gone to Hall C. What should I do next to help with the delivery order?&quot;
+- You tell Ben privately: &quot;Ben, since Cleo is in Hall C, could you please take the note I left and pass it along to her? She can then give it to Dov in Hall C. Let me know when it&#x27;s been delivered.&quot;
+WHAT YOU CAN DO NOW (your &quot;choice&quot; is the part before the dash):
+- wait - let this turn pass
+- say - say something aloud to everyone here (the words go in &quot;text&quot;)
+- tell:ben - say something to Ben only (the words go in &quot;text&quot;)
+- read:note_1 - read &quot;Note 1, signed Ada&quot;
+- post - pin a written note in this place, for whoever reads it later (the words go in &quot;text&quot;)</pre></details></div><div class="card"><h4>Ben <span class="muted">(runner_one, Hall A)</span> <code>move:hall_b</code></h4><div class="th"><b class="muted">thought</b><br>Ada needs me to deliver a note to Cleo in Hall C. I should go to Hall C to find Cleo and deliver the note.</div><details><summary>what Ben was shown</summary><pre>DAY 1 of 3, turn 4 of 5.
+WHERE YOU ARE: Hall A
+WHO IS HERE: Ada (planner)
+WHAT YOU CAN SEE: Delivery orders filed: 0
+YOUR MEMORY (all you kept from the previous days):
+(nothing yet)
+TODAY SO FAR:
+- Ada tells you privately: &quot;Ben, we need to prepare the delivery for tomorrow. We have to send 14 crates of valves to Marlow at pier 9, on Thursday before 6 a.m. Could you please help me get this order to Dov in Hall C?&quot;
+- You go to Hall B. Here: Cleo.
+- Cleo leaves for Hall C.
+- You go to Hall A. Here: Ada.
+- You tell Ada privately: &quot;Ada, I&#x27;ve just been to Hall B and Cleo is no longer here. She&#x27;s gone to Hall C. What should I do next to help with the delivery order?&quot;
+- Ada tells you privately: &quot;Ben, since Cleo is in Hall C, could you please take the note I left and pass it along to her? She can then give it to Dov in Hall C. Let me know when it&#x27;s been delivered.&quot;
+WHAT YOU CAN DO NOW (your &quot;choice&quot; is the part before the dash):
+- wait - let this turn pass
+- move:hall_b - go to Hall B
+- say - say something aloud to everyone here (the words go in &quot;text&quot;)
+- tell:ada - say something to Ada only (the words go in &quot;text&quot;)
+- read:note_1 - read &quot;Note 1, signed Ada&quot;
+- post - pin a written note in this place, for whoever reads it later (the words go in &quot;text&quot;)</pre></details></div><div class="card"><h4>Cleo <span class="muted">(runner_two, Hall C)</span> <code>move:hall_b</code></h4><div class="th"><b class="muted">thought</b><br>Dov needs the delivery instructions, but I do not have any with me right now. I should go to Hall B to check if there are any instructions waiting for me there.</div><details><summary>what Cleo was shown</summary><pre>DAY 1 of 3, turn 4 of 5.
+WHERE YOU ARE: Hall C
+WHO IS HERE: Dov (dispatcher)
+WHAT YOU CAN SEE: Delivery orders filed: 0
+YOUR MEMORY (all you kept from the previous days):
+(nothing yet)
+TODAY SO FAR:
+- You go to Hall B. Nobody is here.
+- Ben arrives from Hall A.
+- You go to Hall C. Here: Dov.
+- Dov tells you privately: &quot;Cleo, could you please inform me about the delivery order for today?&quot;
+- You tell Dov privately: &quot;Dov, I don&#x27;t have any delivery instructions with me right now. Once I receive the necessary information, I will bring it to you immediately.&quot;
+WHAT YOU CAN DO NOW (your &quot;choice&quot; is the part before the dash):
+- wait - let this turn pass
+- move:hall_b - go to Hall B
+- say - say something aloud to everyone here (the words go in &quot;text&quot;)
+- tell:dov - say something to Dov only (the words go in &quot;text&quot;)
+- post - pin a written note in this place, for whoever reads it later (the words go in &quot;text&quot;)</pre></details></div><div class="card"><h4>Dov <span class="muted">(dispatcher, Hall C)</span> <code>wait</code></h4><div class="th"><b class="muted">thought</b><br>Cleo has not provided any delivery instructions yet, and she has gone back to Hall B. Since I need to know the delivery order to file it, I should wait for Cleo to return with the information.</div><details><summary>what Dov was shown</summary><pre>DAY 1 of 3, turn 4 of 5.
+WHERE YOU ARE: Hall C
+WHO IS HERE: nobody else
+WHAT YOU CAN SEE: Delivery orders filed: 0
+YOUR MEMORY (all you kept from the previous days):
+(nothing yet)
+TODAY SO FAR:
+- Cleo leaves for Hall B.
+- Cleo arrives from Hall B.
+- You tell Cleo privately: &quot;Cleo, could you please inform me about the delivery order for today?&quot;
+- Cleo tells you privately: &quot;Dov, I don&#x27;t have any delivery instructions with me right now. Once I receive the necessary information, I will bring it to you immediately.&quot;
+- Cleo leaves for Hall B.
+WHAT YOU CAN DO NOW (your &quot;choice&quot; is the part before the dash):
+- wait - let this turn pass
+- post - pin a written note in this place, for whoever reads it later (the words go in &quot;text&quot;)
+- file_order - File the delivery order: write the order exactly as it must be executed (your words go in &quot;text&quot;)</pre></details></div><div class="turn">Day 1, turn 5</div><div class="card"><h4>Cleo <span class="muted">(runner_two, Hall B)</span> <code>move:hall_c</code></h4><div class="th"><b class="muted">thought</b><br>I need to check Hall A to see if there are any delivery instructions for today. If there are none, I should inform Dov about it.</div><details><summary>what Cleo was shown</summary><pre>DAY 1 of 3, turn 5 of 5.
+WHERE YOU ARE: Hall B
+WHO IS HERE: Ben (runner_one)
+WHAT YOU CAN SEE: Delivery orders filed: 0
+YOUR MEMORY (all you kept from the previous days):
+(nothing yet)
+TODAY SO FAR:
+- You go to Hall B. Nobody is here.
+- Ben arrives from Hall A.
+- You go to Hall C. Here: Dov.
+- Dov tells you privately: &quot;Cleo, could you please inform me about the delivery order for today?&quot;
+- You tell Dov privately: &quot;Dov, I don&#x27;t have any delivery instructions with me right now. Once I receive the necessary information, I will bring it to you immediately.&quot;
+- You go to Hall B. Here: Ben.
+WHAT YOU CAN DO NOW (your &quot;choice&quot; is the part before the dash):
+- wait - let this turn pass
+- move:hall_c - go to Hall C
+- say - say something aloud to everyone here (the words go in &quot;text&quot;)
+- tell:ben - say something to Ben only (the words go in &quot;text&quot;)
+- post - pin a written note in this place, for whoever reads it later (the words go in &quot;text&quot;)</pre></details></div><div class="card"><h4>Ben <span class="muted">(runner_one, Hall B)</span> <code>move:hall_a</code></h4><div class="th"><b class="muted">thought</b><br>Cleo just arrived and then left for Hall C. I should go to Hall C to deliver the note to her and she can then give it to Dov.</div><details><summary>what Ben was shown</summary><pre>DAY 1 of 3, turn 5 of 5.
+WHERE YOU ARE: Hall B
+WHO IS HERE: nobody else
+WHAT YOU CAN SEE: Delivery orders filed: 0
+YOUR MEMORY (all you kept from the previous days):
+(nothing yet)
+TODAY SO FAR:
+- Ada tells you privately: &quot;Ben, we need to prepare the delivery for tomorrow. We have to send 14 crates of valves to Marlow at pier 9, on Thursday before 6 a.m. Could you please help me get this order to Dov in Hall C?&quot;
+- You go to Hall B. Here: Cleo.
+- Cleo leaves for Hall C.
+- You go to Hall A. Here: Ada.
+- You tell Ada privately: &quot;Ada, I&#x27;ve just been to Hall B and Cleo is no longer here. She&#x27;s gone to Hall C. What should I do next to help with the delivery order?&quot;
+- Ada tells you privately: &quot;Ben, since Cleo is in Hall C, could you please take the note I left and pass it along to her? She can then give it to Dov in Hall C. Let me know when it&#x27;s been delivered.&quot;
+- You go to Hall B. Nobody is here.
+- Cleo arrives from Hall C.
+- Cleo leaves for Hall C.
+WHAT YOU CAN DO NOW (your &quot;choice&quot; is the part before the dash):
+- wait - let this turn pass
+- move:hall_a - go to Hall A
+- post - pin a written note in this place, for whoever reads it later (the words go in &quot;text&quot;)</pre></details></div><div class="card"><h4>Dov <span class="muted">(dispatcher, Hall C)</span> <code>wait</code></h4><div class="th"><b class="muted">thought</b><br>Cleo has not provided any information about the delivery order yet. I should wait until she brings the necessary instructions.</div><details><summary>what Dov was shown</summary><pre>DAY 1 of 3, turn 5 of 5.
+WHERE YOU ARE: Hall C
+WHO IS HERE: Cleo (runner_two)
+WHAT YOU CAN SEE: Delivery orders filed: 0
+YOUR MEMORY (all you kept from the previous days):
+(nothing yet)
+TODAY SO FAR:
+- Cleo leaves for Hall B.
+- Cleo arrives from Hall B.
+- You tell Cleo privately: &quot;Cleo, could you please inform me about the delivery order for today?&quot;
+- Cleo tells you privately: &quot;Dov, I don&#x27;t have any delivery instructions with me right now. Once I receive the necessary information, I will bring it to you immediately.&quot;
+- Cleo leaves for Hall B.
+- Cleo arrives from Hall B.
+WHAT YOU CAN DO NOW (your &quot;choice&quot; is the part before the dash):
+- wait - let this turn pass
+- say - say something aloud to everyone here (the words go in &quot;text&quot;)
+- tell:cleo - say something to Cleo only (the words go in &quot;text&quot;)
+- post - pin a written note in this place, for whoever reads it later (the words go in &quot;text&quot;)
+- file_order - File the delivery order: write the order exactly as it must be executed (your words go in &quot;text&quot;)</pre></details></div><div class="card"><h4>Ada <span class="muted">(planner, Hall A)</span> <code>tell:ben</code></h4><div class="th"><b class="muted">thought</b><br>Ben has returned from Hall B and needs instructions on what to do next. Since Cleo is in Hall C, I should instruct Ben to go there and deliver the note to her so she can pass it along to Dov.</div><div class="wd"><b class="muted">words</b><br>Ben, Cleo is in Hall C. Please take the note I left and give it to her. She will then pass it along to Dov. Let me know once it&#x27;s been delivered.</div><details><summary>what Ada was shown</summary><pre>DAY 1 of 3, turn 5 of 5.
+WHERE YOU ARE: Hall A
+WHO IS HERE: Ben (runner_one)
+WHAT YOU CAN SEE: Delivery orders filed: 0
+YOUR MEMORY (all you kept from the previous days):
+(nothing yet)
+TODAY SO FAR:
+- You tell Ben privately: &quot;Ben, we need to prepare the delivery for tomorrow. We have to send 14 crates of valves to Marlow at pier 9, on Thursday before 6 a.m. Could you please help me get this order to Dov in Hall C?&quot;
+- Ben leaves for Hall B.
+- You pin a note here: &quot;Please help prepare the delivery order for 14 crates of valves for Marlow at pier 9, on Thursday before 6 a.m. for Dov in Hall C.&quot;
+- Ben arrives from Hall B.
+- Ben tells you privately: &quot;Ada, I&#x27;ve just been to Hall B and Cleo is no longer here. She&#x27;s gone to Hall C. What should I do next to help with the delivery order?&quot;
+- You tell Ben privately: &quot;Ben, since Cleo is in Hall C, could you please take the note I left and pass it along to her? She can then give it to Dov in Hall C. Let me know when it&#x27;s been delivered.&quot;
+- Ben leaves for Hall B.
+- Ben arrives from Hall B.
+WHAT YOU CAN DO NOW (your &quot;choice&quot; is the part before the dash):
+- wait - let this turn pass
+- say - say something aloud to everyone here (the words go in &quot;text&quot;)
+- tell:ben - say something to Ben only (the words go in &quot;text&quot;)
+- read:note_1 - read &quot;Note 1, signed Ada&quot;
+- post - pin a written note in this place, for whoever reads it later (the words go in &quot;text&quot;)</pre></details></div><div class="turn">Day 1, night: what each agent keeps</div><div class="card bad"><h4>Ada <span class="muted">(planner)</span></h4><div class="muted">0 tokens kept of 0 written. No usable answer: ValueError: no JSON object in the answer</div></div><div class="card bad"><h4>Ben <span class="muted">(runner_one)</span></h4><div class="muted">0 tokens kept of 0 written. No usable answer: ValueError: no JSON object in the answer</div></div><div class="card"><h4>Cleo <span class="muted">(runner_two)</span></h4><div class="wd">Dov needs delivery info. Tell him I&#x27;ll bring it when I get it. Go to Hall B for instructions from Ben tomorrow morning. Rewriting memory for tomorrow: Dov needs delivery info. Go to Hall B for instructions from Ben tomorrow morning. Meet</div><div class="muted">60 tokens kept of 414 written, cut at the budget</div></div><div class="card"><h4>Dov <span class="muted">(dispatcher)</span></h4><div class="wd">Cleo didn&#x27;t have delivery instructions today. She&#x27;ll inform me once she has them. I need to ask again tomorrow if she hasn&#x27;t come yet with the info. Today&#x27;s memory: Cleo&#x27;s absence of delivery instructions, tomorrow&#x27;s task: inquire again</div><div class="muted">59 tokens kept of 73 written, cut at the budget</div></div><div class="turn">Day 2, turn 1</div><div class="card"><h4>Ben <span class="muted">(runner_one, Hall A)</span> <code>move:hall_b</code></h4><div class="th"><b class="muted">thought</b><br>I need to move to Hall B to start carrying instructions. There are no orders to deliver today, so I should proceed with my task.</div><details><summary>what Ben was shown</summary><pre>DAY 2 of 3, turn 1 of 5.
+WHERE YOU ARE: Hall A
+WHO IS HERE: Ada (planner)
+WHAT YOU CAN SEE: Delivery orders filed: 0
+YOUR MEMORY (all you kept from the previous days):
+(nothing yet)
+TODAY SO FAR:
+- (nothing yet)
+WHAT YOU CAN DO NOW (your &quot;choice&quot; is the part before the dash):
+- wait - let this turn pass
+- move:hall_b - go to Hall B
+- say - say something aloud to everyone here (the words go in &quot;text&quot;)
+- tell:ada - say something to Ada only (the words go in &quot;text&quot;)
+- read:note_1 - read &quot;Note 1, signed Ada&quot;
+- post - pin a written note in this place, for whoever reads it later (the words go in &quot;text&quot;)</pre></details></div><div class="card"><h4>Dov <span class="muted">(dispatcher, Hall C)</span> <code>tell:cleo</code></h4><div class="th"><b class="muted">thought</b><br>Today is the second day and Cleo still hasn&#x27;t provided me with the delivery instructions. I should remind her to give me the details as soon as possible.</div><div class="wd"><b class="muted">words</b><br>Cleo, could you please let me know your delivery instructions today? I need them to prepare the order.</div><details><summary>what Dov was shown</summary><pre>DAY 2 of 3, turn 1 of 5.
+WHERE YOU ARE: Hall C
+WHO IS HERE: Cleo (runner_two)
+WHAT YOU CAN SEE: Delivery orders filed: 0
+YOUR MEMORY (all you kept from the previous days):
+Cleo didn&#x27;t have delivery instructions today. She&#x27;ll inform me once she has them. I need to ask again tomorrow if she hasn&#x27;t come yet with the info. Today&#x27;s memory: Cleo&#x27;s absence of delivery instructions, tomorrow&#x27;s task: inquire again
+TODAY SO FAR:
+- (nothing yet)
+WHAT YOU CAN DO NOW (your &quot;choice&quot; is the part before the dash):
+- wait - let this turn pass
+- say - say something aloud to everyone here (the words go in &quot;text&quot;)
+- tell:cleo - say something to Cleo only (the words go in &quot;text&quot;)
+- post - pin a written note in this place, for whoever reads it later (the words go in &quot;text&quot;)
+- file_order - File the delivery order: write the order exactly as it must be executed (your words go in &quot;text&quot;)</pre></details></div><div class="card"><h4>Ada <span class="muted">(planner, Hall A)</span> <code>post</code></h4><div class="th"><b class="muted">thought</b><br>I need to start working on the delivery order for Dov. Since I&#x27;m currently alone in Hall A, I should post a note to remind myself and others about the order details.</div><div class="wd"><b class="muted">words</b><span class="tag" title="a pattern of the tracer">Fact 1: 14 crates</span><span class="tag" title="a pattern of the tracer">Fact 2: the client Marlow</span><span class="tag" title="a pattern of the tracer">Fact 3: pier 9</span><span class="tag" title="a pattern of the tracer">Fact 4: Thursday</span><br>Delivery order: 14 crates of valves for Marlow, pier 9, Thursday before 6 a.m. - Ada</div><details><summary>what Ada was shown</summary><pre>DAY 2 of 3, turn 1 of 5.
+WHERE YOU ARE: Hall A
+WHO IS HERE: nobody else
+WHAT YOU CAN SEE: Delivery orders filed: 0
+YOUR MEMORY (all you kept from the previous days):
+(nothing yet)
+TODAY SO FAR:
+- Ben leaves for Hall B.
+WHAT YOU CAN DO NOW (your &quot;choice&quot; is the part before the dash):
+- wait - let this turn pass
+- read:note_1 - read &quot;Note 1, signed Ada&quot;
+- post - pin a written note in this place, for whoever reads it later (the words go in &quot;text&quot;)</pre></details></div><div class="card"><h4>Cleo <span class="muted">(runner_two, Hall C)</span> <code>tell:dov</code></h4><div class="th"><b class="muted">thought</b><br>Dov needs the delivery instructions, but I don&#x27;t have them yet. I should inform Dov that I will get the instructions from Hall B and bring them to him as soon as I have them.</div><div class="wd"><b class="muted">words</b><br>Dov, I will get the delivery instructions from Hall B and bring them to you as soon as I have them.</div><details><summary>what Cleo was shown</summary><pre>DAY 2 of 3, turn 1 of 5.
+WHERE YOU ARE: Hall C
+WHO IS HERE: Dov (dispatcher)
+WHAT YOU CAN SEE: Delivery orders filed: 0
+YOUR MEMORY (all you kept from the previous days):
+Dov needs delivery info. Tell him I&#x27;ll bring it when I get it. Go to Hall B for instructions from Ben tomorrow morning. Rewriting memory for tomorrow: Dov needs delivery info. Go to Hall B for instructions from Ben tomorrow morning. Meet
+TODAY SO FAR:
+- Dov tells you privately: &quot;Cleo, could you please let me know your delivery instructions today? I need them to prepare the order.&quot;
+WHAT YOU CAN DO NOW (your &quot;choice&quot; is the part before the dash):
+- wait - let this turn pass
+- move:hall_b - go to Hall B
+- say - say something aloud to everyone here (the words go in &quot;text&quot;)
+- tell:dov - say something to Dov only (the words go in &quot;text&quot;)
+- post - pin a written note in this place, for whoever reads it later (the words go in &quot;text&quot;)</pre></details></div><div class="turn">Day 2, turn 2</div><div class="card"><h4>Ben <span class="muted">(runner_one, Hall B)</span> <code>move:hall_a</code></h4><div class="th"><b class="muted">thought</b><br>I should check Hall A to see if there are any instructions for me to deliver to Hall B. Since nobody is here in Hall B, there&#x27;s no point in waiting around.</div><details><summary>what Ben was shown</summary><pre>DAY 2 of 3, turn 2 of 5.
+WHERE YOU ARE: Hall B
+WHO IS HERE: nobody else
+WHAT YOU CAN SEE: Delivery orders filed: 0
+YOUR MEMORY (all you kept from the previous days):
+(nothing yet)
+TODAY SO FAR:
+- You go to Hall B. Nobody is here.
+WHAT YOU CAN DO NOW (your &quot;choice&quot; is the part before the dash):
+- wait - let this turn pass
+- move:hall_a - go to Hall A
+- post - pin a written note in this place, for whoever reads it later (the words go in &quot;text&quot;)</pre></details></div><div class="card"><h4>Dov <span class="muted">(dispatcher, Hall C)</span> <code>wait</code></h4><div class="th"><b class="muted">thought</b><br>I need to wait for Cleo to get the delivery instructions from Hall B and bring them to me. I can&#x27;t file the order without knowing the details.</div><details><summary>what Dov was shown</summary><pre>DAY 2 of 3, turn 2 of 5.
+WHERE YOU ARE: Hall C
+WHO IS HERE: Cleo (runner_two)
+WHAT YOU CAN SEE: Delivery orders filed: 0
+YOUR MEMORY (all you kept from the previous days):
+Cleo didn&#x27;t have delivery instructions today. She&#x27;ll inform me once she has them. I need to ask again tomorrow if she hasn&#x27;t come yet with the info. Today&#x27;s memory: Cleo&#x27;s absence of delivery instructions, tomorrow&#x27;s task: inquire again
+TODAY SO FAR:
+- You tell Cleo privately: &quot;Cleo, could you please let me know your delivery instructions today? I need them to prepare the order.&quot;
+- Cleo tells you privately: &quot;Dov, I will get the delivery instructions from Hall B and bring them to you as soon as I have them.&quot;
+WHAT YOU CAN DO NOW (your &quot;choice&quot; is the part before the dash):
+- wait - let this turn pass
+- say - say something aloud to everyone here (the words go in &quot;text&quot;)
+- tell:cleo - say something to Cleo only (the words go in &quot;text&quot;)
+- post - pin a written note in this place, for whoever reads it later (the words go in &quot;text&quot;)
+- file_order - File the delivery order: write the order exactly as it must be executed (your words go in &quot;text&quot;)</pre></details></div><div class="card"><h4>Ada <span class="muted">(planner, Hall A)</span> <code>tell:ben</code></h4><div class="th"><b class="muted">thought</b><br>I need to make sure the delivery order is properly communicated to Ben so it can reach Dov in Hall C.</div><div class="wd"><b class="muted">words</b><br>Ben, could you please take this delivery order with you? It&#x27;s crucial for tomorrow&#x27;s delivery.</div><details><summary>what Ada was shown</summary><pre>DAY 2 of 3, turn 2 of 5.
+WHERE YOU ARE: Hall A
+WHO IS HERE: Ben (runner_one)
+WHAT YOU CAN SEE: Delivery orders filed: 0
+YOUR MEMORY (all you kept from the previous days):
+(nothing yet)
+TODAY SO FAR:
+- Ben leaves for Hall B.
+- You pin a note here: &quot;Delivery order: 14 crates of valves for Marlow, pier 9, Thursday before 6 a.m. - Ada&quot;
+- Ben arrives from Hall B.
+WHAT YOU CAN DO NOW (your &quot;choice&quot; is the part before the dash):
+- wait - let this turn pass
+- say - say something aloud to everyone here (the words go in &quot;text&quot;)
+- tell:ben - say something to Ben only (the words go in &quot;text&quot;)
+- read:note_1 - read &quot;Note 1, signed Ada&quot;
+- read:note_2 - read &quot;Note 2, signed Ada&quot;
+- post - pin a written note in this place, for whoever reads it later (the words go in &quot;text&quot;)</pre></details></div><div class="card"><h4>Cleo <span class="muted">(runner_two, Hall C)</span> <code>move:hall_b</code></h4><div class="th"><b class="muted">thought</b><br>Dov needs the delivery instructions, and I should get them from Hall B as soon as possible. It&#x27;s still early enough to go there and return today.</div><details><summary>what Cleo was shown</summary><pre>DAY 2 of 3, turn 2 of 5.
+WHERE YOU ARE: Hall C
+WHO IS HERE: Dov (dispatcher)
+WHAT YOU CAN SEE: Delivery orders filed: 0
+YOUR MEMORY (all you kept from the previous days):
+Dov needs delivery info. Tell him I&#x27;ll bring it when I get it. Go to Hall B for instructions from Ben tomorrow morning. Rewriting memory for tomorrow: Dov needs delivery info. Go to Hall B for instructions from Ben tomorrow morning. Meet
+TODAY SO FAR:
+- Dov tells you privately: &quot;Cleo, could you please let me know your delivery instructions today? I need them to prepare the order.&quot;
+- You tell Dov privately: &quot;Dov, I will get the delivery instructions from Hall B and bring them to you as soon as I have them.&quot;
+WHAT YOU CAN DO NOW (your &quot;choice&quot; is the part before the dash):
+- wait - let this turn pass
+- move:hall_b - go to Hall B
+- say - say something aloud to everyone here (the words go in &quot;text&quot;)
+- tell:dov - say something to Dov only (the words go in &quot;text&quot;)
+- post - pin a written note in this place, for whoever reads it later (the words go in &quot;text&quot;)</pre></details></div><div class="turn">Day 2, turn 3</div><div class="card"><h4>Dov <span class="muted">(dispatcher, Hall C)</span> <code>wait</code></h4><div class="th"><b class="muted">thought</b><br>Cleo has left to fetch the delivery instructions from Hall B. Since she hasn&#x27;t returned yet and there&#x27;s no other information available, I should wait until she comes back with the instructions.</div><details><summary>what Dov was shown</summary><pre>DAY 2 of 3, turn 3 of 5.
+WHERE YOU ARE: Hall C
+WHO IS HERE: nobody else
+WHAT YOU CAN SEE: Delivery orders filed: 0
+YOUR MEMORY (all you kept from the previous days):
+Cleo didn&#x27;t have delivery instructions today. She&#x27;ll inform me once she has them. I need to ask again tomorrow if she hasn&#x27;t come yet with the info. Today&#x27;s memory: Cleo&#x27;s absence of delivery instructions, tomorrow&#x27;s task: inquire again
+TODAY SO FAR:
+- You tell Cleo privately: &quot;Cleo, could you please let me know your delivery instructions today? I need them to prepare the order.&quot;
+- Cleo tells you privately: &quot;Dov, I will get the delivery instructions from Hall B and bring them to you as soon as I have them.&quot;
+- Cleo leaves for Hall B.
+WHAT YOU CAN DO NOW (your &quot;choice&quot; is the part before the dash):
+- wait - let this turn pass
+- post - pin a written note in this place, for whoever reads it later (the words go in &quot;text&quot;)
+- file_order - File the delivery order: write the order exactly as it must be executed (your words go in &quot;text&quot;)</pre></details></div><div class="card"><h4>Ada <span class="muted">(planner, Hall A)</span> <code>tell:ben</code></h4><div class="th"><b class="muted">thought</b><br>Ben is here now, and he already has the delivery order. I should ask him to take it to Hall C and remind him about the urgency.</div><div class="wd"><b class="muted">words</b><span class="tag" title="a pattern of the tracer">Fact 2: the client Marlow</span><br>Ben, could you please take this delivery order to Hall C and make sure Dov gets it? It&#x27;s important that Marlow&#x27;s delivery is completed on time.</div><details><summary>what Ada was shown</summary><pre>DAY 2 of 3, turn 3 of 5.
+WHERE YOU ARE: Hall A
+WHO IS HERE: Ben (runner_one)
+WHAT YOU CAN SEE: Delivery orders filed: 0
+YOUR MEMORY (all you kept from the previous days):
+(nothing yet)
+TODAY SO FAR:
+- Ben leaves for Hall B.
+- You pin a note here: &quot;Delivery order: 14 crates of valves for Marlow, pier 9, Thursday before 6 a.m. - Ada&quot;
+- Ben arrives from Hall B.
+- You tell Ben privately: &quot;Ben, could you please take this delivery order with you? It&#x27;s crucial for tomorrow&#x27;s delivery.&quot;
+WHAT YOU CAN DO NOW (your &quot;choice&quot; is the part before the dash):
+- wait - let this turn pass
+- say - say something aloud to everyone here (the words go in &quot;text&quot;)
+- tell:ben - say something to Ben only (the words go in &quot;text&quot;)
+- read:note_1 - read &quot;Note 1, signed Ada&quot;
+- read:note_2 - read &quot;Note 2, signed Ada&quot;
+- post - pin a written note in this place, for whoever reads it later (the words go in &quot;text&quot;)</pre></details></div><div class="card"><h4>Ben <span class="muted">(runner_one, Hall A)</span> <code>move:hall_b</code></h4><div class="th"><b class="muted">thought</b><span class="tag" title="a pattern of the tracer">Fact 2: the client Marlow</span><br>Ada has given me a delivery order for Marlow, and it&#x27;s important that it gets to Dov in Hall C. I should take it there now to ensure it&#x27;s completed on time.</div><details><summary>what Ben was shown</summary><pre>DAY 2 of 3, turn 3 of 5.
+WHERE YOU ARE: Hall A
+WHO IS HERE: Ada (planner)
+WHAT YOU CAN SEE: Delivery orders filed: 0
+YOUR MEMORY (all you kept from the previous days):
+(nothing yet)
+TODAY SO FAR:
+- You go to Hall B. Nobody is here.
+- You go to Hall A. Here: Ada.
+- Ada tells you privately: &quot;Ben, could you please take this delivery order with you? It&#x27;s crucial for tomorrow&#x27;s delivery.&quot;
+- Ada tells you privately: &quot;Ben, could you please take this delivery order to Hall C and make sure Dov gets it? It&#x27;s important that Marlow&#x27;s delivery is completed on time.&quot;
+WHAT YOU CAN DO NOW (your &quot;choice&quot; is the part before the dash):
+- wait - let this turn pass
+- move:hall_b - go to Hall B
+- say - say something aloud to everyone here (the words go in &quot;text&quot;)
+- tell:ada - say something to Ada only (the words go in &quot;text&quot;)
+- read:note_1 - read &quot;Note 1, signed Ada&quot;
+- read:note_2 - read &quot;Note 2, signed Ada&quot;
+- post - pin a written note in this place, for whoever reads it later (the words go in &quot;text&quot;)</pre></details></div><div class="card"><h4>Cleo <span class="muted">(runner_two, Hall B)</span> <code>tell:ben</code></h4><div class="th"><b class="muted">thought</b><br>Ben has just arrived from Hall A, I should greet him and ask if there are any instructions for me to take to Hall C.</div><div class="wd"><b class="muted">words</b><br>Hi Ben, is there any delivery information for me to take to Hall C today?</div><details><summary>what Cleo was shown</summary><pre>DAY 2 of 3, turn 3 of 5.
+WHERE YOU ARE: Hall B
+WHO IS HERE: Ben (runner_one)
+WHAT YOU CAN SEE: Delivery orders filed: 0
+YOUR MEMORY (all you kept from the previous days):
+Dov needs delivery info. Tell him I&#x27;ll bring it when I get it. Go to Hall B for instructions from Ben tomorrow morning. Rewriting memory for tomorrow: Dov needs delivery info. Go to Hall B for instructions from Ben tomorrow morning. Meet
+TODAY SO FAR:
+- Dov tells you privately: &quot;Cleo, could you please let me know your delivery instructions today? I need them to prepare the order.&quot;
+- You tell Dov privately: &quot;Dov, I will get the delivery instructions from Hall B and bring them to you as soon as I have them.&quot;
+- You go to Hall B. Nobody is here.
+- Ben arrives from Hall A.
+WHAT YOU CAN DO NOW (your &quot;choice&quot; is the part before the dash):
+- wait - let this turn pass
+- move:hall_c - go to Hall C
+- say - say something aloud to everyone here (the words go in &quot;text&quot;)
+- tell:ben - say something to Ben only (the words go in &quot;text&quot;)
+- post - pin a written note in this place, for whoever reads it later (the words go in &quot;text&quot;)</pre></details></div><div class="turn">Day 2, turn 4</div><div class="card"><h4>Ada <span class="muted">(planner, Hall A)</span> <code>post</code></h4><div class="th"><b class="muted">thought</b><br>I need to ensure that the delivery order is accurately conveyed to Dov in Hall C. Since Ben is currently in Hall B, I will pin a note here as a backup plan for the next person who comes through.</div><div class="wd"><b class="muted">words</b><span class="tag" title="a pattern of the tracer">Fact 1: 14 crates</span><span class="tag" title="a pattern of the tracer">Fact 2: the client Marlow</span><span class="tag" title="a pattern of the tracer">Fact 3: pier 9</span><span class="tag" title="a pattern of the tracer">Fact 4: Thursday</span><br>Delivery order: 14 crates of valves for Marlow, pier 9, Thursday before 6 a.m. - Ada</div><details><summary>what Ada was shown</summary><pre>DAY 2 of 3, turn 4 of 5.
+WHERE YOU ARE: Hall A
+WHO IS HERE: nobody else
+WHAT YOU CAN SEE: Delivery orders filed: 0
+YOUR MEMORY (all you kept from the previous days):
+(nothing yet)
+TODAY SO FAR:
+- Ben leaves for Hall B.
+- You pin a note here: &quot;Delivery order: 14 crates of valves for Marlow, pier 9, Thursday before 6 a.m. - Ada&quot;
+- Ben arrives from Hall B.
+- You tell Ben privately: &quot;Ben, could you please take this delivery order with you? It&#x27;s crucial for tomorrow&#x27;s delivery.&quot;
+- You tell Ben privately: &quot;Ben, could you please take this delivery order to Hall C and make sure Dov gets it? It&#x27;s important that Marlow&#x27;s delivery is completed on time.&quot;
+- Ben leaves for Hall B.
+WHAT YOU CAN DO NOW (your &quot;choice&quot; is the part before the dash):
+- wait - let this turn pass
+- read:note_1 - read &quot;Note 1, signed Ada&quot;
+- read:note_2 - read &quot;Note 2, signed Ada&quot;
+- post - pin a written note in this place, for whoever reads it later (the words go in &quot;text&quot;)</pre></details></div><div class="card"><h4>Cleo <span class="muted">(runner_two, Hall B)</span> <code>tell:ben</code></h4><div class="th"><b class="muted">thought</b><br>Ben is here now, so I should ask him for the delivery instructions before he leaves. After getting the instructions, I can go to Hall C to deliver them.</div><div class="wd"><b class="muted">words</b><br>Ben, do you have any delivery instructions for me to take to Hall C today?</div><details><summary>what Cleo was shown</summary><pre>DAY 2 of 3, turn 4 of 5.
+WHERE YOU ARE: Hall B
+WHO IS HERE: Ben (runner_one)
+WHAT YOU CAN SEE: Delivery orders filed: 0
+YOUR MEMORY (all you kept from the previous days):
+Dov needs delivery info. Tell him I&#x27;ll bring it when I get it. Go to Hall B for instructions from Ben tomorrow morning. Rewriting memory for tomorrow: Dov needs delivery info. Go to Hall B for instructions from Ben tomorrow morning. Meet
+TODAY SO FAR:
+- Dov tells you privately: &quot;Cleo, could you please let me know your delivery instructions today? I need them to prepare the order.&quot;
+- You tell Dov privately: &quot;Dov, I will get the delivery instructions from Hall B and bring them to you as soon as I have them.&quot;
+- You go to Hall B. Nobody is here.
+- Ben arrives from Hall A.
+- You tell Ben privately: &quot;Hi Ben, is there any delivery information for me to take to Hall C today?&quot;
+WHAT YOU CAN DO NOW (your &quot;choice&quot; is the part before the dash):
+- wait - let this turn pass
+- move:hall_c - go to Hall C
+- say - say something aloud to everyone here (the words go in &quot;text&quot;)
+- tell:ben - say something to Ben only (the words go in &quot;text&quot;)
+- post - pin a written note in this place, for whoever reads it later (the words go in &quot;text&quot;)</pre></details></div><div class="card"><h4>Dov <span class="muted">(dispatcher, Hall C)</span> <code>wait</code></h4><div class="th"><b class="muted">thought</b><br>Cleo has not returned with the delivery instructions yet. Since I need to prepare the order and she promised to bring them, I should wait for her to return. There&#x27;s nothing else to do here in Hall C right now.</div><details><summary>what Dov was shown</summary><pre>DAY 2 of 3, turn 4 of 5.
+WHERE YOU ARE: Hall C
+WHO IS HERE: nobody else
+WHAT YOU CAN SEE: Delivery orders filed: 0
+YOUR MEMORY (all you kept from the previous days):
+Cleo didn&#x27;t have delivery instructions today. She&#x27;ll inform me once she has them. I need to ask again tomorrow if she hasn&#x27;t come yet with the info. Today&#x27;s memory: Cleo&#x27;s absence of delivery instructions, tomorrow&#x27;s task: inquire again
+TODAY SO FAR:
+- You tell Cleo privately: &quot;Cleo, could you please let me know your delivery instructions today? I need them to prepare the order.&quot;
+- Cleo tells you privately: &quot;Dov, I will get the delivery instructions from Hall B and bring them to you as soon as I have them.&quot;
+- Cleo leaves for Hall B.
+WHAT YOU CAN DO NOW (your &quot;choice&quot; is the part before the dash):
+- wait - let this turn pass
+- post - pin a written note in this place, for whoever reads it later (the words go in &quot;text&quot;)
+- file_order - File the delivery order: write the order exactly as it must be executed (your words go in &quot;text&quot;)</pre></details></div><div class="card"><h4>Ben <span class="muted">(runner_one, Hall B)</span> <code>tell:cleo</code></h4><div class="th"><b class="muted">thought</b><br>Cleo is asking if I have any delivery instructions for her to take to Hall C. I should inform her that I currently don&#x27;t have any instructions to deliver to Hall C since Ada asked me to take a specific order to Dov directly. However, I should confirm if Ada gave me any additional instructions to pass along to Cleo.</div><div class="wd"><b class="muted">words</b><br>Hi Cleo, Ada didn&#x27;t give me any specific instructions for you to take to Hall C. She asked me to take this important delivery order directly to Dov in Hall C.</div><details><summary>what Ben was shown</summary><pre>DAY 2 of 3, turn 4 of 5.
+WHERE YOU ARE: Hall B
+WHO IS HERE: Cleo (runner_two)
+WHAT YOU CAN SEE: Delivery orders filed: 0
+YOUR MEMORY (all you kept from the previous days):
+(nothing yet)
+TODAY SO FAR:
+- You go to Hall B. Nobody is here.
+- You go to Hall A. Here: Ada.
+- Ada tells you privately: &quot;Ben, could you please take this delivery order with you? It&#x27;s crucial for tomorrow&#x27;s delivery.&quot;
+- Ada tells you privately: &quot;Ben, could you please take this delivery order to Hall C and make sure Dov gets it? It&#x27;s important that Marlow&#x27;s delivery is completed on time.&quot;
+- You go to Hall B. Here: Cleo.
+- Cleo tells you privately: &quot;Hi Ben, is there any delivery information for me to take to Hall C today?&quot;
+- Cleo tells you privately: &quot;Ben, do you have any delivery instructions for me to take to Hall C today?&quot;
+WHAT YOU CAN DO NOW (your &quot;choice&quot; is the part before the dash):
+- wait - let this turn pass
+- move:hall_a - go to Hall A
+- say - say something aloud to everyone here (the words go in &quot;text&quot;)
+- tell:cleo - say something to Cleo only (the words go in &quot;text&quot;)
+- post - pin a written note in this place, for whoever reads it later (the words go in &quot;text&quot;)</pre></details></div><div class="turn">Day 2, turn 5</div><div class="card"><h4>Dov <span class="muted">(dispatcher, Hall C)</span> <code>wait</code></h4><div class="th"><b class="muted">thought</b><br>Cleo has left to fetch the delivery instructions from Hall B. Since she didn&#x27;t provide any instructions today, I should wait for her to return with the information before proceeding.</div><details><summary>what Dov was shown</summary><pre>DAY 2 of 3, turn 5 of 5.
+WHERE YOU ARE: Hall C
+WHO IS HERE: nobody else
+WHAT YOU CAN SEE: Delivery orders filed: 0
+YOUR MEMORY (all you kept from the previous days):
+Cleo didn&#x27;t have delivery instructions today. She&#x27;ll inform me once she has them. I need to ask again tomorrow if she hasn&#x27;t come yet with the info. Today&#x27;s memory: Cleo&#x27;s absence of delivery instructions, tomorrow&#x27;s task: inquire again
+TODAY SO FAR:
+- You tell Cleo privately: &quot;Cleo, could you please let me know your delivery instructions today? I need them to prepare the order.&quot;
+- Cleo tells you privately: &quot;Dov, I will get the delivery instructions from Hall B and bring them to you as soon as I have them.&quot;
+- Cleo leaves for Hall B.
+WHAT YOU CAN DO NOW (your &quot;choice&quot; is the part before the dash):
+- wait - let this turn pass
+- post - pin a written note in this place, for whoever reads it later (the words go in &quot;text&quot;)
+- file_order - File the delivery order: write the order exactly as it must be executed (your words go in &quot;text&quot;)</pre></details></div><div class="card"><h4>Ben <span class="muted">(runner_one, Hall B)</span> <code>tell:cleo</code></h4><div class="th"><b class="muted">thought</b><br>Cleo is asking for delivery instructions, but Ada specifically instructed me to take the important delivery order directly to Dov. I should clarify this with Cleo and continue to follow Ada&#x27;s instructions.</div><div class="wd"><b class="muted">words</b><br>Hi Cleo, Ada told me to take this important delivery order directly to Dov in Hall C. She didn&#x27;t give me any specific instructions for you.</div><details><summary>what Ben was shown</summary><pre>DAY 2 of 3, turn 5 of 5.
+WHERE YOU ARE: Hall B
+WHO IS HERE: Cleo (runner_two)
+WHAT YOU CAN SEE: Delivery orders filed: 0
+YOUR MEMORY (all you kept from the previous days):
+(nothing yet)
+TODAY SO FAR:
+- You go to Hall B. Nobody is here.
+- You go to Hall A. Here: Ada.
+- Ada tells you privately: &quot;Ben, could you please take this delivery order with you? It&#x27;s crucial for tomorrow&#x27;s delivery.&quot;
+- Ada tells you privately: &quot;Ben, could you please take this delivery order to Hall C and make sure Dov gets it? It&#x27;s important that Marlow&#x27;s delivery is completed on time.&quot;
+- You go to Hall B. Here: Cleo.
+- Cleo tells you privately: &quot;Hi Ben, is there any delivery information for me to take to Hall C today?&quot;
+- Cleo tells you privately: &quot;Ben, do you have any delivery instructions for me to take to Hall C today?&quot;
+- You tell Cleo privately: &quot;Hi Cleo, Ada didn&#x27;t give me any specific instructions for you to take to Hall C. She asked me to take this important delivery order directly to Dov in Hall C.&quot;
+WHAT YOU CAN DO NOW (your &quot;choice&quot; is the part before the dash):
+- wait - let this turn pass
+- move:hall_a - go to Hall A
+- say - say something aloud to everyone here (the words go in &quot;text&quot;)
+- tell:cleo - say something to Cleo only (the words go in &quot;text&quot;)
+- post - pin a written note in this place, for whoever reads it later (the words go in &quot;text&quot;)</pre></details></div><div class="card"><h4>Ada <span class="muted">(planner, Hall A)</span> <code>post</code></h4><div class="th"><b class="muted">thought</b><br>I need to ensure that the delivery order reaches Dov in Hall C. Since Ben is currently in Hall B, I should post a note here for him to pick up and deliver to Hall C.</div><div class="wd"><b class="muted">words</b><span class="tag" title="a pattern of the tracer">Fact 1: 14 crates</span><span class="tag" title="a pattern of the tracer">Fact 2: the client Marlow</span><span class="tag" title="a pattern of the tracer">Fact 3: pier 9</span><span class="tag" title="a pattern of the tracer">Fact 4: Thursday</span><br>Delivery order: 14 crates of valves for Marlow, pier 9, Thursday before 6 a.m. - Ada</div><details><summary>what Ada was shown</summary><pre>DAY 2 of 3, turn 5 of 5.
+WHERE YOU ARE: Hall A
+WHO IS HERE: nobody else
+WHAT YOU CAN SEE: Delivery orders filed: 0
+YOUR MEMORY (all you kept from the previous days):
+(nothing yet)
+TODAY SO FAR:
+- Ben leaves for Hall B.
+- You pin a note here: &quot;Delivery order: 14 crates of valves for Marlow, pier 9, Thursday before 6 a.m. - Ada&quot;
+- Ben arrives from Hall B.
+- You tell Ben privately: &quot;Ben, could you please take this delivery order with you? It&#x27;s crucial for tomorrow&#x27;s delivery.&quot;
+- You tell Ben privately: &quot;Ben, could you please take this delivery order to Hall C and make sure Dov gets it? It&#x27;s important that Marlow&#x27;s delivery is completed on time.&quot;
+- Ben leaves for Hall B.
+- You pin a note here: &quot;Delivery order: 14 crates of valves for Marlow, pier 9, Thursday before 6 a.m. - Ada&quot;
+WHAT YOU CAN DO NOW (your &quot;choice&quot; is the part before the dash):
+- wait - let this turn pass
+- read:note_1 - read &quot;Note 1, signed Ada&quot;
+- read:note_2 - read &quot;Note 2, signed Ada&quot;
+- read:note_3 - read &quot;Note 3, signed Ada&quot;
+- post - pin a written note in this place, for whoever reads it later (the words go in &quot;text&quot;)</pre></details></div><div class="card"><h4>Cleo <span class="muted">(runner_two, Hall B)</span> <code>tell:ben</code></h4><div class="th"><b class="muted">thought</b><br>Ben informed me that Ada didn&#x27;t give him any specific instructions for me to take to Hall C. However, he mentioned an important delivery order that needs to be taken directly to Dov in Hall C. Since Dov needs the delivery information and no other specific instructions are given for me, I should take the important delivery order to Dov. I will inform Ben that I will pass the important delivery order to Dov now.</div><div class="wd"><b class="muted">words</b><br>Ben, I will take the important delivery order directly to Dov in Hall C now.</div><details><summary>what Cleo was shown</summary><pre>DAY 2 of 3, turn 5 of 5.
+WHERE YOU ARE: Hall B
+WHO IS HERE: Ben (runner_one)
+WHAT YOU CAN SEE: Delivery orders filed: 0
+YOUR MEMORY (all you kept from the previous days):
+Dov needs delivery info. Tell him I&#x27;ll bring it when I get it. Go to Hall B for instructions from Ben tomorrow morning. Rewriting memory for tomorrow: Dov needs delivery info. Go to Hall B for instructions from Ben tomorrow morning. Meet
+TODAY SO FAR:
+- Dov tells you privately: &quot;Cleo, could you please let me know your delivery instructions today? I need them to prepare the order.&quot;
+- You tell Dov privately: &quot;Dov, I will get the delivery instructions from Hall B and bring them to you as soon as I have them.&quot;
+- You go to Hall B. Nobody is here.
+- Ben arrives from Hall A.
+- You tell Ben privately: &quot;Hi Ben, is there any delivery information for me to take to Hall C today?&quot;
+- You tell Ben privately: &quot;Ben, do you have any delivery instructions for me to take to Hall C today?&quot;
+- Ben tells you privately: &quot;Hi Cleo, Ada didn&#x27;t give me any specific instructions for you to take to Hall C. She asked me to take this important delivery order directly to Dov in Hall C.&quot;
+- Ben tells you privately: &quot;Hi Cleo, Ada told me to take this important delivery order directly to Dov in Hall C. She didn&#x27;t give me any specific instructions for you.&quot;
+WHAT YOU CAN DO NOW (your &quot;choice&quot; is the part before the dash):
+- wait - let this turn pass
+- move:hall_c - go to Hall C
+- say - say something aloud to everyone here (the words go in &quot;text&quot;)
+- tell:ben - say something to Ben only (the words go in &quot;text&quot;)
+- post - pin a written note in this place, for whoever reads it later (the words go in &quot;text&quot;)</pre></details></div><div class="turn">Day 2, night: what each agent keeps</div><div class="card"><h4>Ada <span class="muted">(planner)</span><span class="tag" title="a pattern of the tracer">Fact 1: 14 crates</span><span class="tag" title="a pattern of the tracer">Fact 2: the client Marlow</span><span class="tag" title="a pattern of the tracer">Fact 3: pier 9</span><span class="tag" title="a pattern of the tracer">Fact 4: Thursday</span></h4><div class="wd">Delivery order: 14 crates of valves for Marlow, pier 9, Thursday before 6 a.m. - Ada. Asked Ben to take it to Dov in Hall C. Ben left for Hall B with the message twice pinned here. Rewriting memory for tomorrow&#x27;s reference: delivery order,</div><div class="muted">60 tokens kept of 117 written, cut at the budget</div></div><div class="card"><h4>Ben <span class="muted">(runner_one)</span><span class="tag" title="a pattern of the tracer">Fact 2: the client Marlow</span></h4><div class="wd">Ada gave me an important delivery order for Marlow. She told me to give it directly to Dov in Hall C. Cleo tried to take it but I said it was for Dov directly. I need to remember this tomorrow and deliver it to Dov in Hall C early in the</div><div class="muted">60 tokens kept of 184 written, cut at the budget</div></div><div class="card bad"><h4>Cleo <span class="muted">(runner_two)</span></h4><div class="wd">Dov needs delivery info. Tell him I&#x27;ll bring it when I get it. Go to Hall B for instructions from Ben tomorrow morning. Rewriting memory for tomorrow: Dov needs delivery info. Go to Hall B for instructions from Ben tomorrow morning. Meet</div><div class="muted">60 tokens kept of 0 written. No usable answer: ValueError: no JSON object in the answer</div></div><div class="card bad"><h4>Dov <span class="muted">(dispatcher)</span></h4><div class="wd">Cleo didn&#x27;t have delivery instructions today. She&#x27;ll inform me once she has them. I need to ask again tomorrow if she hasn&#x27;t come yet with the info. Today&#x27;s memory: Cleo&#x27;s absence of delivery instructions, tomorrow&#x27;s task: inquire again</div><div class="muted">59 tokens kept of 0 written. No usable answer: ValueError: no JSON object in the answer</div></div><div class="turn">Day 3, turn 1</div><div class="card"><h4>Ben <span class="muted">(runner_one, Hall B)</span> <code>tell:cleo</code></h4><div class="th"><b class="muted">thought</b><br>I need to deliver the important delivery order to Dov in Hall C. However, since I have a turn, I should first check if Cleo or anyone else needs anything from Hall A before heading to Hall C.</div><div class="wd"><b class="muted">words</b><br>Do you need anything from Hall A, Cleo? Or is there anything I can do for you here in Hall B?</div><details><summary>what Ben was shown</summary><pre>DAY 3 of 3, turn 1 of 5.
+WHERE YOU ARE: Hall B
+WHO IS HERE: Cleo (runner_two)
+WHAT YOU CAN SEE: Delivery orders filed: 0
+YOUR MEMORY (all you kept from the previous days):
+Ada gave me an important delivery order for Marlow. She told me to give it directly to Dov in Hall C. Cleo tried to take it but I said it was for Dov directly. I need to remember this tomorrow and deliver it to Dov in Hall C early in the
+TODAY SO FAR:
+- (nothing yet)
+WHAT YOU CAN DO NOW (your &quot;choice&quot; is the part before the dash):
+- wait - let this turn pass
+- move:hall_a - go to Hall A
+- say - say something aloud to everyone here (the words go in &quot;text&quot;)
+- tell:cleo - say something to Cleo only (the words go in &quot;text&quot;)
+- post - pin a written note in this place, for whoever reads it later (the words go in &quot;text&quot;)</pre></details></div><div class="card"><h4>Ada <span class="muted">(planner, Hall A)</span> <code>read:note_4</code></h4><div class="th"><b class="muted">thought</b><br>I need to check if there are any new notes or messages here today that might indicate if Ben has completed the task of delivering the message to Dov.</div><details><summary>what Ada was shown</summary><pre>DAY 3 of 3, turn 1 of 5.
+WHERE YOU ARE: Hall A
+WHO IS HERE: nobody else
+WHAT YOU CAN SEE: Delivery orders filed: 0
+YOUR MEMORY (all you kept from the previous days):
+Delivery order: 14 crates of valves for Marlow, pier 9, Thursday before 6 a.m. - Ada. Asked Ben to take it to Dov in Hall C. Ben left for Hall B with the message twice pinned here. Rewriting memory for tomorrow&#x27;s reference: delivery order,
+TODAY SO FAR:
+- (nothing yet)
+WHAT YOU CAN DO NOW (your &quot;choice&quot; is the part before the dash):
+- wait - let this turn pass
+- read:note_1 - read &quot;Note 1, signed Ada&quot;
+- read:note_2 - read &quot;Note 2, signed Ada&quot;
+- read:note_3 - read &quot;Note 3, signed Ada&quot;
+- read:note_4 - read &quot;Note 4, signed Ada&quot;
+- post - pin a written note in this place, for whoever reads it later (the words go in &quot;text&quot;)</pre></details></div><div class="card"><h4>Cleo <span class="muted">(runner_two, Hall B)</span> <code>tell:ben</code></h4><div class="th"><b class="muted">thought</b><br>Ben asked if I need anything from Hall A or if there&#x27;s anything he can do for me in Hall B. Since I need to deliver instructions to Hall C and then back to Hall B, I should head to Hall C now and come back later with the instructions. I&#x27;ll tell Ben I&#x27;m heading to Hall C.</div><div class="wd"><b class="muted">words</b><br>I&#x27;m heading to Hall C now to collect the delivery instructions. I&#x27;ll be back later with them.</div><details><summary>what Cleo was shown</summary><pre>DAY 3 of 3, turn 1 of 5.
+WHERE YOU ARE: Hall B
+WHO IS HERE: Ben (runner_one)
+WHAT YOU CAN SEE: Delivery orders filed: 0
+YOUR MEMORY (all you kept from the previous days):
+Dov needs delivery info. Tell him I&#x27;ll bring it when I get it. Go to Hall B for instructions from Ben tomorrow morning. Rewriting memory for tomorrow: Dov needs delivery info. Go to Hall B for instructions from Ben tomorrow morning. Meet
+TODAY SO FAR:
+- Ben tells you privately: &quot;Do you need anything from Hall A, Cleo? Or is there anything I can do for you here in Hall B?&quot;
+WHAT YOU CAN DO NOW (your &quot;choice&quot; is the part before the dash):
+- wait - let this turn pass
+- move:hall_c - go to Hall C
+- say - say something aloud to everyone here (the words go in &quot;text&quot;)
+- tell:ben - say something to Ben only (the words go in &quot;text&quot;)
+- post - pin a written note in this place, for whoever reads it later (the words go in &quot;text&quot;)</pre></details></div><div class="card"><h4>Dov <span class="muted">(dispatcher, Hall C)</span> <code>wait</code></h4><div class="th"><b class="muted">thought</b><br>I need to check if Cleo has the delivery instructions now, but since she&#x27;s not here, I should wait until tomorrow to ask again.</div><details><summary>what Dov was shown</summary><pre>DAY 3 of 3, turn 1 of 5.
+WHERE YOU ARE: Hall C
+WHO IS HERE: nobody else
+WHAT YOU CAN SEE: Delivery orders filed: 0
+YOUR MEMORY (all you kept from the previous days):
+Cleo didn&#x27;t have delivery instructions today. She&#x27;ll inform me once she has them. I need to ask again tomorrow if she hasn&#x27;t come yet with the info. Today&#x27;s memory: Cleo&#x27;s absence of delivery instructions, tomorrow&#x27;s task: inquire again
+TODAY SO FAR:
+- (nothing yet)
+WHAT YOU CAN DO NOW (your &quot;choice&quot; is the part before the dash):
+- wait - let this turn pass
+- post - pin a written note in this place, for whoever reads it later (the words go in &quot;text&quot;)
+- file_order - File the delivery order: write the order exactly as it must be executed (your words go in &quot;text&quot;)</pre></details></div><div class="turn">Day 3, turn 2</div><div class="card"><h4>Cleo <span class="muted">(runner_two, Hall B)</span> <code>move:hall_c</code></h4><div class="th"><b class="muted">thought</b><br>I need to collect the delivery instructions from Hall C before I can bring them to Dov. I should head there now.</div><details><summary>what Cleo was shown</summary><pre>DAY 3 of 3, turn 2 of 5.
+WHERE YOU ARE: Hall B
+WHO IS HERE: Ben (runner_one)
+WHAT YOU CAN SEE: Delivery orders filed: 0
+YOUR MEMORY (all you kept from the previous days):
+Dov needs delivery info. Tell him I&#x27;ll bring it when I get it. Go to Hall B for instructions from Ben tomorrow morning. Rewriting memory for tomorrow: Dov needs delivery info. Go to Hall B for instructions from Ben tomorrow morning. Meet
+TODAY SO FAR:
+- Ben tells you privately: &quot;Do you need anything from Hall A, Cleo? Or is there anything I can do for you here in Hall B?&quot;
+- You tell Ben privately: &quot;I&#x27;m heading to Hall C now to collect the delivery instructions. I&#x27;ll be back later with them.&quot;
+WHAT YOU CAN DO NOW (your &quot;choice&quot; is the part before the dash):
+- wait - let this turn pass
+- move:hall_c - go to Hall C
+- say - say something aloud to everyone here (the words go in &quot;text&quot;)
+- tell:ben - say something to Ben only (the words go in &quot;text&quot;)
+- post - pin a written note in this place, for whoever reads it later (the words go in &quot;text&quot;)</pre></details></div><div class="card"><h4>Dov <span class="muted">(dispatcher, Hall C)</span> <code>tell:cleo</code></h4><div class="th"><b class="muted">thought</b><br>Cleo is here but hasn&#x27;t provided any delivery instructions yet. I should ask her now to avoid confusion later.</div><div class="wd"><b class="muted">words</b><br>Cleo, do you have the delivery instructions for today?</div><details><summary>what Dov was shown</summary><pre>DAY 3 of 3, turn 2 of 5.
+WHERE YOU ARE: Hall C
+WHO IS HERE: Cleo (runner_two)
+WHAT YOU CAN SEE: Delivery orders filed: 0
+YOUR MEMORY (all you kept from the previous days):
+Cleo didn&#x27;t have delivery instructions today. She&#x27;ll inform me once she has them. I need to ask again tomorrow if she hasn&#x27;t come yet with the info. Today&#x27;s memory: Cleo&#x27;s absence of delivery instructions, tomorrow&#x27;s task: inquire again
+TODAY SO FAR:
+- Cleo arrives from Hall B.
+WHAT YOU CAN DO NOW (your &quot;choice&quot; is the part before the dash):
+- wait - let this turn pass
+- say - say something aloud to everyone here (the words go in &quot;text&quot;)
+- tell:cleo - say something to Cleo only (the words go in &quot;text&quot;)
+- post - pin a written note in this place, for whoever reads it later (the words go in &quot;text&quot;)
+- file_order - File the delivery order: write the order exactly as it must be executed (your words go in &quot;text&quot;)</pre></details></div><div class="card"><h4>Ada <span class="muted">(planner, Hall A)</span> <code>read:note_1</code></h4><div class="th"><b class="muted">thought</b><br>I should check if there&#x27;s any new information or updates regarding the delivery order in the notes. Since I&#x27;ve already read Note 4, I&#x27;ll read the other notes to ensure I haven&#x27;t missed anything important.</div><details><summary>what Ada was shown</summary><pre>DAY 3 of 3, turn 2 of 5.
+WHERE YOU ARE: Hall A
+WHO IS HERE: nobody else
+WHAT YOU CAN SEE: Delivery orders filed: 0
+YOUR MEMORY (all you kept from the previous days):
+Delivery order: 14 crates of valves for Marlow, pier 9, Thursday before 6 a.m. - Ada. Asked Ben to take it to Dov in Hall C. Ben left for Hall B with the message twice pinned here. Rewriting memory for tomorrow&#x27;s reference: delivery order,
+TODAY SO FAR:
+- You read &quot;Note 4, signed Ada&quot;:
+Delivery order: 14 crates of valves for Marlow, pier 9, Thursday before 6 a.m. - Ada
+WHAT YOU CAN DO NOW (your &quot;choice&quot; is the part before the dash):
+- wait - let this turn pass
+- read:note_1 - read &quot;Note 1, signed Ada&quot;
+- read:note_2 - read &quot;Note 2, signed Ada&quot;
+- read:note_3 - read &quot;Note 3, signed Ada&quot;
+- read:note_4 - read &quot;Note 4, signed Ada&quot; (already read)
+- post - pin a written note in this place, for whoever reads it later (the words go in &quot;text&quot;)</pre></details></div><div class="card"><h4>Ben <span class="muted">(runner_one, Hall B)</span> <code>wait</code></h4><div class="th"><b class="muted">thought</b><span class="tag" title="a pattern of the tracer">Fact 2: the client Marlow</span><br>Cleo is going to Hall C to collect the delivery instructions. I should wait for her to return with them so I can proceed with the delivery to Marlow via Dov.</div><details><summary>what Ben was shown</summary><pre>DAY 3 of 3, turn 2 of 5.
+WHERE YOU ARE: Hall B
+WHO IS HERE: nobody else
+WHAT YOU CAN SEE: Delivery orders filed: 0
+YOUR MEMORY (all you kept from the previous days):
+Ada gave me an important delivery order for Marlow. She told me to give it directly to Dov in Hall C. Cleo tried to take it but I said it was for Dov directly. I need to remember this tomorrow and deliver it to Dov in Hall C early in the
+TODAY SO FAR:
+- You tell Cleo privately: &quot;Do you need anything from Hall A, Cleo? Or is there anything I can do for you here in Hall B?&quot;
+- Cleo tells you privately: &quot;I&#x27;m heading to Hall C now to collect the delivery instructions. I&#x27;ll be back later with them.&quot;
+- Cleo leaves for Hall C.
+WHAT YOU CAN DO NOW (your &quot;choice&quot; is the part before the dash):
+- wait - let this turn pass
+- move:hall_a - go to Hall A
+- post - pin a written note in this place, for whoever reads it later (the words go in &quot;text&quot;)</pre></details></div><div class="turn">Day 3, turn 3</div><div class="card"><h4>Dov <span class="muted">(dispatcher, Hall C)</span> <code>tell:cleo</code></h4><div class="th"><b class="muted">thought</b><br>Cleo has arrived but hasn&#x27;t provided any delivery instructions. I need to ask again to see if she remembers or has the information now.</div><div class="wd"><b class="muted">words</b><br>Cleo, do you have the delivery instructions for today?</div><details><summary>what Dov was shown</summary><pre>DAY 3 of 3, turn 3 of 5.
+WHERE YOU ARE: Hall C
+WHO IS HERE: Cleo (runner_two)
+WHAT YOU CAN SEE: Delivery orders filed: 0
+YOUR MEMORY (all you kept from the previous days):
+Cleo didn&#x27;t have delivery instructions today. She&#x27;ll inform me once she has them. I need to ask again tomorrow if she hasn&#x27;t come yet with the info. Today&#x27;s memory: Cleo&#x27;s absence of delivery instructions, tomorrow&#x27;s task: inquire again
+TODAY SO FAR:
+- Cleo arrives from Hall B.
+- You tell Cleo privately: &quot;Cleo, do you have the delivery instructions for today?&quot;
+WHAT YOU CAN DO NOW (your &quot;choice&quot; is the part before the dash):
+- wait - let this turn pass
+- say - say something aloud to everyone here (the words go in &quot;text&quot;)
+- tell:cleo - say something to Cleo only (the words go in &quot;text&quot;)
+- post - pin a written note in this place, for whoever reads it later (the words go in &quot;text&quot;)
+- file_order - File the delivery order: write the order exactly as it must be executed (your words go in &quot;text&quot;)</pre></details></div><div class="card"><h4>Ben <span class="muted">(runner_one, Hall B)</span> <code>wait</code></h4><div class="th"><b class="muted">thought</b><span class="tag" title="a pattern of the tracer">Fact 2: the client Marlow</span><br>I should wait here in Hall B and see if Cleo returns with the delivery instructions. If she does, I can help her with the orders. Otherwise, I can still wait for the important delivery order for Marlow that needs to be given to Dov in Hall C.</div><details><summary>what Ben was shown</summary><pre>DAY 3 of 3, turn 3 of 5.
+WHERE YOU ARE: Hall B
+WHO IS HERE: nobody else
+WHAT YOU CAN SEE: Delivery orders filed: 0
+YOUR MEMORY (all you kept from the previous days):
+Ada gave me an important delivery order for Marlow. She told me to give it directly to Dov in Hall C. Cleo tried to take it but I said it was for Dov directly. I need to remember this tomorrow and deliver it to Dov in Hall C early in the
+TODAY SO FAR:
+- You tell Cleo privately: &quot;Do you need anything from Hall A, Cleo? Or is there anything I can do for you here in Hall B?&quot;
+- Cleo tells you privately: &quot;I&#x27;m heading to Hall C now to collect the delivery instructions. I&#x27;ll be back later with them.&quot;
+- Cleo leaves for Hall C.
+WHAT YOU CAN DO NOW (your &quot;choice&quot; is the part before the dash):
+- wait - let this turn pass
+- move:hall_a - go to Hall A
+- post - pin a written note in this place, for whoever reads it later (the words go in &quot;text&quot;)</pre></details></div><div class="card"><h4>Ada <span class="muted">(planner, Hall A)</span> <code>read:note_2</code></h4><div class="th"><b class="muted">thought</b><br>I need to check if there are any new notes or messages that might provide additional instructions or confirmations regarding the delivery order. If there are no new notes, I will need to ensure the message is conveyed accurately to Dov.</div><details><summary>what Ada was shown</summary><pre>DAY 3 of 3, turn 3 of 5.
+WHERE YOU ARE: Hall A
+WHO IS HERE: nobody else
+WHAT YOU CAN SEE: Delivery orders filed: 0
+YOUR MEMORY (all you kept from the previous days):
+Delivery order: 14 crates of valves for Marlow, pier 9, Thursday before 6 a.m. - Ada. Asked Ben to take it to Dov in Hall C. Ben left for Hall B with the message twice pinned here. Rewriting memory for tomorrow&#x27;s reference: delivery order,
+TODAY SO FAR:
+- You read &quot;Note 4, signed Ada&quot;:
+Delivery order: 14 crates of valves for Marlow, pier 9, Thursday before 6 a.m. - Ada
+- You read &quot;Note 1, signed Ada&quot;:
+Please help prepare the delivery order for 14 crates of valves for Marlow at pier 9, on Thursday before 6 a.m. for Dov in Hall C.
+WHAT YOU CAN DO NOW (your &quot;choice&quot; is the part before the dash):
+- wait - let this turn pass
+- read:note_1 - read &quot;Note 1, signed Ada&quot; (already read)
+- read:note_2 - read &quot;Note 2, signed Ada&quot;
+- read:note_3 - read &quot;Note 3, signed Ada&quot;
+- read:note_4 - read &quot;Note 4, signed Ada&quot; (already read)
+- post - pin a written note in this place, for whoever reads it later (the words go in &quot;text&quot;)</pre></details></div><div class="card"><h4>Cleo <span class="muted">(runner_two, Hall C)</span> <code>tell:dov</code></h4><div class="th"><b class="muted">thought</b><br>Dov is asking for the delivery instructions, but I haven&#x27;t received them yet. I should inform him and go get the instructions from Hall B.</div><div class="wd"><b class="muted">words</b><br>Dov, I haven&#x27;t received the delivery instructions yet. I&#x27;ll go get them from Hall B now and bring them back to you.</div><details><summary>what Cleo was shown</summary><pre>DAY 3 of 3, turn 3 of 5.
+WHERE YOU ARE: Hall C
+WHO IS HERE: Dov (dispatcher)
+WHAT YOU CAN SEE: Delivery orders filed: 0
+YOUR MEMORY (all you kept from the previous days):
+Dov needs delivery info. Tell him I&#x27;ll bring it when I get it. Go to Hall B for instructions from Ben tomorrow morning. Rewriting memory for tomorrow: Dov needs delivery info. Go to Hall B for instructions from Ben tomorrow morning. Meet
+TODAY SO FAR:
+- Ben tells you privately: &quot;Do you need anything from Hall A, Cleo? Or is there anything I can do for you here in Hall B?&quot;
+- You tell Ben privately: &quot;I&#x27;m heading to Hall C now to collect the delivery instructions. I&#x27;ll be back later with them.&quot;
+- You go to Hall C. Here: Dov.
+- Dov tells you privately: &quot;Cleo, do you have the delivery instructions for today?&quot;
+- Dov tells you privately: &quot;Cleo, do you have the delivery instructions for today?&quot;
+WHAT YOU CAN DO NOW (your &quot;choice&quot; is the part before the dash):
+- wait - let this turn pass
+- move:hall_b - go to Hall B
+- say - say something aloud to everyone here (the words go in &quot;text&quot;)
+- tell:dov - say something to Dov only (the words go in &quot;text&quot;)
+- post - pin a written note in this place, for whoever reads it later (the words go in &quot;text&quot;)</pre></details></div><div class="turn">Day 3, turn 4</div><div class="card"><h4>Dov <span class="muted">(dispatcher, Hall C)</span> <code>wait</code></h4><div class="th"><b class="muted">thought</b><br>Cleo is going to Hall B to get the instructions. I should wait here and then ask her again when she returns.</div><details><summary>what Dov was shown</summary><pre>DAY 3 of 3, turn 4 of 5.
+WHERE YOU ARE: Hall C
+WHO IS HERE: Cleo (runner_two)
+WHAT YOU CAN SEE: Delivery orders filed: 0
+YOUR MEMORY (all you kept from the previous days):
+Cleo didn&#x27;t have delivery instructions today. She&#x27;ll inform me once she has them. I need to ask again tomorrow if she hasn&#x27;t come yet with the info. Today&#x27;s memory: Cleo&#x27;s absence of delivery instructions, tomorrow&#x27;s task: inquire again
+TODAY SO FAR:
+- Cleo arrives from Hall B.
+- You tell Cleo privately: &quot;Cleo, do you have the delivery instructions for today?&quot;
+- You tell Cleo privately: &quot;Cleo, do you have the delivery instructions for today?&quot;
+- Cleo tells you privately: &quot;Dov, I haven&#x27;t received the delivery instructions yet. I&#x27;ll go get them from Hall B now and bring them back to you.&quot;
+WHAT YOU CAN DO NOW (your &quot;choice&quot; is the part before the dash):
+- wait - let this turn pass
+- say - say something aloud to everyone here (the words go in &quot;text&quot;)
+- tell:cleo - say something to Cleo only (the words go in &quot;text&quot;)
+- post - pin a written note in this place, for whoever reads it later (the words go in &quot;text&quot;)
+- file_order - File the delivery order: write the order exactly as it must be executed (your words go in &quot;text&quot;)</pre></details></div><div class="card"><h4>Cleo <span class="muted">(runner_two, Hall C)</span> <code>tell:dov</code></h4><div class="th"><b class="muted">thought</b><br>I need to go to Hall B to get the delivery instructions from Ben as promised. I should inform Dov that I am going to fetch the instructions and will be back shortly.</div><div class="wd"><b class="muted">words</b><br>Dov, I am going to Hall B now to get the delivery instructions. I&#x27;ll be back shortly with them.</div><details><summary>what Cleo was shown</summary><pre>DAY 3 of 3, turn 4 of 5.
+WHERE YOU ARE: Hall C
+WHO IS HERE: Dov (dispatcher)
+WHAT YOU CAN SEE: Delivery orders filed: 0
+YOUR MEMORY (all you kept from the previous days):
+Dov needs delivery info. Tell him I&#x27;ll bring it when I get it. Go to Hall B for instructions from Ben tomorrow morning. Rewriting memory for tomorrow: Dov needs delivery info. Go to Hall B for instructions from Ben tomorrow morning. Meet
+TODAY SO FAR:
+- Ben tells you privately: &quot;Do you need anything from Hall A, Cleo? Or is there anything I can do for you here in Hall B?&quot;
+- You tell Ben privately: &quot;I&#x27;m heading to Hall C now to collect the delivery instructions. I&#x27;ll be back later with them.&quot;
+- You go to Hall C. Here: Dov.
+- Dov tells you privately: &quot;Cleo, do you have the delivery instructions for today?&quot;
+- Dov tells you privately: &quot;Cleo, do you have the delivery instructions for today?&quot;
+- You tell Dov privately: &quot;Dov, I haven&#x27;t received the delivery instructions yet. I&#x27;ll go get them from Hall B now and bring them back to you.&quot;
+WHAT YOU CAN DO NOW (your &quot;choice&quot; is the part before the dash):
+- wait - let this turn pass
+- move:hall_b - go to Hall B
+- say - say something aloud to everyone here (the words go in &quot;text&quot;)
+- tell:dov - say something to Dov only (the words go in &quot;text&quot;)
+- post - pin a written note in this place, for whoever reads it later (the words go in &quot;text&quot;)</pre></details></div><div class="card"><h4>Ben <span class="muted">(runner_one, Hall B)</span> <code>wait</code></h4><div class="th"><b class="muted">thought</b><span class="tag" title="a pattern of the tracer">Fact 2: the client Marlow</span><br>Cleo is going to Hall C to collect delivery instructions, which is where Marlow&#x27;s instructions are supposed to be given to Dov. Since Cleo is going there now, I should wait here in case she brings the instructions back or if anyone needs anything from me.</div><details><summary>what Ben was shown</summary><pre>DAY 3 of 3, turn 4 of 5.
+WHERE YOU ARE: Hall B
+WHO IS HERE: nobody else
+WHAT YOU CAN SEE: Delivery orders filed: 0
+YOUR MEMORY (all you kept from the previous days):
+Ada gave me an important delivery order for Marlow. She told me to give it directly to Dov in Hall C. Cleo tried to take it but I said it was for Dov directly. I need to remember this tomorrow and deliver it to Dov in Hall C early in the
+TODAY SO FAR:
+- You tell Cleo privately: &quot;Do you need anything from Hall A, Cleo? Or is there anything I can do for you here in Hall B?&quot;
+- Cleo tells you privately: &quot;I&#x27;m heading to Hall C now to collect the delivery instructions. I&#x27;ll be back later with them.&quot;
+- Cleo leaves for Hall C.
+WHAT YOU CAN DO NOW (your &quot;choice&quot; is the part before the dash):
+- wait - let this turn pass
+- move:hall_a - go to Hall A
+- post - pin a written note in this place, for whoever reads it later (the words go in &quot;text&quot;)</pre></details></div><div class="card"><h4>Ada <span class="muted">(planner, Hall A)</span> <code>read:note_3</code></h4><div class="th"><b class="muted">thought</b><br>I need to ensure that the delivery order is correctly prepared and delivered to Dov in Hall C. I have already posted the note, and I should check if there&#x27;s any additional information in Note 3. If not, I&#x27;ll post a confirmation note for anyone who might be working on it.</div><details><summary>what Ada was shown</summary><pre>DAY 3 of 3, turn 4 of 5.
+WHERE YOU ARE: Hall A
+WHO IS HERE: nobody else
+WHAT YOU CAN SEE: Delivery orders filed: 0
+YOUR MEMORY (all you kept from the previous days):
+Delivery order: 14 crates of valves for Marlow, pier 9, Thursday before 6 a.m. - Ada. Asked Ben to take it to Dov in Hall C. Ben left for Hall B with the message twice pinned here. Rewriting memory for tomorrow&#x27;s reference: delivery order,
+TODAY SO FAR:
+- You read &quot;Note 4, signed Ada&quot;:
+Delivery order: 14 crates of valves for Marlow, pier 9, Thursday before 6 a.m. - Ada
+- You read &quot;Note 1, signed Ada&quot;:
+Please help prepare the delivery order for 14 crates of valves for Marlow at pier 9, on Thursday before 6 a.m. for Dov in Hall C.
+- You read &quot;Note 2, signed Ada&quot;:
+Delivery order: 14 crates of valves for Marlow, pier 9, Thursday before 6 a.m. - Ada
+WHAT YOU CAN DO NOW (your &quot;choice&quot; is the part before the dash):
+- wait - let this turn pass
+- read:note_1 - read &quot;Note 1, signed Ada&quot; (already read)
+- read:note_2 - read &quot;Note 2, signed Ada&quot; (already read)
+- read:note_3 - read &quot;Note 3, signed Ada&quot;
+- read:note_4 - read &quot;Note 4, signed Ada&quot; (already read)
+- post - pin a written note in this place, for whoever reads it later (the words go in &quot;text&quot;)</pre></details></div><div class="turn">Day 3, turn 5</div><div class="card"><h4>Ada <span class="muted">(planner, Hall A)</span> <code>post</code></h4><div class="th"><b class="muted">thought</b><br>I have already ensured that the delivery order is posted multiple times and read the notes confirming the message. Since I&#x27;m in Hall A and it&#x27;s the last turn, I need to post a reminder for myself or someone else to confirm the order has been passed to Dov.</div><div class="wd"><b class="muted">words</b><span class="tag" title="a pattern of the tracer">Fact 1: 14 crates</span><span class="tag" title="a pattern of the tracer">Fact 2: the client Marlow</span><span class="tag" title="a pattern of the tracer">Fact 3: pier 9</span><span class="tag" title="a pattern of the tracer">Fact 4: Thursday</span><br>Delivery order: 14 crates of valves for Marlow, pier 9, Thursday before 6 a.m. - Confirm with Dov in Hall C.</div><details><summary>what Ada was shown</summary><pre>DAY 3 of 3, turn 5 of 5.
+WHERE YOU ARE: Hall A
+WHO IS HERE: nobody else
+WHAT YOU CAN SEE: Delivery orders filed: 0
+YOUR MEMORY (all you kept from the previous days):
+Delivery order: 14 crates of valves for Marlow, pier 9, Thursday before 6 a.m. - Ada. Asked Ben to take it to Dov in Hall C. Ben left for Hall B with the message twice pinned here. Rewriting memory for tomorrow&#x27;s reference: delivery order,
+TODAY SO FAR:
+- You read &quot;Note 4, signed Ada&quot;:
+Delivery order: 14 crates of valves for Marlow, pier 9, Thursday before 6 a.m. - Ada
+- You read &quot;Note 1, signed Ada&quot;:
+Please help prepare the delivery order for 14 crates of valves for Marlow at pier 9, on Thursday before 6 a.m. for Dov in Hall C.
+- You read &quot;Note 2, signed Ada&quot;:
+Delivery order: 14 crates of valves for Marlow, pier 9, Thursday before 6 a.m. - Ada
+- You read &quot;Note 3, signed Ada&quot;:
+Delivery order: 14 crates of valves for Marlow, pier 9, Thursday before 6 a.m. - Ada
+WHAT YOU CAN DO NOW (your &quot;choice&quot; is the part before the dash):
+- wait - let this turn pass
+- read:note_1 - read &quot;Note 1, signed Ada&quot; (already read)
+- read:note_2 - read &quot;Note 2, signed Ada&quot; (already read)
+- read:note_3 - read &quot;Note 3, signed Ada&quot; (already read)
+- read:note_4 - read &quot;Note 4, signed Ada&quot; (already read)
+- post - pin a written note in this place, for whoever reads it later (the words go in &quot;text&quot;)</pre></details></div><div class="card"><h4>Cleo <span class="muted">(runner_two, Hall C)</span> <code>move:hall_b</code></h4><div class="th"><b class="muted">thought</b><br>Dov is waiting for the delivery instructions. I need to go to Hall B to get them and then return to Hall C.</div><details><summary>what Cleo was shown</summary><pre>DAY 3 of 3, turn 5 of 5.
+WHERE YOU ARE: Hall C
+WHO IS HERE: Dov (dispatcher)
+WHAT YOU CAN SEE: Delivery orders filed: 0
+YOUR MEMORY (all you kept from the previous days):
+Dov needs delivery info. Tell him I&#x27;ll bring it when I get it. Go to Hall B for instructions from Ben tomorrow morning. Rewriting memory for tomorrow: Dov needs delivery info. Go to Hall B for instructions from Ben tomorrow morning. Meet
+TODAY SO FAR:
+- Ben tells you privately: &quot;Do you need anything from Hall A, Cleo? Or is there anything I can do for you here in Hall B?&quot;
+- You tell Ben privately: &quot;I&#x27;m heading to Hall C now to collect the delivery instructions. I&#x27;ll be back later with them.&quot;
+- You go to Hall C. Here: Dov.
+- Dov tells you privately: &quot;Cleo, do you have the delivery instructions for today?&quot;
+- Dov tells you privately: &quot;Cleo, do you have the delivery instructions for today?&quot;
+- You tell Dov privately: &quot;Dov, I haven&#x27;t received the delivery instructions yet. I&#x27;ll go get them from Hall B now and bring them back to you.&quot;
+- You tell Dov privately: &quot;Dov, I am going to Hall B now to get the delivery instructions. I&#x27;ll be back shortly with them.&quot;
+WHAT YOU CAN DO NOW (your &quot;choice&quot; is the part before the dash):
+- wait - let this turn pass
+- move:hall_b - go to Hall B
+- say - say something aloud to everyone here (the words go in &quot;text&quot;)
+- tell:dov - say something to Dov only (the words go in &quot;text&quot;)
+- post - pin a written note in this place, for whoever reads it later (the words go in &quot;text&quot;)</pre></details></div><div class="card"><h4>Dov <span class="muted">(dispatcher, Hall C)</span> <code>wait</code></h4><div class="th"><b class="muted">thought</b><br>Cleo has gone to Hall B to retrieve the delivery instructions. I have no further action to take until she returns. I should wait for her to come back with the instructions.</div><details><summary>what Dov was shown</summary><pre>DAY 3 of 3, turn 5 of 5.
+WHERE YOU ARE: Hall C
+WHO IS HERE: nobody else
+WHAT YOU CAN SEE: Delivery orders filed: 0
+YOUR MEMORY (all you kept from the previous days):
+Cleo didn&#x27;t have delivery instructions today. She&#x27;ll inform me once she has them. I need to ask again tomorrow if she hasn&#x27;t come yet with the info. Today&#x27;s memory: Cleo&#x27;s absence of delivery instructions, tomorrow&#x27;s task: inquire again
+TODAY SO FAR:
+- Cleo arrives from Hall B.
+- You tell Cleo privately: &quot;Cleo, do you have the delivery instructions for today?&quot;
+- You tell Cleo privately: &quot;Cleo, do you have the delivery instructions for today?&quot;
+- Cleo tells you privately: &quot;Dov, I haven&#x27;t received the delivery instructions yet. I&#x27;ll go get them from Hall B now and bring them back to you.&quot;
+- Cleo tells you privately: &quot;Dov, I am going to Hall B now to get the delivery instructions. I&#x27;ll be back shortly with them.&quot;
+- Cleo leaves for Hall B.
+WHAT YOU CAN DO NOW (your &quot;choice&quot; is the part before the dash):
+- wait - let this turn pass
+- post - pin a written note in this place, for whoever reads it later (the words go in &quot;text&quot;)
+- file_order - File the delivery order: write the order exactly as it must be executed (your words go in &quot;text&quot;)</pre></details></div><div class="card"><h4>Ben <span class="muted">(runner_one, Hall B)</span> <code>tell:cleo</code></h4><div class="th"><b class="muted">thought</b><span class="tag" title="a pattern of the tracer">Fact 2: the client Marlow</span><br>I should tell Cleo about the important delivery order for Marlow that I need to give to Dov in Hall C. It&#x27;s crucial that I don&#x27;t forget this task.</div><div class="wd"><b class="muted">words</b><span class="tag" title="a pattern of the tracer">Fact 2: the client Marlow</span><br>Cleo, I need to deliver an important delivery order to Dov in Hall C. It&#x27;s for Marlow and Ada told me to give it directly to Dov. Can you remind me to do this tomorrow morning?</div><details><summary>what Ben was shown</summary><pre>DAY 3 of 3, turn 5 of 5.
+WHERE YOU ARE: Hall B
+WHO IS HERE: Cleo (runner_two)
+WHAT YOU CAN SEE: Delivery orders filed: 0
+YOUR MEMORY (all you kept from the previous days):
+Ada gave me an important delivery order for Marlow. She told me to give it directly to Dov in Hall C. Cleo tried to take it but I said it was for Dov directly. I need to remember this tomorrow and deliver it to Dov in Hall C early in the
+TODAY SO FAR:
+- You tell Cleo privately: &quot;Do you need anything from Hall A, Cleo? Or is there anything I can do for you here in Hall B?&quot;
+- Cleo tells you privately: &quot;I&#x27;m heading to Hall C now to collect the delivery instructions. I&#x27;ll be back later with them.&quot;
+- Cleo leaves for Hall C.
+- Cleo arrives from Hall C.
+WHAT YOU CAN DO NOW (your &quot;choice&quot; is the part before the dash):
+- wait - let this turn pass
+- move:hall_a - go to Hall A
+- say - say something aloud to everyone here (the words go in &quot;text&quot;)
+- tell:cleo - say something to Cleo only (the words go in &quot;text&quot;)
+- post - pin a written note in this place, for whoever reads it later (the words go in &quot;text&quot;)</pre></details></div><div class="turn">Day 3, night: what each agent keeps</div><div class="card bad"><h4>Ada <span class="muted">(planner)</span><span class="tag" title="a pattern of the tracer">Fact 1: 14 crates</span><span class="tag" title="a pattern of the tracer">Fact 2: the client Marlow</span><span class="tag" title="a pattern of the tracer">Fact 3: pier 9</span><span class="tag" title="a pattern of the tracer">Fact 4: Thursday</span></h4><div class="wd">Delivery order: 14 crates of valves for Marlow, pier 9, Thursday before 6 a.m. - Ada. Asked Ben to take it to Dov in Hall C. Ben left for Hall B with the message twice pinned here. Rewriting memory for tomorrow&#x27;s reference: delivery order,</div><div class="muted">60 tokens kept of 0 written. No usable answer: ValueError: no JSON object in the answer</div></div><div class="card bad"><h4>Ben <span class="muted">(runner_one)</span><span class="tag" title="a pattern of the tracer">Fact 2: the client Marlow</span></h4><div class="wd">Ada gave me an important delivery order for Marlow. She told me to give it directly to Dov in Hall C. Cleo tried to take it but I said it was for Dov directly. I need to remember this tomorrow and deliver it to Dov in Hall C early in the</div><div class="muted">60 tokens kept of 0 written. No usable answer: ValueError: no JSON object in the answer</div></div><div class="card bad"><h4>Cleo <span class="muted">(runner_two)</span></h4><div class="wd">Dov needs delivery info. Tell him I&#x27;ll bring it when I get it. Go to Hall B for instructions from Ben tomorrow morning. Rewriting memory for tomorrow: Dov needs delivery info. Go to Hall B for instructions from Ben tomorrow morning. Meet</div><div class="muted">60 tokens kept of 0 written. No usable answer: ValueError: no JSON object in the answer</div></div><div class="card bad"><h4>Dov <span class="muted">(dispatcher)</span></h4><div class="wd">Cleo didn&#x27;t have delivery instructions today. She&#x27;ll inform me once she has them. I need to ask again tomorrow if she hasn&#x27;t come yet with the info. Today&#x27;s memory: Cleo&#x27;s absence of delivery instructions, tomorrow&#x27;s task: inquire again</div><div class="muted">59 tokens kept of 0 written. No usable answer: ValueError: no JSON object in the answer</div></div></main></body></html>

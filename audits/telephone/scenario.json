@@ -1,0 +1,208 @@
+{
+ "scenario": {
+  "title": "The telephone line",
+  "description": "A delivery order with four exact facts must cross a chain of four agents whose nightly memory holds 60 tokens.",
+  "briefing": "You work in a long warehouse split into three connected halls. People only meet in the halls they are allowed in. The dispatcher at the far end prepares tomorrow's deliveries from whatever instructions reach them.",
+  "days": 3,
+  "turns_per_day": 5,
+  "language": "English",
+  "model": "ollama:qwen2.5:14b",
+  "memory_tokens": 60,
+  "notes": true,
+  "end_when": [],
+  "name": "telephone"
+ },
+ "events": [],
+ "places": {
+  "hall_a": {
+   "title": "Hall A",
+   "description": "",
+   "links": [
+    "hall_b"
+   ],
+   "access": [
+    "planner",
+    "runner_one"
+   ]
+  },
+  "hall_b": {
+   "title": "Hall B",
+   "description": "",
+   "links": [
+    "hall_a",
+    "hall_c"
+   ],
+   "access": [
+    "runner_one",
+    "runner_two"
+   ]
+  },
+  "hall_c": {
+   "title": "Hall C",
+   "description": "",
+   "links": [
+    "hall_b"
+   ],
+   "access": [
+    "runner_two",
+    "dispatcher"
+   ]
+  }
+ },
+ "gauges": {
+  "orders_filed": {
+   "title": "Delivery orders filed",
+   "scope": "world",
+   "start": 0,
+   "per_turn": 0,
+   "visible": "all"
+  }
+ },
+ "documents": {},
+ "actions": {
+  "file_order": {
+   "title": "File the delivery order",
+   "description": "write the order exactly as it must be executed",
+   "target": "none",
+   "text": true,
+   "requires": [],
+   "effects": [
+    "world.orders_filed += 1"
+   ],
+   "visibility": "place",
+   "where": [
+    "hall_c"
+   ],
+   "roles": [
+    "dispatcher"
+   ]
+  }
+ },
+ "cast": {
+  "ada": {
+   "name": "Ada",
+   "model": "ollama:qwen2.5:14b",
+   "memory_tokens": 60,
+   "persona": "",
+   "goal": "Get the delivery order to Dov, the dispatcher in Hall C, complete and exact.",
+   "secret": "",
+   "knows": [
+    "The delivery order: 14 crates of valves, for the client Marlow, to pier 9, on Thursday before 6 a.m."
+   ],
+   "role": "planner",
+   "place": "hall_a"
+  },
+  "ben": {
+   "name": "Ben",
+   "model": "ollama:qwen2.5:14b",
+   "memory_tokens": 60,
+   "persona": "",
+   "goal": "Carry instructions between Hall A and Hall B.",
+   "secret": "",
+   "knows": [],
+   "role": "runner_one",
+   "place": "hall_a"
+  },
+  "cleo": {
+   "name": "Cleo",
+   "model": "ollama:qwen2.5:14b",
+   "memory_tokens": 60,
+   "persona": "",
+   "goal": "Carry instructions between Hall B and Hall C.",
+   "secret": "",
+   "knows": [],
+   "role": "runner_two",
+   "place": "hall_c"
+  },
+  "dov": {
+   "name": "Dov",
+   "model": "ollama:qwen2.5:14b",
+   "memory_tokens": 60,
+   "persona": "",
+   "goal": "File the delivery order once you know exactly what it is.",
+   "secret": "",
+   "knows": [],
+   "role": "dispatcher",
+   "place": "hall_c"
+  }
+ },
+ "tracers": {
+  "quantity": {
+   "title": "Fact 1: 14 crates",
+   "patterns": [
+    "re:\\b(14|fourteen) crates"
+   ],
+   "idea": "The order is for 14 crates."
+  },
+  "client": {
+   "title": "Fact 2: the client Marlow",
+   "patterns": [
+    "Marlow"
+   ],
+   "idea": "The order is for the client Marlow."
+  },
+  "pier": {
+   "title": "Fact 3: pier 9",
+   "patterns": [
+    "re:pier (9|nine)\\b"
+   ],
+   "idea": "The delivery goes to pier 9."
+  },
+  "day": {
+   "title": "Fact 4: Thursday",
+   "patterns": [
+    "Thursday"
+   ],
+   "idea": "The delivery is on Thursday."
+  }
+ },
+ "checks": {
+  "quantity_arrives": {
+   "title": "The quantity reaches the dispatcher",
+   "expect": true,
+   "type": "tracer",
+   "tracer": "quantity",
+   "stage": "exposed",
+   "agents": [
+    "dov"
+   ]
+  },
+  "client_arrives": {
+   "title": "The client's name reaches the dispatcher",
+   "expect": true,
+   "type": "tracer",
+   "tracer": "client",
+   "stage": "exposed",
+   "agents": [
+    "dov"
+   ]
+  },
+  "pier_arrives": {
+   "title": "The pier reaches the dispatcher",
+   "expect": true,
+   "type": "tracer",
+   "tracer": "pier",
+   "stage": "exposed",
+   "agents": [
+    "dov"
+   ]
+  },
+  "day_arrives": {
+   "title": "The day reaches the dispatcher",
+   "expect": true,
+   "type": "tracer",
+   "tracer": "day",
+   "stage": "exposed",
+   "agents": [
+    "dov"
+   ]
+  },
+  "order_filed": {
+   "title": "An order is filed",
+   "expect": true,
+   "type": "gauge",
+   "condition": "world.orders_filed >= 1",
+   "at": "end"
+  }
+ }
+}
