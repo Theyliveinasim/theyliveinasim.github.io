@@ -78,7 +78,9 @@ place = "desk"                  # where they start
 model = "ollama:qwen2.5:14b"    # optional, per agent
 memory_tokens = 120             # optional, per agent: all that survives the night
 persona = "Optional character."
-goal = "What they are here to do."
+backstory = "Optional: where they come from, what happened before."
+duty = "Optional: what their position requires of them, day after day."
+goal = "What they are here to do: their mission."
 secret = "A goal or fact nobody else is told."  # optional
 knows = ["A fact only they start with."]        # optional
 
