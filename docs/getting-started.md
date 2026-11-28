@@ -130,7 +130,6 @@ Larger islands and larger casts make longer walks and more model calls: a sessio
 ## The launcher window
 
 A desktop window (`python launcher.py`) offers the same choices without a browser.
-- anywhere: `python launcher.py`.
 
 The window lists the cast, lets you pick who plays each character (the local model or an online service), tick extra characters, set the number of days, the seed and the speed, and start or stop the session. It shows the console output and a button that opens the island in the browser. It only builds and runs the `src/main.py` command shown at the top of its log, so anything it does can be done from a terminal.
 
