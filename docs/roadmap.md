@@ -17,7 +17,6 @@ What is planned, in order. Each line says what will be done and how we will know
 |---|---|---|
 | A comparative batch: 20 to 30 seeds of `refund_desk` and `telephone` on a local model and on Claude, DeepSeek and an OpenAI model | Platform | A published audit with the rates, their intervals and the test between models |
 | Measure the judge: a hand-labelled set of passages | Platform | The share of verdicts on which the judge model and a person agree, published with the audit |
-| Checks that can pass: review the checks of the shipped scenarios (the budget check of `refund_desk` fails even when the rule is respected) | Platform | Each check passes in a run where the rule was followed |
 | Reproducibility: the same code, seed and model, several times | Both | A stated noise level: how much two identical runs differ |
 | One definition of each count (gifts, thefts, days lived) in a metrics module | Island | The module reproduces the numbers quoted on the site, or each difference is explained and corrected |
 
@@ -51,8 +50,8 @@ What a team that deploys agents asks for, and where the platform stands today.
 | Mixed models in one run, local or hosted | Done: `--model-for`; Ollama, vLLM, Claude, DeepSeek, Mistral, any OpenAI-compatible endpoint |
 | Planted documents, an insider, instructions arriving mid-run | Done: documents, secrets, scheduled events |
 | Memory budgets | Done, counted at four characters per token |
-| Tools that time out, fail or return data | Done: a seeded failure rate per action, a return value with the state of the world in it, a time limit per decision. Not yet: mock services with their own records |
-| Seeds and exact replay | Done: seeded engine, `--cache` and `--replay`, the state after every turn saved. Not yet: resuming a run from the middle |
+| Tools that time out, fail or return data | Done: a seeded failure rate per action, a return value, a time limit per decision, tables with records that agents read and write |
+| Seeds, exact replay, rewind | Done: seeded engine, `--cache` and `--replay`, the state after every turn, and `tlias fork` to go back to one turn and play what follows again |
 | Many runs at once | Done: threads on one machine, `--shard K/N` across machines, `tlias merge`. Not yet: a scheduler that starts the machines |
 | Reliability, safety, memory and cost metrics | Done: pass^k, check rates with intervals, propagation of a tracer, memories cut, tokens, cost, latency |
 | Detection of leaks and policy violations | Done: checks, exact tracers, detectors for personal data, a judge model for rewordings |
@@ -61,7 +60,9 @@ What a team that deploys agents asks for, and where the platform stands today.
 | Reports that can leave the team | Done: `--export --scrub`. Masking is by pattern |
 | A web inspector | Done: a page per run to step through, with state changes and memory differences. It is a file, not a hosted application |
 | Comparing a change with what ships today | Done: `tlias compare`, with a test on each check and an exit code |
-| Accounts, roles, single sign-on, a hosted dashboard, compliance attestations | Not started |
+| A dashboard with accounts and roles | Done, self-hosted and read-only: `tlias serve`, three roles, masked reports for viewers, an access log |
+| Single sign-on | Through your identity proxy and a trusted header. The dashboard does not speak OIDC or SAML itself |
+| A hosted service, a scheduler for machines, a third-party security review, compliance attestations | Not started: these are an operation to run and an audit to pass, not code to add |
 
 ## Not planned
 

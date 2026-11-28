@@ -138,7 +138,7 @@ footer.site div{max-width:1180px;margin:0 auto;padding:22px 24px 40px;display:fl
 <table>
   <tr><th></th><th>L'île</th><th>Pilote plateforme</th><th>Plateforme auto-hébergée</th></tr>
   <tr><td>Pour</td><td>La recherche, l'enseignement, la curiosité</td><td>Une équipe qui veut une réponse en deux semaines : nos agents sont-ils prêts ?</td><td>Une équipe qui teste ses agents en continu</td></tr>
-  <tr><td>Ce que vous obtenez</td><td>Le moteur, la visionneuse, toutes les parties enregistrées</td><td>Votre situation écrite en scénario (ou votre équipe CrewAI, LangGraph ou AutoGen importée), un lot sur les modèles de votre choix, l'audit avec chaque exécution à parcourir, et un fichier de garde-fou pour votre chaîne d'intégration</td><td>La plateforme en conteneur : scénarios, importateurs, lots, audit, carte de score, garde-fou, comparaison, inspecteur, cache de rejeu, et les mises à jour</td></tr>
+  <tr><td>Ce que vous obtenez</td><td>Le moteur, la visionneuse, toutes les parties enregistrées</td><td>Votre situation écrite en scénario (ou votre équipe CrewAI, LangGraph ou AutoGen importée), un lot sur les modèles de votre choix, l'audit avec chaque exécution à parcourir, et un fichier de garde-fou pour votre chaîne d'intégration</td><td>La plateforme en conteneur : scénarios, importateurs, lots, audit, carte de score, garde-fou, comparaison, inspecteur, reprise à un tour, tableau de bord, cache de rejeu, et les mises à jour</td></tr>
   <tr><td>Où cela tourne</td><td>Votre ordinateur</td><td>Vos machines ou les nôtres, à votre choix</td><td>Votre réseau, conteneur coupé du réseau si vous le souhaitez. Aucune télémétrie</td></tr>
   <tr><td>Licence</td><td>Open source (MIT)</td><td>Contrat de service</td><td>Licence commerciale annuelle</td></tr>
   <tr><td>Prix</td><td>Gratuit</td><td>Prix fixe, sur demande</td><td>Sur demande</td></tr>
@@ -154,8 +154,8 @@ footer.site div{max-width:1180px;margin:0 auto;padding:22px 24px 40px;display:fl
 <h2 id="honest">Ce qui n'existe pas encore</h2>
 <p>Dit clairement, pour que personne n'achète sur une promesse :</p>
 <ul>
-  <li>Pas de service hébergé ni de tableau de bord avec comptes : un audit est un dossier de fichiers que l'on ouvre dans un navigateur.</li>
-  <li>Pas d'authentification unique, pas de rôles, pas d'attestation de conformité.</li>
+  <li>Pas de service hébergé : vous faites tourner vous-même la plateforme et son tableau de bord.</li>
+  <li>Le tableau de bord a des comptes et des rôles et reçoit l'authentification unique de votre proxy d'identité ; il ne parle pas lui-même OIDC ou SAML, n'a pas été revu par un tiers, et aucune attestation de conformité ne le couvre.</li>
   <li>La preuve disponible est un lot de dix exécutions avec un modèle local. Les modèles en ligne sont pris en charge et n'ont pas encore tourné sur un lot publié.</li>
   <li>Une équipe importée est une ébauche de banc d'essai : les outils sont simulés.</li>
 </ul>
