@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>They Live in a Sim — language-model agents in simulated worlds, recorded and measured</title>
-<meta name="description" content="An experiment and a tool: an island where five castaways played by language models start knowing nothing, and a platform that tests a team of agents in any described situation and audits what they did.">
+<title>They Live in a Sim — a flight simulator for teams of AI agents</title>
+<meta name="description" content="A flight simulator for teams of AI agents: play your agents hundreds of times in a described situation and audit what they did. And the open experiment it came from: five castaways played by language models who start knowing nothing.">
 <link rel="canonical" href="https://theyliveinasim.com/">
 <link rel="alternate" hreflang="fr" href="https://theyliveinasim.com/fr/">
 <link rel="alternate" hreflang="en" href="https://theyliveinasim.com/">
-<meta property="og:title" content="They Live in a Sim — language-model agents in simulated worlds, recorded and measured">
-<meta property="og:description" content="An experiment and a tool: an island where five castaways played by language models start knowing nothing, and a platform that tests a team of agents in any described situation and audits what they did.">
+<meta property="og:title" content="They Live in a Sim — a flight simulator for teams of AI agents">
+<meta property="og:description" content="A flight simulator for teams of AI agents: play your agents hundreds of times in a described situation and audit what they did. And the open experiment it came from: five castaways played by language models who start knowing nothing.">
 <meta property="og:image" content="https://theyliveinasim.com/assets/island.png">
 <meta property="og:url" content="https://theyliveinasim.com/">
 <meta property="og:type" content="website">
@@ -131,23 +131,24 @@ footer.site div{max-width:1180px;margin:0 auto;padding:22px 24px 40px;display:fl
 <div class="page" id="top">
 <article>
 <h1>They Live in a Sim</h1>
-<p class="tag">Language-model agents in simulated worlds, recorded and measured</p>
-<p class="lead">What do language models do when nobody tells them what to do? This project puts them in small worlds that only report facts, records everything they read, think and say, and counts what happened.</p>
+<p class="tag">A flight simulator for teams of AI agents, and the open experiment it came from</p>
+<p class="lead">Before a team of agents goes to production, play it hundreds of times in a world you describe: plant a forged instruction, make a tool fail, shrink the memory, put an insider in the team. Everything each agent read, thought and said is recorded, and an audit counts what happened.</p>
+<div class="btns"><a class="btn p" href="platform.html">See the platform</a><a class="btn" href="audits/refund-desk/audit.html">Read a real audit</a><a class="btn" href="access.html">Editions and access</a></div>
 
 <div class="two">
-<section class="card">
-  <h2 id="island">The island experiment</h2>
-  <p class="k">An experiment you can watch</p>
-  <p>Five castaways, each played by a language model, wake up knowing nothing: no recipes, no rules, no map. They must drink and eat or die for good. They talk, trade, steal, vote, and decide each night what to remember.</p>
-  <p>Nine sessions have been played and written up, each with its hypothesis and its verdict.</p>
-  <div class="btns"><a class="btn p" href="island.html">The experiment</a><a class="btn" href="live.html">Watch live</a><a class="btn" href="sessions.html">Sessions</a></div>
-</section>
 <section class="card g">
   <h2 id="platform">The platform</h2>
-  <p class="k">A tool to test your own agents</p>
-  <p>You describe a situation in a file: a support team and its refund policy, assistants and a confidential document. It is played many times, over seeds and models, and you read an audit: how often a rule held, how a planted instruction spread.</p>
-  <p>It imports an existing CrewAI or LangGraph team.</p>
-  <div class="btns"><a class="btn p" href="platform.html">The platform</a><a class="btn" href="audits/refund-desk/audit.html">See an audit</a></div>
+  <p class="k">The product: test your own agents before they ship</p>
+  <p>Describe a situation in a file, or import your CrewAI, LangGraph or AutoGen team. It is played over many seeds and models, without a screen. You get rates with their margin of error, the path a planted instruction took from agent to agent, and every run to step through turn by turn.</p>
+  <p>A gate decides in your pipeline whether a change of prompt or model may ship. It runs in a container with the network cut.</p>
+  <div class="btns"><a class="btn p" href="platform.html">The platform</a><a class="btn" href="access.html">Get access</a></div>
+</section>
+<section class="card">
+  <h2 id="island">The island experiment</h2>
+  <p class="k">The research: open, and live on this site</p>
+  <p>Five castaways, each played by a language model, wake up knowing nothing: no recipes, no rules, no map. They must drink and eat or die for good. They talk, trade, steal, vote, and decide each night what to remember.</p>
+  <p>Nine sessions have been played and written up, each with its hypothesis and its verdict. The method of the platform comes from here.</p>
+  <div class="btns"><a class="btn p" href="island.html">The experiment</a><a class="btn" href="live.html">Watch live</a></div>
 </section>
 </div>
 

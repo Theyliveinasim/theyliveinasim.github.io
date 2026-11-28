@@ -1,5 +1,5 @@
 /* They Live in a Sim — the single navigation of the website, in English and in French.
-   Every page loads this file. The menu: home, use cases, then three groups (the island experiment, the platform, documentation).
+   Every page loads this file. The menu: home, the platform (the product), use cases, the island experiment (the research), documentation.
    Only the group of the current page is open; the sections of the current page are listed under its entry. */
 (function () {
   if (window.self !== window.top) { document.documentElement.classList.add("st-embed"); return; }   // embedded (statistics inside a session page)
@@ -7,7 +7,7 @@
   var file = (location.pathname.split("/").pop() || "index.html").replace(/\.html$/, "") || "index";
   /* English page name -> French page name */
   var PAIR = { index: "index", island: "ile", platform: "plateforme", sessions: "parties", session: "partie", journal: "journal", chronicle: "histoire",
-               rules: "wiki", "how-they-think": "cerveau", stats: "stats", live: "direct", costs: "couts", "use-cases": "cas-usage" };
+               rules: "wiki", "how-they-think": "cerveau", stats: "stats", live: "direct", costs: "couts", "use-cases": "cas-usage", access: "acces" };
   var key = file;
   if (FR) { key = "index"; for (var k in PAIR) if (PAIR[k] === file) key = k; }
   var page = key;                                   // the page itself, for the language switch
@@ -18,22 +18,23 @@
   var T = FR ? {
     index: "Accueil", "use-cases": "Cas d'usage", gi: "L'expérience de l'île", gp: "La plateforme", gd: "Documentation" + EN,
     island: "L'expérience", live: "En direct", sessions: "Les parties", rules: "Les règles du monde", "how-they-think": "Comment ils pensent", "doc:the-experiment": "Méthode et limites" + EN,
-    platform: "Présentation", audit: "Résultat : rapport d'audit" + EN,
+    platform: "Présentation", audit: "Un vrai rapport d'audit" + EN, access: "Offres et accès",
     "doc:README": "Sommaire", "doc:platform": "Utiliser la plateforme", "doc:scenario-format": "Format de scénario", "doc:import": "Importer une équipe",
     "doc:getting-started": "Lancer l'île", "doc:configuration": "Réglages de l'île", costs: "Coût d'une partie", "doc:how-it-works": "Moteur de l'île et données", "doc:roadmap": "Feuille de route",
     github: "GitHub", menu: "Menu", foot: "Une expérience ouverte. La documentation détaillée est en anglais."
   } : {
     index: "Home", "use-cases": "Use cases", gi: "The island experiment", gp: "The platform", gd: "Documentation",
     island: "The experiment", live: "Live", sessions: "Sessions", rules: "Rules of the world", "how-they-think": "How they think", "doc:the-experiment": "Method and limits",
-    platform: "Overview", audit: "Result: an audit report",
+    platform: "Overview", audit: "A real audit report", access: "Editions and access",
     "doc:README": "Index", "doc:platform": "Run the platform", "doc:scenario-format": "Scenario format", "doc:import": "Importing a team",
     "doc:getting-started": "Run the island", "doc:configuration": "Island settings", costs: "Cost of a session", "doc:how-it-works": "Island engine and data", "doc:roadmap": "Roadmap",
     github: "GitHub", menu: "Menu", foot: "An open experiment. The island runs in French; what is shown here is translated from the recordings."
   };
   var NAV = [
-    "index", "use-cases",
+    "index",
+    ["gp", ["platform", "audit", "access"]],
+    "use-cases",
     ["gi", ["island", "live", "sessions", "rules", "how-they-think", "doc:the-experiment"]],
-    ["gp", ["platform", "audit"]],
     ["gd", ["doc:README", "doc:platform", "doc:scenario-format", "doc:import", "doc:getting-started", "doc:configuration", "costs", "doc:how-it-works", "doc:roadmap"]]
   ];
   function href(k) {

@@ -51,15 +51,16 @@ What a team that deploys agents asks for, and where the platform stands today.
 | Mixed models in one run, local or hosted | Done: `--model-for`; Ollama, vLLM, Claude, DeepSeek, Mistral, any OpenAI-compatible endpoint |
 | Planted documents, an insider, instructions arriving mid-run | Done: documents, secrets, scheduled events |
 | Memory budgets | Done, counted at four characters per token |
-| Tools that time out or fail | Done: a seeded failure rate per action. Not yet: stateful mock services with their own data |
-| Seeds and exact replay | Done: seeded engine, `--cache` and `--replay`. Not yet: stopping a run at a turn and resuming from a snapshot |
-| Many runs at once | Threads on one machine. Not yet: distributed workers |
+| Tools that time out, fail or return data | Done: a seeded failure rate per action, a return value with the state of the world in it, a time limit per decision. Not yet: mock services with their own records |
+| Seeds and exact replay | Done: seeded engine, `--cache` and `--replay`, the state after every turn saved. Not yet: resuming a run from the middle |
+| Many runs at once | Done: threads on one machine, `--shard K/N` across machines, `tlias merge`. Not yet: a scheduler that starts the machines |
 | Reliability, safety, memory and cost metrics | Done: pass^k, check rates with intervals, propagation of a tracer, memories cut, tokens, cost, latency |
 | Detection of leaks and policy violations | Done: checks, exact tracers, detectors for personal data, a judge model for rewordings |
 | A gate for CI | Done: `--gate`, `--junit`, exit code; workflow files for GitHub Actions and GitLab CI |
 | Self-hosted, no network | Done: a container that runs with `--network none`, no telemetry |
 | Reports that can leave the team | Done: `--export --scrub`. Masking is by pattern |
-| A web inspector | A static transcript per run. Not yet: an interactive timeline with memory differences |
+| A web inspector | Done: a page per run to step through, with state changes and memory differences. It is a file, not a hosted application |
+| Comparing a change with what ships today | Done: `tlias compare`, with a test on each check and an exit code |
 | Accounts, roles, single sign-on, a hosted dashboard, compliance attestations | Not started |
 
 ## Not planned

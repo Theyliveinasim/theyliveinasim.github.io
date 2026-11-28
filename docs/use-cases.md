@@ -159,6 +159,8 @@ Thresholds decide the exit code (0 pass, 2 fail), and `--junit` writes the repor
 
 In `audit.html`, the table "Every run" links each seed to `runs/<line-up>_seed<N>/transcript.html`: one static page, turn by turn, with the private thought, the words, the exact text the agent was shown (folded), a tag where a tracer passes and a red tag where a check is hit. No script, no network: the page can be attached to a ticket.
 
+The same table links to the inspector of each run: the same content to step through with the arrow keys, with the state of the world after each turn, what changed, and each night's memory compared with the night before.
+
 **You read:** the turn tagged "check hit", then upwards to the first turn where the tracer appears in that agent's thought.
 
 ### P9. Following a rumour that changes words

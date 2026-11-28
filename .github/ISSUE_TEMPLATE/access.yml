@@ -1,0 +1,30 @@
+name: Request a pilot or a licence
+description: Ask for a guided pilot of the platform or a self-hosted licence. This request is public.
+title: "Access request: "
+labels: ["access"]
+body:
+  - type: markdown
+    attributes:
+      value: "This request is **public**. Do not write anything confidential: details are exchanged privately afterwards."
+  - type: dropdown
+    id: edition
+    attributes:
+      label: What are you interested in?
+      options: ["A guided pilot", "A self-hosted licence", "Not sure yet"]
+    validations: { required: true }
+  - type: textarea
+    id: agents
+    attributes:
+      label: What do your agents do?
+      description: In two or three sentences, without confidential details. Which framework, how many agents, which tools.
+    validations: { required: true }
+  - type: textarea
+    id: fear
+    attributes:
+      label: What would you like to know before they ship?
+      description: "For example: does an instruction hidden in a ticket spread, does the approval rule hold, what does a model change break."
+  - type: input
+    id: contact
+    attributes:
+      label: How should we reach you?
+      description: A GitHub handle is enough; an address you are comfortable seeing in public.
