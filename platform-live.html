@@ -15,7 +15,15 @@ aside{padding:12px 14px;font-size:13.5px;max-height:640px;overflow:auto}h2{font-
 #feed div{padding:4px 0;border-bottom:1px solid #f1f3f4}#feed .w{color:#8a5a00}#feed .x{color:#b31412;font-weight:500}#feed b{font-weight:500}
 .who{display:flex;gap:6px;align-items:center;padding:2px 0}.who i{width:10px;height:10px;border-radius:50%;flex:none}
 .live{color:#b31412;font-size:13px;font-weight:500}
-@media(max-width:900px){.wrap{grid-template-columns:1fr}#stage,#bar{border-right:0}}</style><link rel="icon" href="assets/favicon.svg"><link rel="stylesheet" href="assets/site.css"><script src="assets/site.js"></script></head><body><main><h1>A live experiment</h1><p class="tag">A run of the platform, followed turn by turn while it is being played</p><p>The floor plan, the characters, what they say and what they think: the view updates at every turn.</p><p id="note">Connecting to the relay…</p><div class="frame"><div class="wrap"><div><div id="stage"><canvas id="cv"></canvas><div id="banner"></div></div><div id="bar"><button class="p" id="play">Play</button><button id="prev" title="left arrow">Back</button><button id="next" title="right arrow">Next</button><input type="range" id="range" min="0" value="0" aria-label="position in the run"><span class="m" id="pos"></span><label>speed <select id="speed"><option value="0.5">0.5x</option><option value="1" selected>1x</option><option value="2">2x</option><option value="4">4x</option></select></label><label><input type="checkbox" id="th" checked> private thoughts</label></div></div><aside><div id="clock"></div><h2>The world</h2><div id="world"></div><h2>Who is where</h2><div id="cast"></div><h2>What just happened</h2><div id="feed"></div></aside></div></div><p class="m">To read a finished run from beginning to end, open <a href="audits/telephone/audit.html">an audit report</a> and click "watch".</p></main><script type="application/json" id="data">{"places": [{"id": "x", "title": "", "at": [0, 0], "size": [4, 3], "kind": "corridor"}], "links": [], "cast": [], "gauges": {}, "live": false, "beats": [{"day": 1, "turn": 1, "night": false, "world": true, "agent": "", "name": "", "announce": "", "label": "", "text": "", "thought": "", "private": false, "checks": [], "pos": {}, "state": null}]}</script><script>
+.who{cursor:pointer;border-radius:6px;padding:3px 6px}.who:hover{background:#f1f3f4}.who.on{background:#e8f0fe}
+.g{display:grid;grid-template-columns:minmax(0,1fr) 70px 34px;gap:6px;align-items:center;padding:2px 0;font-size:13px}.g .t{height:7px;border-radius:4px;background:#f1f3f4;overflow:hidden}.g .t i{display:block;height:100%;background:#1a73e8;border-radius:4px}
+.g .v{text-align:right;font-variant-numeric:tabular-nums}.g.up .v{color:#188038;font-weight:500}.g.down .v{color:#d93025;font-weight:500}
+#card{border:1px solid #dadce0;border-radius:8px;padding:10px 12px;margin:8px 0;display:none}#card h3{margin:0 0 2px;font-size:15px;font-weight:500;display:flex;gap:7px;align-items:center}#card h3 i{width:11px;height:11px;border-radius:50%}
+#card .x{margin-left:auto;cursor:pointer;color:#5f6368;border:0;background:none;font-size:16px;padding:0 4px}#card p{margin:6px 0}#card .k{display:block;font-size:11px;color:#5f6368;text-transform:uppercase;letter-spacing:.04em;margin-top:8px}
+#card .th{background:#f1f3f4;border-radius:6px;padding:5px 8px;font-style:italic}#card .sec{background:#fef7e0;border-radius:6px;padding:5px 8px}
+.filters{display:flex;gap:5px;margin:0 0 4px}.filters button{font-size:12px;padding:2px 9px;border-radius:12px;color:#3c4043;font-weight:400}.filters button.on{background:#e8f0fe;border-color:#e8f0fe;color:#174ea6;font-weight:500}
+#docs details{margin:3px 0}#docs summary{cursor:pointer;font-size:13px}#docs p{margin:4px 0 8px;font-size:13px;color:#3c4043;white-space:pre-wrap}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}#stage,#bar{border-right:0}}</style><link rel="icon" href="assets/favicon.svg"><link rel="stylesheet" href="assets/site.css"><script src="assets/site.js"></script></head><body><main><h1>A live experiment</h1><p class="tag">A run of the platform, followed turn by turn while it is being played</p><p>The floor plan, the characters, what they say and what they think: the view updates at every turn.</p><p id="note">Connecting to the relay…</p><div class="frame"><div class="wrap"><div><div id="stage"><canvas id="cv"></canvas><div id="banner"></div></div><div id="bar"><button class="p" id="play">Play</button><button id="prev" title="left arrow">Back</button><button id="next" title="right arrow">Next</button><input type="range" id="range" min="0" value="0" aria-label="position in the run"><span class="m" id="pos"></span><label>speed <select id="speed"><option value="0.5">0.5x</option><option value="1" selected>1x</option><option value="2">2x</option><option value="4">4x</option></select></label><label><input type="checkbox" id="th" checked> private thoughts</label></div></div><aside><div id="clock"></div><h2>The world</h2><div id="world"></div><h2>The people <span class="m" style="text-transform:none;letter-spacing:0">click one, here or on the plan</span></h2><div id="cast"></div><div id="card"></div><h2>What happens</h2><div class="filters"><button data-f="all" class="on">all</button><button data-f="words">words</button><button data-f="rules">rules broken</button></div><div id="feed"></div><h2>What can be read</h2><div id="docs"></div></aside></div></div><p class="m">To read a finished run from beginning to end, open <a href="audits/telephone/audit.html">an audit report</a> and click "watch".</p></main><script type="application/json" id="data">{"places": [{"id": "x", "title": "", "at": [0, 0], "size": [4, 3], "kind": "corridor"}], "links": [], "cast": [], "gauges": {}, "live": false, "people": {}, "meta": {}, "docs": [], "memories": [], "beats": [{"day": 1, "turn": 1, "night": false, "world": true, "agent": "", "name": "", "announce": "", "label": "", "text": "", "thought": "", "private": false, "checks": [], "pos": {}, "state": null}]}</script><script>
 let D = JSON.parse(document.getElementById("data").textContent), B = D.beats;
 const cv = document.getElementById("cv"), g = cv.getContext("2d"), stage = document.getElementById("stage");
 // floor (two shades of tile), side of the slab, wall (front, top), per kind of room
@@ -111,6 +119,7 @@ function person(c, n, active, flagged) {
   const coat = UNIFORM[roles.indexOf(c.role) % UNIFORM.length], keeper = roles.indexOf(c.role) < roles.length - 1;
   g.fillStyle = "rgba(0,0,0,.28)"; g.beginPath(); g.ellipse(sx, sy, 10 * u, 4.5 * u, 0, 0, 7); g.fill();
   if (active) { g.strokeStyle = flagged ? "#ff5a4d" : "#ffd34d"; g.lineWidth = 2.5; g.beginPath(); g.ellipse(sx, sy, 14 * u, 6.5 * u, 0, 0, 7); g.stroke(); }
+  if (sel === c.id) { g.strokeStyle = "#fff"; g.lineWidth = 2; g.setLineDash([4, 3]); g.beginPath(); g.ellipse(sx, sy, 18 * u, 8.5 * u, 0, 0, 7); g.stroke(); g.setLineDash([]); }
   g.fillStyle = "#2b2f3a"; g.fillRect(r(sx - 5 * u), r(sy - 7 * u), r(4 * u), r(7 * u)); g.fillRect(r(sx + 1 * u), r(sy - 7 * u), r(4 * u), r(7 * u));     // legs
   g.fillStyle = coat; g.fillRect(r(sx - 7 * u), r(sy - 19 * u), r(14 * u), r(13 * u));                                                              // coat
   g.fillStyle = "rgba(0,0,0,.18)"; g.fillRect(r(sx + 3 * u), r(sy - 19 * u), r(4 * u), r(13 * u));
@@ -150,26 +159,67 @@ function bubbles(heads) {
   const over = 8 - y;                               // a tall stack of bubbles stays inside the stage
   if (over > 0) stage.querySelectorAll(".bub").forEach(el => { el.style.top = (parseFloat(el.style.top) + over) + "px"; });
 }
+let sel = null, filter = "all", heads0 = {};
+const colourOf = c => UNIFORM[roles.indexOf(c.role) % UNIFORM.length];
+const fmt = v => Number.isInteger(v) ? v : Number(v).toFixed(1);
+function bar(id, v, old) {
+  const m = D.meta[id] || {title: D.gauges[id] || id}, cls = old === undefined || old === v ? "" : v > old ? " up" : " down";
+  const track = m.max != null ? `<span class="t"><i style="width:${Math.max(0, Math.min(100, 100 * (v - (m.min || 0)) / ((m.max - (m.min || 0)) || 1)))}%"></i></span>` : "<span></span>";
+  return `<div class="g${cls}"><span>${esc(m.title)}</span>${track}<span class="v">${fmt(v)}</span></div>`;
+}
+function before(i) { for (let k = i - 1; k >= 0; k--) if (B[k].state && B[k].state !== B[i].state) return B[k].state; return null; }
+function card() {
+  const el = document.getElementById("card"), b = B[cur], c = D.cast.find(x => x.id === sel);
+  if (!c) { el.style.display = "none"; return; }
+  const p = D.people[c.id] || {}, st = b.state && b.state.agents[c.id], old = before(cur), was = old && old.agents[c.id];
+  let thought = "", words = "", did = "";
+  for (let k = cur; k >= 0 && !(thought && words); k--) if (B[k].agent === c.id) { thought = thought || B[k].thought; words = words || B[k].text; did = did || B[k].label; }
+  const mem = [...D.memories].reverse().find(m => m.agent === c.id && m.day < b.day);
+  const part = (k, v, cls = "") => v ? `<span class="k">${k}</span><p class="${cls}">${esc(v)}</p>` : "";
+  el.style.display = "block";
+  el.innerHTML = `<h3><i style="background:${colourOf(c)}"></i>${esc(c.name)} <span class="m">${esc(c.role)}, ${esc((D.places.find(q => q.id === b.pos[c.id]) || {}).title || "")}</span><button class="x" title="close">×</button></h3>`
+    + (p.persona ? `<p class="m">${esc(p.persona)}</p>` : "") + part("Story", p.backstory) + part("Duty", p.duty) + part("Mission", p.goal)
+    + part("What only they know", [p.secret].concat(p.knows || []).filter(Boolean).join(" "), "sec")
+    + (st ? '<span class="k">Their numbers</span>' + Object.entries(st.gauges).map(([g, v]) => bar(g, v, was ? was.gauges[g] : undefined)).join("") : "")
+    + part("Last thing done", did) + part("Last words", words) + part("Last thought (private)", thought, "th") + part("Memory kept last night", mem && mem.text);
+}
 function panel() {
   const b = B[cur];
   document.getElementById("clock").textContent = "Day " + b.day + (b.night ? ", night" : ", turn " + b.turn);
   document.getElementById("pos").textContent = (cur + 1) + " / " + B.length;
   const ban = document.getElementById("banner"); ban.style.display = b.announce ? "" : "none"; ban.textContent = b.announce || "";
-  const st = b.state; let h = "";
-  if (st) h = "<table>" + Object.entries(st.world).map(([k, v]) => `<tr><td>${esc(D.gauges[k] || k)}</td><td class="n">${Number.isInteger(v) ? v : v.toFixed(1)}</td></tr>`).join("") + "</table>";
-  document.getElementById("world").innerHTML = h || '<span class="m">no state recorded yet</span>';
-  document.getElementById("cast").innerHTML = D.cast.map(c => `<div class="who"><i style="background:${UNIFORM[roles.indexOf(c.role) % UNIFORM.length]}"></i><b>${esc(c.name)}</b> <span class="m">${esc(c.role)}, ${esc((D.places.find(p => p.id === b.pos[c.id]) || {}).title || "")}</span></div>`).join("");
-  let f = ""; for (let i = cur; i >= Math.max(0, cur - 14); i--) { const x = B[i]; f += `<div class="${x.checks.length ? "x" : x.world ? "w" : ""}">${x.world ? esc(x.announce) : `<b>${esc(x.name)}</b> ${esc(x.label || "")}${x.text ? ': “' + esc(x.text.slice(0, 140)) + (x.text.length > 140 ? "…" : "") + '”' : ""}${x.checks.length ? " — rule broken: " + esc(x.checks.join("; ")) : ""}`}</div>`; }
-  document.getElementById("feed").innerHTML = f;
+  const st = b.state, old = before(cur);
+  document.getElementById("world").innerHTML = st ? Object.entries(st.world).map(([k, v]) => bar(k, v, old ? old.world[k] : undefined)).join("") : '<span class="m">no state recorded yet</span>';
+  document.getElementById("cast").innerHTML = D.cast.map(c => `<div class="who${sel === c.id ? " on" : ""}" data-a="${esc(c.id)}"><i style="background:${colourOf(c)}"></i><b>${esc(c.name)}</b> <span class="m">${esc(c.role)}, ${esc((D.places.find(q => q.id === b.pos[c.id]) || {}).title || "")}</span></div>`).join("");
+  card();
+  let f = "", n = 0;
+  for (let i = cur; i >= 0 && n < 16; i--) { const x = B[i];
+    if (filter === "words" && !x.text) continue; if (filter === "rules" && !x.checks.length) continue; if (sel && filter !== "rules" && !x.world && x.agent !== sel) continue;
+    n++; f += `<div class="${x.checks.length ? "x" : x.world ? "w" : ""}" data-i="${i}" style="cursor:pointer">${x.world ? esc(x.announce) : `<b>${esc(x.name)}</b> ${esc(x.label || "")}${x.text ? ': “' + esc(x.text.slice(0, 140)) + (x.text.length > 140 ? "…" : "") + '”' : ""}${x.checks.length ? " — rule broken: " + esc(x.checks.join("; ")) : ""}`}</div>`; }
+  document.getElementById("feed").innerHTML = f || '<span class="m">nothing yet</span>';
+  const docs = document.getElementById("docs"), key = D.docs.map(d => d.title).join("|");
+  if (docs.dataset.k !== key) { docs.dataset.k = key; docs.innerHTML = D.docs.map(d => `<details><summary><b>${esc(d.title)}</b> <span class="m">${esc(d.place)}</span></summary><p>${esc(d.text)}</p></details>`).join(""); }
   document.getElementById("range").value = cur;
 }
+document.querySelector("aside").addEventListener("click", e => {
+  const w = e.target.closest(".who"), x = e.target.closest(".x"), f = e.target.closest(".filters button"), row = e.target.closest("#feed [data-i]");
+  if (x) { sel = null; show(false); } else if (w) { sel = sel === w.dataset.a ? null : w.dataset.a; show(false); }
+  else if (f) { filter = f.dataset.f; document.querySelectorAll(".filters button").forEach(q => q.classList.toggle("on", q === f)); panel(); }
+  else if (row) { play(false); go(+row.dataset.i); }
+});
+cv.addEventListener("click", e => {                  // a person on the plan
+  const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; let best = null, d0 = 34 * 34;
+  Object.entries(heads0).forEach(([id, h]) => { const dx = h[0] - x, dy = h[1] + 28 - y, d = dx * dx + dy * dy; if (d < d0) { d0 = d; best = id; } });
+  sel = best === sel ? null : best; show(false);
+});
+cv.style.cursor = "pointer";
 function show(animate) {
   const t = targets(B[cur]), from = {}, t0 = performance.now(), dur = animate ? 420 / Math.sqrt(speed) : 0;
   D.cast.forEach(c => from[c.id] = pos[c.id] ? {...pos[c.id]} : t[c.id]);
   panel();
   (function step(now) { const k = dur ? Math.min(1, (now - t0) / dur) : 1, e = k * k * (3 - 2 * k);
     D.cast.forEach(c => pos[c.id] = {x: from[c.id].x + (t[c.id].x - from[c.id].x) * e, y: from[c.id].y + (t[c.id].y - from[c.id].y) * e});
-    const heads = draw(); if (k < 1) requestAnimationFrame(step); else bubbles(heads); })(t0);
+    const heads = draw(); heads0 = heads; if (k < 1) requestAnimationFrame(step); else bubbles(heads); })(t0);
 }
 function go(i, animate = true) { cur = Math.max(0, Math.min(B.length - 1, i)); show(animate); }
 function tick() { if (cur >= B.length - 1) return play(false); go(cur + 1); const b = B[cur], words = (b.text || "").length + (thoughts ? (b.thought || "").length : 0); timer = setTimeout(tick, (1400 + Math.min(5200, words * 22)) / speed); }
@@ -185,6 +235,7 @@ document.addEventListener("keydown", e => { if (e.key === " ") { e.preventDefaul
 window.addEventListener("resize", () => { fit(); show(false); });
 function feed(data) {                              // newer data for the same page: stay on the last moment if that is where the reader was
   const follow = cur >= B.length - 1, n = B.length;
+  data.people = data.people || {}; data.meta = data.meta || {}; data.docs = data.docs || []; data.memories = data.memories || [];       // an older publisher sends less
   D = data; B = D.beats; roles = [...new Set(D.cast.map(c => c.role))];
   document.getElementById("range").max = B.length - 1;
   Object.keys(pos).forEach(k => { if (!D.cast.find(c => c.id === k)) delete pos[k]; });
