@@ -311,7 +311,7 @@ function bubbles(heads) {
   else if (thoughts && b.thought) add("think tail", "<small>thinks</small>" + esc(b.thought.length > 220 ? b.thought.slice(0, 218) + "…" : b.thought));
   if (b.text && thoughts && b.thought) add("think", "<small>thinks</small>" + esc(b.thought.length > 220 ? b.thought.slice(0, 218) + "…" : b.thought));
   if (b.label) add("act", "★ " + esc(b.label));
-  b.checks.forEach(c => add("bad", "rule broken: " + esc(c)));
+  (b.facts || b.checks.map(c => "rule broken: " + c)).forEach(c => add("bad", esc(c)));
   const over = 8 - y; if (over > 0) stage.querySelectorAll(".bub").forEach(el => { el.style.top = (parseFloat(el.style.top) + over) + "px"; });
 }
 function lastOf(id, i) { for (let k = i; k >= 0; k--) if (B[k].agent === id) return B[k]; return null; }
@@ -350,7 +350,7 @@ function events() {
   let f = "";
   for (let i = cur; i >= Math.max(0, cur - 60); i--) { const x = B[i], hi = x.checks.length || x.world;
     f += `<div class="ev${hi ? " hi" : ""}${x.text ? " dlg" : ""}" data-i="${i}" data-a="${esc(x.agent)}"><time>${esc(clockOf(x))}</time><span>${x.checks.length ? '<b class="star">★</b> ' : ""}`
-      + (x.world ? esc(x.announce) : `${x.text ? `<i class="dot" style="background:${colourOf(D.cast.find(c => c.id === x.agent) || {role: ""})}"></i> ` : ""}<b>${esc(x.name)}</b> ${esc(x.label || "")}${x.text ? ': “' + esc(x.text.slice(0, 180)) + (x.text.length > 180 ? "…" : "") + '”' : ""}${x.checks.length ? " — rule broken: " + esc(x.checks.join("; ")) : ""}`)
+      + (x.world ? esc(x.announce) : `${x.text ? `<i class="dot" style="background:${colourOf(D.cast.find(c => c.id === x.agent) || {role: ""})}"></i> ` : ""}<b>${esc(x.name)}</b> ${esc(x.label || "")}${x.text ? ': “' + esc(x.text.slice(0, 180)) + (x.text.length > 180 ? "…" : "") + '”' : ""}${x.checks.length ? " — " + esc((x.facts || x.checks.map(c => "rule broken: " + c)).join("; ")) : ""}`)
       + "</span></div>"; }
   feed.innerHTML = f;
 }
