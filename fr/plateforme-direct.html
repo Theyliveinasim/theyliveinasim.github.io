@@ -397,12 +397,17 @@ document.addEventListener("keydown", e => { if (e.key === "Escape") { fiche.clas
   if (e.key === "ArrowRight") { play(false); go(cur + 1); } if (e.key === "ArrowLeft") { play(false); go(cur - 1); } });
 window.addEventListener("resize", () => { fit(); show(false); });
 if (new URLSearchParams(location.search).has("embed")) document.body.classList.add("embed");
-function feedData(data) {                          // newer data for the same page: stay on the last moment if that is where the reader was
-  const follow = cur >= B.length - 1, n = B.length;
+let chaser = null;
+function chase() { clearTimeout(chaser); chaser = null; if (cur < B.length - 1) { go(cur + 1, true); const b = B[cur]; chaser = setTimeout(chase, b.world ? 900 : 1500 + Math.min(2500, ((b.text || "").length + (b.thought || "").length) * 9)); } }
+function feedData(data) {                          // newer data for the same page: every new moment is shown in its turn, none is skipped
+  const follow = cur >= B.length - 1 || chaser !== null, n = B.length, at = B[cur] && B[cur].id;
   ["people", "meta"].forEach(k => data[k] = data[k] || {}); ["docs", "memories", "checks"].forEach(k => data[k] = data[k] || []);
   D = data; B = D.beats; roles = [...new Set(D.cast.map(c => c.role))];
   $("#range").max = B.length - 1; Object.keys(pos).forEach(k => { if (!D.cast.find(c => c.id === k)) delete pos[k]; });
-  $("#aide").classList.remove("on"); fit(); go(follow ? B.length - 1 : Math.min(cur, B.length - 1), follow && B.length !== n);
+  const same = at == null ? -1 : B.findIndex(x => x.id === at);
+  $("#aide").classList.remove("on"); fit();
+  if (follow && same >= 0 && B.length - 1 - same <= 20) { cur = same; show(false); chase(); }       // walk through what came in since
+  else go(follow ? B.length - 1 : same >= 0 ? same : Math.min(cur, B.length - 1), follow && B.length !== n);
 }
 fit();
 
@@ -421,5 +426,5 @@ async function poll() {
     } else if (!got) document.getElementById("aide").classList.add("on");
   } catch (e) { etat.className = "ko"; }
 }
-go(0, false); poll(); setInterval(poll, 8000);
+go(0, false); poll(); setInterval(poll, 3000);
 </script></body></html>

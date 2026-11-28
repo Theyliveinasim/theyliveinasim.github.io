@@ -61,6 +61,8 @@ text = false                    # true: the agent adds words to the action
 requires = ["world.budget >= 300"]              # all must be true for the action to be offered
 effects = ["world.budget -= 300", "self.approved += 1"]     # applied in order, always the same way
 visibility = "place"            # who notices: "place", "private" (actor and target) or "all"
+seen = 0.3                      # optional, 0 to 1, for a private action: the chance that each other person present notices it anyway (seeded die)
+if_seen = ["self.respect -= 2"] # optional: effects applied when at least one person noticed
 moves_target = "isolation"      # optional: the action takes the agent it is aimed at to this place (an escort, an isolation cell);
                                 # "agenda" takes them to where their agenda puts them at this turn
 versus = "respect"              # optional, with a target: a contest on this number of the two agents. Each adds a throw of the seeded die (0 to 3);
