@@ -12,6 +12,8 @@ Start with the [project README](../README.md) for the overview. Website: <https:
 | [How it works](how-it-works.md) | The engine and the minds, the tick loop, the system and day prompts block by block, output constrained by a JSON schema, speech and overhearing, the evening council, day and night memory, the context-size guard, recording and replay |
 | [The experiment](the-experiment.md) | The principles (nothing hard-coded, nothing known in advance, only speech transmits, fix with truth and possibility), what is still coded, the method, the nine sessions with the full verdicts of the last two, what was learned, the limits, and the open questions |
 | [Configuration](configuration.md) | Every section of `config.toml` translated, the settings most worth changing, the map, and how to add a character, a book or a recipe |
+| [The platform](platform.md) | Beyond the island: any situation described in a scenario file, run in batches over seeds and models, and audited. The scenario layer, the AI scenario builder and its validator, the audit report (pass rates, propagation graphs, private thought against public words), what is deterministic, the limits |
+| [Scenario format](scenario-format.md) | The whole format of a scenario file: places, gauges, documents, actions, cast, tracers, checks, events, expressions |
 | [Use cases](use-cases.md) | Fifteen uses with commands, files to read, settings to change and real results: model comparison, memory, knowledge diffusion, governance, trust, context engineering, ablations, failure analysis, teaching, narrative, multilingual work, offline use, benchmark design, AI security and safety, controlled social experiments. Also the reference for the files in `runs/` |
 | [Who is it for](who-is-it-for.md) | Ten audiences, from safety researchers to hobbyists with a GPU: what each gets, a first experiment to run, what they would need to add. Then the realistic business uses, with what must be built first and the main risk of each |
 | [Roadmap](roadmap.md) | What the project intends to improve, by horizon (now, next, later): what, why, and how we will know it worked. Reproducibility, statistics, metrics, batch runs, an English version, safety scenarios, larger casts, a compact replay format |
@@ -23,6 +25,7 @@ Start with the [project README](../README.md) for the overview. Website: <https:
 |---|---|
 | See it run | [Getting started](getting-started.md), then its [FAQ](getting-started.md#faq) |
 | Know what has been found so far | [The sessions so far](the-experiment.md#the-sessions-so-far) and [what was learned](the-experiment.md#what-was-learned) |
+| Test a policy, an injection or a memory budget on a team of agents | [The platform](platform.md), then `python -m tlias run scenarios/refund_desk` |
 | Use it for research or a course | [Use cases](use-cases.md), starting with [what the evidence is, and is not](use-cases.md#what-the-evidence-is-and-is-not) |
 | Analyse a recorded game | [Reading the recorded data](use-cases.md#reading-the-recorded-data) |
 | Change the world | [Configuration](configuration.md) and [ablations](use-cases.md#ablations-change-one-world-parameter) |

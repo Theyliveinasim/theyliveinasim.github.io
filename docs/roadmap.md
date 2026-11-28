@@ -17,6 +17,8 @@ A scenario may set up a situation (a poorer island, a book with a false sentence
 
 ## Where the project stands
 
+**November 2026: the platform.** Several items below were written for the island and are now delivered, in a general form, by the platform in `tlias/` ([platform.md](platform.md)): a headless batch runner, multi-seed and multi-model runs with pass rates, safety scenario packs (as scenario files with checks and tracers), a scenario editor (the scenario format, and a builder that writes one from a description), and an English simulation. They remain open for the island engine itself, which still runs one session at a time. What the platform does not have yet is listed at the end of this page.
+
 - Nine sessions, one model (`qwen2.5:14b`), one seed (42), five characters, in French. The code changed between every two sessions. See [the limits of what has been shown](the-experiment.md#limits-of-what-has-been-shown).
 - Sessions 7, 8 and 9 share the world, the seed and the model, and range from 3 to 13 thefts and from 3 to 14 crafted objects. How much of that is chance is unknown.
 - A game takes three to seven hours on the reference hardware and leaves a folder of up to about 690 MB.
@@ -194,6 +196,15 @@ The engine needs two small possibilities for this, both features of the world: n
 **Why.** Whether agent behaviour depends on the language of the prompt is an open research question that this design can address directly, and results obtained only in French say nothing about it. A model's ability also differs by language, which is part of the question.
 
 **How we will know it worked.** A published comparison over several seeds in at least two languages, with the tokens-per-character factor measured for each. A stated conclusion, including "no difference detected at this sample size" if that is what the data show.
+
+## Next for the platform
+
+- **A real batch of 50 seeds on two models**, published with its audit, to show what the numbers look like at scale.
+- **Paraphrase-aware tracers.** Today a tracer follows exact strings or regular expressions; a paraphrased fact is lost. An optional judge model, run after the batch and never during it, could mark paraphrases.
+- **Statistics.** Confidence intervals on pass rates and a test for the difference between two line-ups.
+- **The island as a scenario.** Express the island's map, bodies and recipes as a scenario pack, so that both engines become one.
+- **Watching a platform run** on the Live page, with the same relay.
+- **A scenario library** contributed by users, each with its audit.
 
 ## Not planned
 

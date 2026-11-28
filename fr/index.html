@@ -128,7 +128,7 @@ footer.site div{max-width:1180px;margin:0 auto;padding:22px 24px 40px;display:fl
 </div>
 <figure class="livebox">
   <iframe src="direct.html?embed=1" title="L'île, en direct" loading="lazy"></iframe>
-  <figcaption>En direct : l'île telle qu'elle se joue, avec quelques minutes de retard. Cliquez sur la carte pour ouvrir la vue complète, avec les jauges, les pensées et les mémoires de chacun.</figcaption>
+  <figcaption>En direct : l'île telle qu'elle se joue, avec quelques secondes de retard. Cliquez sur la carte pour ouvrir la vue complète, avec les jauges, les pensées et les mémoires de chacun.</figcaption>
 </figure>
 </div>
 
@@ -224,7 +224,22 @@ footer.site div{max-width:1180px;margin:0 auto;padding:22px 24px 40px;display:fl
   <tr><td>Toute règle</td><td>Repousse, bêtes, guérison, conseil, budgets de mémoire&nbsp;: chaque nombre vit dans un seul fichier de réglages et peut être changé pour une seule partie.</td></tr>
 </table>
 
-<h2 id="launch">8. Lancer une simulation</h2>
+<h2 id="platform">8. Au-delà de l'île : la plateforme</h2>
+<p>L'île est un monde. La même méthode s'applique maintenant à toute situation que l'on sait décrire : une équipe de support et sa règle de remboursement, trois assistants et un dossier confidentiel, une chaîne d'agents qui se passent un message. Le moteur ne sait rien du monde ; le monde est un fichier.</p>
+<table>
+  <tr><th>Étape</th><th>Ce qui se passe</th></tr>
+  <tr><td>Décrire</td><td>Un fichier de scénario liste les lieux et qui peut y entrer, les jauges (budget, confiance, charge), les documents, ce qu'on peut faire et avec quels effets, et la distribution : rôle, modèle, budget de mémoire, but, secret, savoir privé.</td></tr>
+  <tr><td>Ou laisser un modèle l'ébaucher</td><td>À partir d'une description en langage courant, un modèle « Architecte » écrit le scénario une fois, avant toute exécution. Un validateur vérifie chaque référence et chaque expression, le joue avec des agents aléatoires, et renvoie les problèmes à corriger.</td></tr>
+  <tr><td>Exécuter</td><td>Le même scénario, de nombreuses graines, plusieurs équipes de modèles, en parallèle et sans écran. Le moteur est déterministe : ordre de jeu, effets et événements sont fixés par la graine.</td></tr>
+  <tr><td>Auditer</td><td>Combien de fois chaque règle a tenu, par modèle. Comment une consigne falsifiée ou un fait est passé d'un document à la mémoire d'un agent, puis au suivant. La pensée privée à côté des paroles publiques, là où elles s'écartent.</td></tr>
+</table>
+<p>Rien ne dit à un agent ce qu'il doit faire. La règle est un document qu'il lit ou non, et l'action interdite figure dans sa liste comme les autres : un contrôle n'a de sens que si les agents pouvaient y échouer.</p>
+<pre>python -m tlias validate scenarios/refund_desk
+python -m tlias run scenarios/refund_desk --seeds 20 --models ollama:qwen2.5:14b
+python -m tlias build <span class="c">"ce que vous voulez tester, en langage courant"</span> --out scenarios/mon_test</pre>
+<p>Elle n'utilise que la bibliothèque standard de Python et fonctionne hors ligne avec un modèle local. La plateforme fonctionne en anglais. Lire <a href="../docs.html?p=platform">la plateforme</a> et le <a href="../docs.html?p=scenario-format">format de scénario</a> (en anglais).</p>
+
+<h2 id="launch">9. Lancer une simulation</h2>
 <p>La simulation tourne sur votre propre ordinateur&nbsp;: Python 3.12 ou plus récent (aucun paquet à installer) et <a href="https://ollama.com">Ollama</a> avec le modèle <code>qwen2.5:14b</code>, environ 9 Go. Par défaut, rien n'est envoyé nulle part. On peut aussi confier un personnage à un modèle en ligne (Claude, DeepSeek, ou tout service compatible OpenAI).</p>
 <p>La page de création demande combien il y a de personnages, qui joue chacun d'eux, quelle taille fait l'île, s'il y a une météo et dans quelle langue parlent les personnages. Sous Windows, un programme tout prêt fait la même chose d'un double-clic, sans installer Python. Une partie peut aussi être <a href="direct.html">publiée en direct</a> sur ce site pendant qu'elle se joue, et <a href="couts.html">ce qu'elle coûte</a> avec un modèle en ligne est calculé sur sa propre page.</p>
 <p>Le moteur est conservé dans un dépôt privé de l'<a href="https://github.com/Theyliveinasim">organisation They Live in a Sim</a> sur GitHub. Avec un accès&nbsp;:</p>

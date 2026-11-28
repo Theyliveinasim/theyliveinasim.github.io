@@ -15,7 +15,7 @@ Static files only, served by GitHub Pages from the `main` branch. No build step 
 | `journal.html`, `chronicle.html` | Long-form write-ups of two sessions |
 | `rules.html` | The rules of the simulated world, generated from its real settings |
 | `how-they-think.html` | How a character decides: diagrams and a real prompt |
-| `docs.html`, `docs/` | The documentation: getting started, how it works, the experiment, use cases, who it is for, roadmap |
+| `docs.html`, `docs/` | The documentation: getting started, how it works, the experiment, the platform and its scenario format, use cases, who it is for, roadmap |
 | `data/`, `fr/data/` | The recorded data of each session, in English (translated) and in French (as recorded) |
 | `assets/site.css`, `assets/site.js` | The theme and the single side navigation, shared by every page |
 

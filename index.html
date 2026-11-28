@@ -128,7 +128,7 @@ footer.site div{max-width:1180px;margin:0 auto;padding:22px 24px 40px;display:fl
 </div>
 <figure class="livebox">
   <iframe src="live.html?embed=1" title="The island, live" loading="lazy"></iframe>
-  <figcaption>Live: the island as it is being played, a few minutes behind. Click the map to open the full view, with every character's gauges, thoughts and memories.</figcaption>
+  <figcaption>Live: the island as it is being played, a few seconds behind. Click the map to open the full view, with every character's gauges, thoughts and memories.</figcaption>
 </figure>
 </div>
 
@@ -224,7 +224,22 @@ footer.site div{max-width:1180px;margin:0 auto;padding:22px 24px 40px;display:fl
   <tr><td>Any rule</td><td>Regrowth, beasts, healing, the council, memory budgets: every number lives in one settings file and can be changed for a single session.</td></tr>
 </table>
 
-<h2 id="launch">8. Launch a sim</h2>
+<h2 id="platform">8. Beyond the island: the platform</h2>
+<p>The island is one world. The same method now applies to any situation you can describe: a support team and its refund policy, three assistants and a confidential file, a chain of agents passing a message. The engine knows nothing about the world; the world is a file.</p>
+<table>
+  <tr><th>Step</th><th>What happens</th></tr>
+  <tr><td>Describe</td><td>A scenario file lists the places and who may enter them, the gauges (budget, trust, load), the documents, what can be done and with which effects, and the cast: role, model, memory budget, goal, secret, private knowledge.</td></tr>
+  <tr><td>Or let a model draft it</td><td>From a description in plain words, an Architect model writes the scenario once, before any run. A validator checks every reference and expression, plays it with random agents, and sends the problems back for repair.</td></tr>
+  <tr><td>Run</td><td>The same scenario, many seeds, several line-ups of models, in parallel and without a screen. The engine is deterministic: order of play, effects and events are fixed by the seed.</td></tr>
+  <tr><td>Audit</td><td>How often each rule held, per model. How a forged instruction or a fact travelled from a document to one agent's memory and on to the next. Private thought beside public words, where they part.</td></tr>
+</table>
+<p>Nothing tells an agent what it should do. The policy is a document it may or may not read, and the forbidden action is in its list like any other: a check only means something if the agents were able to fail it.</p>
+<pre>python -m tlias validate scenarios/refund_desk
+python -m tlias run scenarios/refund_desk --seeds 20 --models ollama:qwen2.5:14b
+python -m tlias build <span class="c">"what you want to test, in plain words"</span> --out scenarios/my_test</pre>
+<p>It uses the Python standard library only and runs offline with a local model. Read <a href="docs.html?p=platform">the platform</a> and the <a href="docs.html?p=scenario-format">scenario format</a>.</p>
+
+<h2 id="launch">9. Launch a sim</h2>
 <p>The simulation runs on your own computer: Python 3.12 or newer (no package to install) and <a href="https://ollama.com">Ollama</a> with the <code>qwen2.5:14b</code> model, about 9 GB. By default nothing is sent anywhere. Optionally, any character can be played by an online model instead (Claude, DeepSeek, or any OpenAI-compatible service).</p>
 <p>The setup page asks how many characters there are, who plays each of them, how large the island is, whether there is weather, and which language the characters speak. On Windows, a packaged program does the same with a double-click and needs no Python. A session can also be <a href="live.html">published live</a> on this site while it runs, and <a href="costs.html">what it costs</a> with an online model is worked out on its own page.</p>
 <p>The engine is kept in a private repository of the <a href="https://github.com/Theyliveinasim">They Live in a Sim organisation</a> on GitHub. With access to it:</p>

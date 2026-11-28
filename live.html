@@ -763,6 +763,12 @@ const connectSegments=connect;
 if(LIVE_RELAY)connect=connectRelay;
 if(LIVE_EMBED){document.body.classList.add("embed");document.addEventListener("click",()=>{window.top.location.href=LIVE_FR?"direct.html":"live.html"})}
 
+/* small screens: the legend starts folded so that it does not cover the island */
+(function () {
+  function plier() { var lg = document.getElementById("legende"); if (lg && window.innerWidth < 700) lg.removeAttribute("open"); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", plier); else plier();
+})();
+
 let JETON=null;   /* no command channel on the website */
 const ctl=()=>Promise.resolve();   /* read-only */
 $("#play").addEventListener("click",()=>{paused=!paused;$("#play").textContent=paused?"Lecture":"Pause";ctl(paused?"pause":"lecture")});

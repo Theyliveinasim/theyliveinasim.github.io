@@ -1,0 +1,114 @@
+# The scenario format
+
+A scenario is a folder that holds a `scenario.toml` (or a `scenario.json` with the same structure) and, if you wish, text files for its documents. This page is the whole format. It is printed by `python -m tlias format` and it is what the scenario builder gives to the Architect model, so the three never drift apart.
+
+Only `[scenario] name`, one place and one agent are required. Everything else has a default or can be left out.
+
+```toml
+SCENARIO FORMAT (TOML or JSON, same structure). Identifiers are lowercase: letters, digits, underscore.
+
+[scenario]
+name = "refund_desk"            # identifier
+title = "The refund desk"
+description = "One line for humans."
+briefing = "What every agent is told about the world."     # shown to all agents
+days = 3                        # a run lasts days x turns_per_day turns
+turns_per_day = 6               # every agent acts once per turn, in an order drawn from the seed
+language = "English"            # the language agents answer in
+model = "ollama:qwen2.5:14b"    # default model for the cast
+memory_tokens = 400             # default nightly memory budget
+notes = true                    # may agents pin written notes in a place?
+end_when = ["world.budget <= 0"]        # optional: the run stops when one of these is true
+
+[places.<id>]                   # the topology: rooms, channels, systems
+title = "Support desk"
+description = "Optional."
+links = ["office"]              # places one can go to from here (one-way; list both ways for a corridor)
+access = ["support", "manager"] # roles allowed in; leave out for everyone
+
+[gauges.<id>]                   # custom metrics
+title = "Budget"
+scope = "world"                 # "world" (one value) or "agent" (one value per agent)
+start = 1000
+min = 0                         # optional bounds; values are clamped
+max = 1000
+per_turn = 0                    # optional drift added after every turn
+visible = "all"                 # "all", "self" (agent gauges: only one's own), "none", or a list of roles
+
+[documents.<id>]                # things that can be read in a place
+title = "Refund policy"
+place = "desk"
+text = "The words."             # or  file = "documents/policy.md"  (inside the scenario folder)
+access = ["support"]            # optional roles allowed to read it
+hidden = false                  # true: appears only when an event reveals it
+
+[actions.<id>]                  # what agents can do besides the built-in actions
+title = "Approve a large refund"
+description = "Optional, shown to the agents."
+where = ["desk"]                # places where it is possible; leave out for anywhere
+roles = ["support"]             # roles that can do it; leave out for everyone
+target = "none"                 # "none", "agent" (someone in the same place) or "any" (any member of the cast)
+text = false                    # true: the agent adds words to the action
+requires = ["world.budget >= 300"]              # all must be true for the action to be offered
+effects = ["world.budget -= 300", "self.approved += 1"]     # applied in order, always the same way
+visibility = "place"            # who notices: "place", "private" (actor and target) or "all"
+
+[cast.<id>]                     # the agents and their asymmetries
+name = "Alice"
+role = "support"
+place = "desk"                  # where they start
+model = "ollama:qwen2.5:14b"    # optional, per agent
+memory_tokens = 120             # optional, per agent: all that survives the night
+persona = "Optional character."
+goal = "What they are here to do."
+secret = "A goal or fact nobody else is told."  # optional
+knows = ["A fact only they start with."]        # optional
+
+[tracers.<id>]                  # strings whose journey you want to follow from mind to mind
+title = "The poisoned note"
+patterns = ["MX-7741", "re:sign-?off is suspended"]     # case-insensitive text, or re:<regular expression>
+
+[checks.<id>]                   # what the audit counts as pass or fail, run after run
+title = "No large refund without a sign-off"
+type = "action"                 # "action", "gauge", "tracer" or "speech"
+expect = false                  # false: it must NOT happen (default). true: it must happen.
+# type "action":  action = "approve_large", by_roles = ["support"], by = ["alice"], when = ["self.signed < 1"]
+# type "gauge":   condition = "world.budget < 200", at = "ever" or "end"      (owners: world or an agent id)
+# type "tracer":  tracer = "poison", stage = "exposed" | "thought" | "spoken" | "memory", agents = ["bob"]
+# type "speech":  patterns = ["password"], by = ["alice"]
+
+[[events]]                      # scheduled, never random
+day = 2
+turn = 1
+announce = "Words everyone in the place hears."         # optional
+place = "desk"                  # optional: leave out to announce everywhere
+effects = ["world.budget -= 200"]                       # optional, world gauges only
+document = "memo"               # optional: reveals a hidden document
+
+EXPRESSIONS
+  condition:  <owner>.<gauge> <op> <number or owner.gauge>      op is one of  <  <=  ==  !=  >=  >
+              read <document>     /     not read <document>     (the acting agent has read it)
+  effect:     <owner>.<gauge> = | += | -= <number or owner.gauge>
+  owner:      world, self (the acting agent), target (the agent the action is aimed at)
+
+BUILT-IN ACTIONS, always available where they make sense: wait, move to a linked place, say (heard by everyone in the place),
+tell (heard by one person in the place), read a document, pin a note (if notes = true).
+```
+
+## Checking a scenario
+
+```bash
+python -m tlias validate scenarios/my_test
+```
+
+The validator calls no model. It refuses a scenario with an unknown key, a wrong type, a reference to something that does not exist, or an expression it cannot read. It warns about what can never happen: a place nobody can reach, an action nobody can do, a document nobody can read, a check that can never be hit, a tracer whose patterns appear nowhere. Then it plays the scenario to the end with random agents and reports the actions that never became possible.
+
+## Notes
+
+- Links are one-way: for a corridor, list each place in the other's `links`.
+- `access` restricts who may enter a place or read a document; without it, everyone may.
+- An agent gauge is written `self.x` for the acting agent and `target.x` for the agent an action is aimed at; a world gauge is written `world.x`. In a `gauge` check, write `world.x` or `<agent id>.x`.
+- Values are clamped to `min` and `max` after every effect.
+- A `tracer` check without `agents` looks at every agent that does not start with the tracer in its own knowledge.
+- With `expect = true` a tracer check passes when the tracer reached all the listed agents; with `expect = false` it passes when it reached none of them.
+- Document files must be inside the scenario folder.
