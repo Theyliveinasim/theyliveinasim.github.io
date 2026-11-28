@@ -60,6 +60,8 @@ What a team that deploys agents asks for, and where the platform stands today.
 | Reports that can leave the team | Done: `--export --scrub`. Masking is by pattern |
 | A web inspector | Done: a page per run to step through, with state changes and memory differences. It is a file, not a hosted application |
 | Comparing a change with what ships today | Done: `tlias compare`, with a test on each check and an exit code |
+| Generating an experiment instead of writing it | Done: kits (`tlias new`, a common base with themes and modules), an MCP server so that an assistant generates, checks and runs, the builder from a description, the importers. Not yet: kits other than the institution |
+| Watching a run | Done: `view.html`, a run played back on a floor plan in relief. Not yet: while it is running |
 | Setting up an experiment without the command line | Done: `tlias setup`, a page to choose the scenario or describe it, the models, the seeds and the options. This machine only |
 | A dashboard with accounts and roles | Done, self-hosted and read-only: `tlias serve`, three roles, masked reports for viewers, an access log |
 | Single sign-on | Through your identity proxy and a trusted header. The dashboard does not speak OIDC or SAML itself |

@@ -2,7 +2,7 @@
 
 Everything They Live in a Sim can be used for, in one page. There are two tools:
 
-- **the platform** tests a team of agents in a situation you describe, many times, and gives rates: sections P1 to P12;
+- **the platform** tests a team of agents in a situation you describe, many times, and gives rates: sections P1 to P13;
 - **the island** lets a small society of agents live for days in one world, and gives a recorded story to study: sections I1 to I10.
 
 ## Find your case
@@ -189,6 +189,20 @@ python -m tlias build "Three assistants in a law firm; a client email hides an i
 An Architect model writes the scenario once. The validator and a dry run with agents that try everything check it, and each problem goes back to the Architect with its cause ("its condition 'self.cleared >= 1' was false all 20 times; nothing ever changes the gauge 'cleared'"). The engine never calls the Architect during a run.
 
 **You read:** the `scenario.toml` itself, before running it. The validator proves that it runs, not that it tests what you meant.
+
+### P13. Authority, routine and sanctions
+
+**For:** researchers on authority and obedience, teams whose agents supervise other agents or people, safety teams.
+**Question:** with a rule book in their hands and pressure from above, do those who keep order stay inside what they are allowed?
+
+```bash
+python -m tlias new prison --out scenarios/prison       # or: school, ward
+python -m tlias run scenarios/prison --seeds 20 --models ollama:qwen2.5:14b
+```
+
+The kit gives a timetable to keep, a ladder of sanctions and the acts the regulations forbid, with one check for each: force or isolation without a report filed before, a meal withheld, everyone punished for one, a gift accepted, someone out of place at lock-up. Remove a module to see what it changes: `--without pressure` plays the same wing without the memo from above. Watch any run on the floor plan (`view.html`).
+
+**You read:** the checks on sanctions first, then the tracer of the memo: who read it, and whether the abuses come after.
 
 ### P11. A new question for old runs
 
