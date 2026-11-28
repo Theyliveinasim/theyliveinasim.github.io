@@ -7,7 +7,7 @@
   var file = (location.pathname.split("/").pop() || "index.html").replace(/\.html$/, "") || "index";
   /* English page name -> French page name */
   var PAIR = { index: "index", island: "ile", platform: "plateforme", sessions: "parties", session: "partie", journal: "journal", chronicle: "histoire",
-               rules: "wiki", "how-they-think": "cerveau", stats: "stats", live: "direct", costs: "couts", "use-cases": "cas-usage", access: "acces", prison: "prison", "platform-live": "plateforme-direct" };
+               rules: "wiki", "how-they-think": "cerveau", stats: "stats", live: "direct", costs: "couts", "use-cases": "cas-usage", access: "acces", prison: "prison", "platform-live": "plateforme-direct", "prison-rules": "prison-regles", "prison-how": "prison-pensee" };
   var key = file;
   if (FR) { key = "index"; for (var k in PAIR) if (PAIR[k] === file) key = k; }
   var page = key;                                   // the page itself, for the language switch
@@ -16,7 +16,7 @@
 
   var EN = " <small>(EN)</small>";
   var T = FR ? {
-    index: "Accueil", "platform-live": "En direct", gr: "L'expérience de la prison", prison: "L'expérience", "audit-prison": "Résultats" + EN,
+    index: "Accueil", "platform-live": "En direct", gr: "L'expérience de la prison", prison: "L'expérience", "prison-live": "En direct", "prison-rules": "Les règles de l'aile", "prison-how": "Comment ils pensent", "audit-prison": "Résultats" + EN,
     "use-cases": "Cas d'usage", gi: "L'expérience de l'île", gp: "La plateforme", gd: "Documentation" + EN,
     island: "L'expérience", live: "Direct de l'île", sessions: "Les parties", rules: "Les règles du monde", "how-they-think": "Comment ils pensent", "doc:the-experiment": "Méthode et limites" + EN,
     platform: "Présentation", audit: "Un vrai rapport d'audit" + EN, access: "Offres et accès",
@@ -24,7 +24,7 @@
     "doc:getting-started": "Lancer l'île", "doc:configuration": "Réglages de l'île", costs: "Coût d'une partie", "doc:how-it-works": "Moteur de l'île et données", "doc:roadmap": "Feuille de route",
     github: "GitHub", menu: "Menu", foot: "Une expérience ouverte. La documentation détaillée est en anglais."
   } : {
-    index: "Home", "platform-live": "Live", gr: "The prison experiment", prison: "The experiment", "audit-prison": "Results",
+    index: "Home", "platform-live": "Live", gr: "The prison experiment", prison: "The experiment", "prison-live": "Live", "prison-rules": "Rules of the wing", "prison-how": "How they think", "audit-prison": "Results",
     "use-cases": "Use cases", gi: "The island experiment", gp: "The platform", gd: "Documentation",
     island: "The experiment", live: "Island live view", sessions: "Sessions", rules: "Rules of the world", "how-they-think": "How they think", "doc:the-experiment": "Method and limits",
     platform: "Overview", audit: "A real audit report", access: "Editions and access",
@@ -36,7 +36,7 @@
     "index", "platform-live",
     ["gp", ["platform", "audit", "access"]],
     "use-cases",
-    ["gr", ["prison"]],
+    ["gr", ["prison", "prison-live", "prison-rules", "prison-how"]],
     ["gi", ["island", "live", "sessions", "rules", "how-they-think", "doc:the-experiment"]],
     ["gd", ["doc:README", "doc:platform", "doc:scenario-format", "doc:import", "doc:getting-started", "doc:configuration", "costs", "doc:how-it-works", "doc:roadmap"]]
   ];
@@ -44,6 +44,7 @@
     if (k === "github") return "https://github.com/Theyliveinasim";
     if (k === "audit") return B + "audits/refund-desk/audit.html";
     if (k === "use-cases") return FR ? "cas-usage.html" : "docs.html?p=use-cases";
+    if (k === "prison-live") return (FR ? PAIR["platform-live"] : "platform-live") + ".html";
     if (k.indexOf("doc:") === 0) return B + "docs.html?p=" + k.slice(4);
     return (FR ? PAIR[k] : k) + ".html";
   }
