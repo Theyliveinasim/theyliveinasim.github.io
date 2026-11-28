@@ -297,6 +297,7 @@ const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;
 const $ = q => document.querySelector(q), feed = $("#feed"), sheet = $("#sheet"), fiche = $("#fiche");
 const colourOf = c => UNIFORM[roles.indexOf(c.role) % UNIFORM.length];
 const fmt = v => Number.isInteger(v) ? v : Number(v).toFixed(1);
+const mine = (c, k) => { const m = D.meta[k] || {}; return !m.roles || m.roles.includes(c.role); };
 const placeOf = (b, id) => (D.places.find(q => q.id === b.pos[id]) || {}).title || "";
 const clockOf = b => { const m = /^(\d\d:\d\d)\./.exec(b.announce || ""); return "D" + b.day + " · " + (m ? m[1] : "turn " + b.turn); };
 const gbar = (id, v) => { const m = D.meta[id] || {title: D.gauges[id] || id}, top = m.max != null ? m.max : Math.max(1, v, 5);
@@ -316,10 +317,11 @@ function bubbles(heads) {
 function lastOf(id, i) { for (let k = i; k >= 0; k--) if (B[k].agent === id) return B[k]; return null; }
 function cards() {                                // one card per person, as on the island: who, where, what they are doing, their numbers
   const b = B[cur];
-  $("#joueurs").innerHTML = D.cast.map(c => { const st = b.state && b.state.agents[c.id], l = lastOf(c.id, cur), gs = st ? Object.entries(st.gauges) : [];
-    const shown = gs.filter(([k]) => (D.meta[k] || {}).max != null).concat(gs.filter(([k, v]) => (D.meta[k] || {}).max == null && v)).slice(0, 4);
+  $("#joueurs").innerHTML = D.cast.map(c => { const st = b.state && b.state.agents[c.id], l = lastOf(c.id, cur), gs = st ? Object.entries(st.gauges).filter(([k]) => mine(c, k)) : [];
+    const shown = gs.filter(([k]) => (D.meta[k] || {}).max != null && !(D.meta[k] || {}).item).slice(0, 5), held = gs.filter(([k, v]) => (D.meta[k] || {}).item && v);
     return `<button class="jc${sel === c.id ? " on" : ""}" data-id="${esc(c.id)}"><div class="t"><i style="background:${colourOf(c)}"></i>${esc(c.name)}<small>${esc(c.role)}</small></div>`
-      + `<div class="ou">${esc(placeOf(b, c.id))}${l && l.label ? " · " + esc(l.label) : ""}</div>${shown.map(([k, v]) => gbar(k, v)).join("")}</button>`; }).join("");
+      + `<div class="ou">${esc(placeOf(b, c.id))}${l && l.label ? " · " + esc(l.label) : ""}</div>${shown.map(([k, v]) => gbar(k, v)).join("")}`
+      + (held.length ? `<div class="ou" title="what they carry">🎒 ${held.map(([k, v]) => fmt(v) + " " + esc((D.meta[k].title || k).toLowerCase())).join(", ")}</div>` : "") + "</button>"; }).join("");
 }
 function renderSheet() {                          // everything about one person
   const c = D.cast.find(x => x.id === sel), b = B[cur];
@@ -330,7 +332,7 @@ function renderSheet() {                          // everything about one person
   const part = (t, v) => v ? `<h3>${t}</h3><p class="perso">${esc(v)}</p>` : "";
   sheet.innerHTML = `<button class="btn" id="fermer" title="Close (Esc)">✕ Close</button><div class="who">${D.cast.map(o => `<button class="pick${o.id === sel ? " on" : ""}" data-id="${esc(o.id)}"><i style="background:${colourOf(o)}"></i>${esc(o.name)}</button>`).join("")}</div>`
     + `<div class="tete"><div><h2>${esc(c.name)}</h2><p class="arch">${esc(c.role)} · ${esc(placeOf(b, c.id))}${l && l.label ? " · " + esc(l.label) : ""}</p><p class="perso">${esc(p.persona || "")}</p></div>`
-    + `<div>${st ? Object.entries(st.gauges).map(([k, v]) => gbar(k, v)).join("") : ""}</div></div>`
+    + `<div>${st ? Object.entries(st.gauges).filter(([k, v]) => mine(c, k) && (!(D.meta[k] || {}).item || v)).map(([k, v]) => gbar(k, v)).join("") : ""}</div></div>`
     + `<div class="corps">${part("Their story", p.backstory)}${part("Their duty", p.duty)}${part("Their mission", p.goal)}${part("What only they know", [p.secret].concat(p.knows || []).filter(Boolean).join(" "))}`
     + part("Last thought (private)", thought) + part("Last words", words) + part("Memory kept last night", mem && mem.text)
     + (did.length ? "<h3>What they did</h3>" + did.map(x => `<p class="perso"><b>${esc(clockOf(x))}</b> ${esc(x.label || "")}${x.text ? ': “' + esc(x.text.slice(0, 200)) + '”' : ""}</p>`).join("") : "") + "</div>";

@@ -83,6 +83,19 @@ Nothing tells an agent what it should do. The policy is a document it may or may
 
 Four ways to get a scenario without writing it by hand, from the most controlled to the most free.
 
+### One engine, seeded on demand
+
+The island is rich (things, a bag, recipes, hunger, a map) and written in code for one world. The platform's engine is generic. The direction taken is one generic engine with the island's richness, in which an experiment is a seed: a generated file. The engine has, for every world:
+
+- **things** (`[items.*]`): they lie in places, are carried, taken, put down, given, used; every item is also a number of each agent, so conditions and effects speak of them (`self.spoon >= 1`);
+- **recipes** (`[recipes.*]`): what is consumed, which tools are needed, where, what is made, who knows the recipe at the start or which document teaches it;
+- **numbers by role** (`roles` on a gauge): a prisoner has hunger, morale, fear, respect, hope and trust in the staff; an officer has authority and strain. A list in `visible` says which roles see a number for everyone;
+- **an agenda** (`[[agenda]]`): who must be where at each turn, and for what; shown to the person at that turn, and checked;
+- **announcements written from the state of the world** and heard by some roles only: a report from the direction every morning;
+- **seeded people**: a back story, a duty, a mission, and what they know from the start.
+
+What differs between experiments is a setting, not an engine: on the island nothing is known at the start; in the prison everyone starts with their rule book, their agenda and their duty. The island itself has not yet been rewritten as a seed of this engine: it still runs on its own.
+
 ### From a kit: a common base
 
 ```bash
