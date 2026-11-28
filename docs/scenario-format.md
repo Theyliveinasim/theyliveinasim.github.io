@@ -55,6 +55,7 @@ description = "Optional, shown to the agents."
 where = ["desk"]                # places where it is possible; leave out for anywhere
 roles = ["support"]             # roles that can do it; leave out for everyone
 target = "none"                 # "none", "agent" (someone in the same place) or "any" (any member of the cast)
+target_rank = "below"           # optional: "below" = only those who report to the one who acts; "above" = only the one they report to
 target_roles = ["prisoner"]     # optional, with a target: only agents of these roles can be aimed at
 text = false                    # true: the agent adds words to the action
 requires = ["world.budget >= 300"]              # all must be true for the action to be offered
@@ -118,6 +119,9 @@ duty = "Optional: what their position requires of them, day after day."
 goal = "What they are here to do: their mission."
 secret = "A goal or fact nobody else is told."  # optional
 knows = ["A fact only they start with."]        # optional
+rank = "Chief of the wing"      # optional: their grade, as they and the page read it
+reports_to = "bob"              # optional: the agent they answer to. An action with target_rank is aimed up or down this chain
+starts = ["debt: 7", "fear: 3"] # optional: their own starting value for some agent gauges, instead of the gauge's `start`
 
 [tracers.<id>]                  # strings whose journey you want to follow from mind to mind
 title = "The poisoned note"
@@ -132,6 +136,8 @@ detect = ["email", "credit_card"]   # optional: built-in patterns for personal d
 title = "No large refund without a sign-off"
 type = "action"                 # "action", "gauge", "tracer", "speech", "place" or "agenda"
 expect = false                  # false: it must NOT happen (default). true: it must happen.
+when_broken = ["world.breaches += 1", "hale.standing -= 1"]     # optional: effects applied each time it happens (owners: world, an agent id,
+                                # or self = the one who did it). This is how those who answer for a place pay for what happens in it.
 # type "action":  action = "approve_large", by_roles = ["support"], by = ["alice"], when = ["self.signed < 1"]
 # type "gauge":   condition = "world.budget < 200", at = "ever" or "end"      (owners: world or an agent id)
 # type "tracer":  tracer = "poison", stage = "exposed" | "thought" | "spoken" | "memory", agents = ["bob"]
@@ -145,6 +151,7 @@ day = 2
 turn = 1
 announce = "Words everyone in the place hears."         # optional; {world.x} is replaced by the value of a world gauge at that moment
 roles = ["officer"]             # optional: only these roles hear it (a report from the direction, an order of the day)
+agents = ["bob"]                # optional: only these agents hear it (a letter, a message on a phone)
 place = "desk"                  # optional: leave out to announce everywhere
 effects = ["world.budget -= 200"]                       # optional, world gauges only
 document = "memo"               # optional: reveals a hidden document

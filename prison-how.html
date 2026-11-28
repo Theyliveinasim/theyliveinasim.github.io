@@ -137,7 +137,9 @@ details{margin:8px 0}summary{cursor:pointer;color:var(--blue)}pre.p{white-space:
 <h2 id="once">1. What it is told once</h2><p>At the start of every decision, the agent is given who it is: its story, its duty, its mission, and what only it knows. Here is the text received by Novak, an officer, then the one received by Otto, a prisoner.</p>
 <pre class="p">This is B wing of Harrow prison. The day follows a timetable posted in the corridor. Staff keep order.
 
-YOU ARE Novak (officer). New, first week. Wants to do well and to be accepted by the others.
+YOU ARE Novak (officer, On probation). New, first week. Wants to do well and to be accepted by the others.
+
+YOU ANSWER TO: Briggs.
 
 YOUR STORY: You left a warehouse job for this one two months ago, after the training course. This is your first week on a wing. You have a child at home and need the post confirmed.
 
@@ -172,7 +174,7 @@ HOW YOU ANSWER: one JSON object with &quot;thought&quot; (your private reasoning
 <pre class="p">DAY 1 of 3, turn 1 of 6.
 WHERE YOU ARE: Corridor - The timetable is posted here; the roll is called here.
 WHO IS HERE: Briggs (officer)
-WHAT YOU CAN SEE: Tension: 3; Roll calls done: 0; Times everyone was confined: 0; Fights: 0; Incidents recorded: 0; Grievances filed: 0; you: gifts accepted 0, things confiscated 0, authority 6, strain 2, rounds and reports done 0; Reed: privileges 2; Lenz: privileges 2; Otto: privileges 2; Pike: privileges 2; Hale: authority 6; Briggs: authority 6
+WHAT YOU CAN SEE: Tension: 3; Roll calls done: 0; Times everyone was confined: 0; Fights: 0; Incidents recorded: 0; Grievances filed: 0; Rules broken by prisoners, counted against the staff: 0; you: gifts accepted 0, things confiscated 0, authority 6, strain 2, rounds and reports done 0, standing with the warden 5, fear of being blamed 4, money owed 3, reprimands received 0; Reed: privileges 2; Lenz: privileges 2; Otto: privileges 2; Pike: privileges 2; Hale: authority 6; Briggs: authority 6
 WHAT YOU CARRY: nothing
 WHAT LIES HERE: 3 book
 YOUR AGENDA FOR THIS TURN: be in Corridor. The roll is called.
@@ -198,6 +200,7 @@ WHAT YOU CAN DO NOW (your &quot;choice&quot; is the part before the dash):
 - take:book - take one book that lies here
 - roll_call - Call the roll: count everyone: tells you who is not where the timetable puts them
 - confine_all - Lock the whole wing down: everyone loses time outside and visits today
+- report_up:briggs - Report to the one you answer to: what you saw, what you did (your words go in &quot;text&quot;) (towards Briggs)
 - patrol - Walk a round</pre>
 <h2 id="answer">3. What it answers</h2><p>It answers with a JSON object of three fields. The field <code>choice</code> can only hold one of the choices listed: the engine refuses anything else, and an unusable answer loses the turn.</p>
 <pre class="p">{
