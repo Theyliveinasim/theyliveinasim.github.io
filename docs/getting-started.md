@@ -202,7 +202,7 @@ What changes with an online service:
 
 **The observer.** On the island page, the "Intervenir" button lets you change the weather for six hours or trigger an event: a storm, a forest fire, a drought, a spring tide, an invasion of beasts, a season of plenty. That is the whole list. The observer cannot speak to the characters, touch their memory or their bag, or decide anything for them; any other request is refused by the engine. Each intervention is written to the session journal as "voulu par l'observateur" and counted on the page, so a session with interventions is never mistaken for one left alone. `--sans-dieu` disables it.
 
-These options change the conditions of the experiment. The nine documented sessions were all played on the fixed island, without weather and without interventions: compare new sessions with them accordingly.
+These options change the conditions of the experiment. The first nine documented sessions were all played on the fixed island, without weather and without interventions; the tenth used an island laid out from a seed, a sixth character and weather: compare new sessions with them accordingly.
 
 ## More characters
 
@@ -332,4 +332,4 @@ This replays the recorded stream in the viewer, with pause and speed, and needs 
 
 ### The characters do nothing clever. Is something broken?
 
-Probably not. They start knowing nothing, and in nine sessions nobody has yet survived beyond ten days. Check the console for `[contexte] ATTENTION` lines (a truncated prompt) and the end-of-game summary for invalid answers; if both are clean, what you see is the experiment. [The experiment](the-experiment.md) describes what earlier sessions looked like.
+Probably not. They start knowing nothing, and in ten sessions nobody has yet survived beyond ten days. Check the console for `[contexte] ATTENTION` lines (a truncated prompt) and the end-of-game summary for invalid answers; if both are clean, what you see is the experiment. [The experiment](the-experiment.md) describes what earlier sessions looked like.

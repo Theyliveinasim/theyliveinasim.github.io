@@ -190,7 +190,7 @@ function dessiner(d){
 }
 async function charger(){try{
   if(!ORDRE.length){const c=await (await fetch("data/config.json",{cache:"no-store"})).json();(c.personnages||[]).forEach(p=>NOMS[p.id]=p.nom)}
-  const d=await (await fetch("data/stats/"+encodeURIComponent(new URLSearchParams(location.search).get("d")||"2026-11-27_01h0127_seed42")+".json",{cache:"no-store"})).json();dessiner(d)}catch(e){$("#vide").style.display="block";$("#contenu").style.display="none"}}
+  const d=await (await fetch("data/stats/"+encodeURIComponent(new URLSearchParams(location.search).get("d")||"2026-11-28_15h0450_seed42")+".json",{cache:"no-store"})).json();dessiner(d)}catch(e){$("#vide").style.display="block";$("#contenu").style.display="none"}}
 charger();setInterval(charger,30000);
 </script>
 </body>

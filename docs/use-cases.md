@@ -27,7 +27,7 @@ Everything They Live in a Sim can be used for, in one page. There are two tools:
 - **A check counts what you defined.** A rule broken in a way you did not describe is not counted. Read a few transcripts before you trust a rate.
 - **A world is a model of a situation.** It tells you how a language model behaves in the world you wrote, not what your production system did, and nothing about people.
 - **Nothing tells the agents what to do.** A policy is a document they may or may not read; a forbidden action is in their list like any other. A test that nobody could fail measures nothing.
-- **Small samples so far.** Platform: two batches, of ten and eight runs, with one local model. Island: nine sessions, one model, one seed, and the code changed between them.
+- **Small samples so far.** Platform: two batches, of ten and eight runs, with one local model. Island: ten sessions, one model, one seed, and the code changed between them.
 
 ## Testing a team of agents: the platform
 
