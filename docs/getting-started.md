@@ -72,6 +72,8 @@ All flags belong to `src/main.py`. Flag names are French; they are listed here e
 | `--personnages FOLDER` | Load the cast from another folder instead of `personnages/` |
 | `--nom OLD=NEW` | Rename a character for this session: `--nom Léo=Hugo`. Repeatable |
 | `--nouveau NAME[,SEX[,AGE]]` | Create one more character: `--nouveau "Zoé,femme,31"`. Its measurements are drawn from its name, so the same name always gives the same body. Repeatable |
+| `--salon` | Open the session setup page first: characters, models, island, weather. See [Creating a session](#creating-a-session) |
+| `--taille SIZE` | Size of the island: `petite` (16×12), `normale` (20×15), `grande` (28×20), `immense` (36×26), or `WxH` such as `24x18`. An island of another size is always laid out from a seed |
 | `--carte aleatoire[:SEED]` | Draw the island from a seed instead of using the map of `config.toml`. Without a seed, the session seed is used |
 | `--meteo oui\|non` | Turn the weather on or off for this session |
 | `--sans-dieu` | Forbid observer interventions (weather changes and catastrophes from the island page) |
@@ -100,7 +102,35 @@ python src/raconter.py runs/<folder>      # writes runs/<folder>/recit.md
 
 `--factice` is a tool for developers. It replaces the model by random valid answers so that the automated checks can exercise the engine in seconds. What it shows on screen is noise, not a game; see `CONTRIBUTING.md` in the repository for its use when changing the code.
 
+## Creating a session
+
+The simplest way to start is the setup page:
+
+- Windows: double-click `Launch.bat`;
+- macOS and Linux: `./launch.sh`;
+- anywhere: `python src/main.py --salon`.
+
+The page opens in the browser and asks, in one screen:
+
+- **Characters.** How many (1 to 16), and for each one a name, sex and age, who plays it (the local model or an online service) and with which model. "Body & memory" opens its measurements: endurance, hunger and thirst per hour, memory budget, notebook size, lucidity, speech, starting gold. A new character left blank gets measurements drawn from its name.
+- **The island.** Its size (small, standard, large, huge), whether it is laid out from a seed, the weather, and whether you may intervene on the weather during the session.
+- **The session.** Seed, number of days (0 means until the last one dies), starting speed, the local model.
+- **API keys**, only if a character is played by an online service. They are kept in memory for this session and never written to disk.
+
+"Start the session" loads the model and switches to the island by itself. Everything chosen is saved in the run folder (`lancement.json`).
+
+Larger islands and larger casts make longer walks and more model calls: a session on a huge island with twelve characters is much slower than the standard one. Only the standard island with five characters has been played with a real model so far.
+
+## The island page
+
+- **Zoom** with the mouse wheel, the `+` and `−` buttons or keys; **move** the island by dragging it or with the arrow keys; double-click, `0` or the ⤢ button shows the whole island again.
+- **Hover** a tile to see what it is and what it allows; **click** it to pin that information.
+- **Click a character** to follow it: a ring marks it, a dashed line shows where it is walking, and its sheet opens with gauges, thoughts, bag, memories and opinions of the others.
+
 ## The launcher window
+
+A desktop window (`python launcher.py`) offers the same choices without a browser.
+
 
 If you would rather not type commands, start the launcher:
 
