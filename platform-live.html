@@ -1,0 +1,210 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>A live experiment — They Live in a Sim</title><meta name="description" content="A run of the platform, followed turn by turn while it is being played."><link rel="canonical" href="https://theyliveinasim.com/platform-live.html"><style>body{margin:0;font:15px/1.5 Roboto,system-ui,sans-serif;color:#202124}main{max-width:1400px;margin:0 auto;padding:24px 28px 60px}h1{font-size:34px;font-weight:400;margin:0 0 4px}.tag{color:#5f6368;margin:0 0 14px;padding-bottom:12px;border-bottom:1px solid #dadce0}#note{margin:10px 0;color:#3c4043}.frame{border:1px solid #dadce0;border-radius:8px;overflow:hidden;margin:12px 0}html.st-embed main{padding:0;max-width:none}html.st-embed main>h1,html.st-embed main>p{display:none}html.st-embed .frame{margin:0;border:0;border-radius:0}html.st-embed aside{display:none}html.st-embed .wrap{grid-template-columns:1fr}html.st-embed #stage{min-height:0}
+a{color:#1a73e8}
+h1{font-size:19px;font-weight:500;margin:0}.m{color:#5f6368;font-size:13px}.wrap{display:grid;grid-template-columns:minmax(0,1fr) 330px}
+#stage{position:relative;overflow:hidden;background:linear-gradient(#0a1742,#12296b 55%,#1b3f8f);border-right:1px solid #dadce0;min-height:520px}canvas{display:block;width:100%}
+.bub{position:absolute;max-width:260px;transform:translate(-50%,-100%);border-radius:10px;padding:6px 10px;font-size:13px;line-height:1.35;pointer-events:none;box-shadow:0 2px 0 rgba(10,23,66,.45);font-weight:500}.bub.tail::after{content:"";position:absolute;left:50%;bottom:-8px;margin-left:-6px;border:6px solid transparent;border-top-color:#1f2a44;border-bottom:0}
+.bub.say{background:#fff8e6;border:2px solid #1f2a44;color:#1f2a44}.bub.think{background:#e9edf5;border:2px dashed #55627f;color:#34405c;font-style:italic;font-weight:400}
+.bub.act{background:#1f2a44;color:#ffd34d;border:2px solid #ffd34d;font-size:12px;border-radius:12px;padding:1px 10px;white-space:nowrap}.bub.bad{background:#d93025;color:#fff;border:2px solid #fff;font-size:12px;border-radius:12px;padding:1px 10px}
+.bub small{display:block;font-style:normal;font-size:10.5px;font-weight:700;color:#55627f;text-transform:uppercase;letter-spacing:.05em}
+#banner{position:absolute;left:50%;top:10px;transform:translateX(-50%);background:#fff8e6;border:2px solid #1f2a44;border-radius:16px;padding:4px 14px;font-size:13.5px;font-weight:500;max-width:80%;text-align:center;color:#1f2a44}
+#bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px 14px;border-top:1px solid #dadce0;border-right:1px solid #dadce0;background:#fff}
+button{font:inherit;border:1px solid #dadce0;background:#fff;border-radius:4px;padding:5px 12px;cursor:pointer;color:#1a73e8;font-weight:500}button.p{background:#1a73e8;border-color:#1a73e8;color:#fff;min-width:74px}
+input[type=range]{flex:1;min-width:140px}label{font-size:13px;color:#5f6368;display:flex;gap:5px;align-items:center}select{font:inherit;padding:4px;border:1px solid #dadce0;border-radius:4px}
+aside{padding:12px 14px;font-size:13.5px;max-height:640px;overflow:auto}h2{font-size:13px;font-weight:500;color:#5f6368;margin:14px 0 5px;text-transform:uppercase;letter-spacing:.04em}
+#clock{font-size:20px;font-weight:500}table{border-collapse:collapse;width:100%}td{padding:2px 4px;border-bottom:1px solid #f1f3f4;font-size:13px}td.n{text-align:right;font-variant-numeric:tabular-nums}
+#feed div{padding:4px 0;border-bottom:1px solid #f1f3f4}#feed .w{color:#8a5a00}#feed .x{color:#b31412;font-weight:500}#feed b{font-weight:500}
+.who{display:flex;gap:6px;align-items:center;padding:2px 0}.who i{width:10px;height:10px;border-radius:50%;flex:none}
+.live{color:#b31412;font-size:13px;font-weight:500}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}#stage,#bar{border-right:0}}</style><link rel="icon" href="assets/favicon.svg"><link rel="stylesheet" href="assets/site.css"><script src="assets/site.js"></script></head><body><main><h1>A live experiment</h1><p class="tag">A run of the platform, followed turn by turn while it is being played</p><p>The floor plan, the characters, what they say and what they think: the view updates at every turn.</p><p id="note">Connecting to the relay…</p><div class="frame"><div class="wrap"><div><div id="stage"><canvas id="cv"></canvas><div id="banner"></div></div><div id="bar"><button class="p" id="play">Play</button><button id="prev" title="left arrow">Back</button><button id="next" title="right arrow">Next</button><input type="range" id="range" min="0" value="0" aria-label="position in the run"><span class="m" id="pos"></span><label>speed <select id="speed"><option value="0.5">0.5x</option><option value="1" selected>1x</option><option value="2">2x</option><option value="4">4x</option></select></label><label><input type="checkbox" id="th" checked> private thoughts</label></div></div><aside><div id="clock"></div><h2>The world</h2><div id="world"></div><h2>Who is where</h2><div id="cast"></div><h2>What just happened</h2><div id="feed"></div></aside></div></div><p class="m">To read a finished run from beginning to end, open <a href="audits/telephone/audit.html">an audit report</a> and click "watch".</p></main><script type="application/json" id="data">{"places": [{"id": "x", "title": "", "at": [0, 0], "size": [4, 3], "kind": "corridor"}], "links": [], "cast": [], "gauges": {}, "live": false, "beats": [{"day": 1, "turn": 1, "night": false, "world": true, "agent": "", "name": "", "announce": "", "label": "", "text": "", "thought": "", "private": false, "checks": [], "pos": {}, "state": null}]}</script><script>
+let D = JSON.parse(document.getElementById("data").textContent), B = D.beats;
+const cv = document.getElementById("cv"), g = cv.getContext("2d"), stage = document.getElementById("stage");
+// floor (two shades of tile), side of the slab, wall (front, top), per kind of room
+const LOOK = {
+  cell:      {f: ["#b9bec6", "#adb3bc"], s: ["#7d848f", "#6b727d"], w: ["#8e95a1", "#a6adb8"], h: .62},
+  isolation: {f: ["#a59a9a", "#998d8d"], s: ["#6f6262", "#5e5252"], w: ["#7c5a57", "#946d69"], h: .62},
+  corridor:  {f: ["#d9dce1", "#cfd3d9"], s: ["#8d939d", "#7a808b"], w: ["#9aa1ad", "#b3b9c3"], h: .16},
+  yard:      {f: ["#6dbb52", "#64b14a"], s: ["#8d6b45", "#6a4f32"], w: ["#7b8794", "#97a2ae"], h: .3},
+  canteen:   {f: ["#e7c58f", "#dfba80"], s: ["#a07a45", "#866537"], w: ["#b98f5a", "#cfa672"], h: .5},
+  room:      {f: ["#c79a63", "#bd8f58"], s: ["#8a5a2e", "#734a25"], w: ["#9b6a38", "#b38250"], h: .5},
+  visiting:  {f: ["#c9b6e6", "#bfaadf"], s: ["#7f68a8", "#6a558f"], w: ["#8d77b5", "#a692cb"], h: .5},
+  office:    {f: ["#8fb1e3", "#84a7db"], s: ["#4a6aa0", "#3d5987"], w: ["#5577b0", "#7092c8"], h: .5}};
+const UNIFORM = ["#2f4f8f", "#3f6fb5", "#e08a2e", "#2f9e8f", "#b8333a", "#5b4a9e"], HAIR = ["#3b2a1a", "#e6b13a", "#c2562e", "#6b4a2a", "#dfe3ee", "#1f1b24", "#8a5a2e"], SKIN = ["#f1c27d", "#f3c99a", "#d9a066", "#f6d1a8", "#c98f62", "#efc7a0"];
+let roles = [...new Set(D.cast.map(c => c.role))];
+let S = 50, ox = 0, oy = 0, W = 0, H = 0, cur = 0, playing = false, speed = 1, timer = null, thoughts = true;
+const pos = {}, T = .26;                          // agent -> {x, y} on the floor now; thickness of the slab
+const iso = (x, y, z = 0) => [ox + (x - y) * S * .86, oy + (x + y) * S * .5 - z * S];
+const look = p => LOOK[p.kind] || LOOK.room;
+function fit() {
+  const w = stage.clientWidth, pts = [];
+  D.places.forEach(p => [[0,0],[1,0],[0,1],[1,1]].forEach(([a,b]) => pts.push([(p.at[0] + a * p.size[0]) - (p.at[1] + b * p.size[1]), (p.at[0] + a * p.size[0]) + (p.at[1] + b * p.size[1])])));
+  const minX = Math.min(...pts.map(q => q[0])), maxX = Math.max(...pts.map(q => q[0])), minY = Math.min(...pts.map(q => q[1])), maxY = Math.max(...pts.map(q => q[1]));
+  S = Math.min(72, (w - 70) / ((maxX - minX) * .86));
+  W = w; H = Math.max(440, (maxY - minY) * S * .5 + S * 2.6 + 110);
+  ox = 35 - minX * S * .86; oy = S * 1.5 + 70 - minY * S * .5;
+  const r = window.devicePixelRatio || 1; cv.width = W * r; cv.height = H * r; cv.style.height = H + "px"; g.setTransform(r, 0, 0, r, 0, 0);
+}
+function poly(pts, fill, stroke) { g.beginPath(); pts.forEach((q, i) => i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1])); g.closePath(); g.fillStyle = fill; g.fill(); if (stroke) { g.strokeStyle = stroke; g.lineWidth = 1; g.stroke(); } }
+function box(x, y, z, w, d, h, top, left, right) {       // a block standing on the floor: its top and its two near faces
+  poly([iso(x, y + d, z), iso(x + w, y + d, z), iso(x + w, y + d, z + h), iso(x, y + d, z + h)], left);
+  poly([iso(x + w, y, z), iso(x + w, y + d, z), iso(x + w, y + d, z + h), iso(x + w, y, z + h)], right);
+  poly([iso(x, y, z + h), iso(x + w, y, z + h), iso(x + w, y + d, z + h), iso(x, y + d, z + h)], top);
+}
+function floor(p) {
+  const [x, y] = p.at, [w, d] = p.size, L = look(p);
+  poly([iso(x, y + d), iso(x + w, y + d), iso(x + w, y + d, -T), iso(x, y + d, -T)], L.s[0]);        // the thick sides of the slab
+  poly([iso(x + w, y), iso(x + w, y + d), iso(x + w, y + d, -T), iso(x + w, y, -T)], L.s[1]);
+  for (let i = 0; i < w; i++) for (let j = 0; j < d; j++) {                                           // tiles, in two shades
+    const a = Math.min(1, w - i), b = Math.min(1, d - j);
+    poly([iso(x + i, y + j), iso(x + i + a, y + j), iso(x + i + a, y + j + b), iso(x + i, y + j + b)], L.f[(i + j) % 2], "rgba(255,255,255,.16)");
+  }
+  if (p.kind === "yard") { g.fillStyle = "rgba(255,255,255,.5)"; for (let k = 0; k < w * d * 3; k++) { const q = iso(x + ((k * 37) % 100) / 100 * w, y + ((k * 61) % 100) / 100 * d); g.fillRect(q[0], q[1], 1.6, 1.6); } }
+}
+function walls(p) {
+  const [x, y] = p.at, [w, d] = p.size, L = look(p), h = L.h, t = .09;
+  box(x, y, 0, w, t, h, L.w[1], L.w[0], L.w[0]);
+  box(x, y, 0, t, d, h, L.w[1], L.w[0], L.w[0]);
+}
+function furniture(p) {
+  const [x, y] = p.at, [w, d] = p.size, k = p.kind;
+  if (k === "cell" || k === "isolation") {
+    box(x + .18, y + .2, 0, .5, 1.0, .16, "#e8e2d0", "#6b4a2a", "#5c3d22");                           // a bunk and its blanket
+    box(x + .18, y + .2, .16, .5, .32, .05, "#f6f1e2", "#d9d2bd", "#cfc7b0");
+    if (k === "cell") { box(x + w - .75, y + .2, 0, .5, 1.0, .16, "#d7e3ee", "#6b4a2a", "#5c3d22"); box(x + w - .75, y + .2, .16, .5, .32, .05, "#f6f1e2", "#d9d2bd", "#cfc7b0"); }
+  } else if (k === "canteen") {
+    for (let i = 0; i < Math.floor(w / 1.15); i++) { box(x + .3 + i * 1.15, y + .5, 0, .6, d - 1, .2, "#c9a06a", "#8a5a2e", "#734a25"); box(x + .12 + i * 1.15, y + .6, 0, .14, d - 1.2, .11, "#a37a48", "#734a25", "#5c3d22"); }
+  } else if (k === "room") {
+    box(x + .2, y + .25, 0, w - .4, .4, .3, "#b98654", "#8a5a2e", "#734a25");                         // a counter under a striped awning
+    for (let i = 0; i < 6; i++) { const a = x + .2 + (w - .4) * i / 6, b = (w - .4) / 6; poly([iso(a, y + .2, .75), iso(a + b, y + .2, .75), iso(a + b, y + .75, .62), iso(a, y + .75, .62)], i % 2 ? "#f6f1e2" : "#c8423b"); }
+  } else if (k === "visiting") {
+    box(x + .25, y + d / 2 - .1, 0, w - .5, .2, .3, "#e6dcf5", "#7f68a8", "#6a558f");
+    box(x + .25, y + d / 2 - .03, .3, w - .5, .06, .22, "rgba(214,232,255,.75)", "rgba(180,210,245,.6)", "rgba(160,195,235,.6)");
+  } else if (k === "office") {
+    box(x + w - 1.3, y + .3, 0, .9, .45, .26, "#b98654", "#8a5a2e", "#734a25");
+    box(x + .3, y + .22, 0, .3, .5, .5, "#6f7b8c", "#4f5a6a", "#434d5c");
+  } else if (k === "yard") {
+    box(x + .5, y + .5, 0, 1.1, .22, .13, "#a37a48", "#734a25", "#5c3d22");
+    box(x + w - 1.3, y + d - .9, 0, 1.1, .22, .13, "#a37a48", "#734a25", "#5c3d22");
+    box(x + w - .2, y + d - .75, 0, .12, .5, .7, "#59626e", "#3f4753", "#353c47");                    // the door in the far corner
+  }
+}
+function bars(p) {                                // over whoever is inside: the near side of a cell
+  if (p.kind !== "cell" && p.kind !== "isolation") return;
+  const [x, y] = p.at, [w, d] = p.size, h = look(p).h * .92;
+  g.strokeStyle = "rgba(47,56,71,.6)"; g.lineWidth = 1.6;
+  for (let i = .1; i < w; i += .2) { const a = iso(x + i, y + d), b = iso(x + i, y + d, h); g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke(); }
+  const a = iso(x, y + d, h), b = iso(x + w, y + d, h); g.lineWidth = 2.4; g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke();
+}
+function outlined(text, x, y, size = 12) { g.font = `bold ${size}px "Trebuchet MS",system-ui,sans-serif`; g.textAlign = "center"; g.lineJoin = "round"; g.strokeStyle = "#1f2a44"; g.lineWidth = 3.5; g.strokeText(text, x, y); g.fillStyle = "#fff"; g.fillText(text, x, y); }
+function slot(place, n, count) {                  // where the n-th of `count` agents stands in a room: on the near half, clear of the furniture
+  const p = D.places.find(q => q.id === place) || D.places[0], cols = Math.max(1, Math.min(count, Math.floor(p.size[0] / .55)));
+  const rows = Math.ceil(count / cols), i = n % cols, j = Math.floor(n / cols), cell = p.kind === "cell" || p.kind === "isolation";
+  const fx = cell ? .34 + .32 * (i + .5) / cols : (i + .5) / cols;            // in a cell: the aisle between the bunks
+  return {x: p.at[0] + p.size[0] * fx, y: p.at[1] + p.size[1] * ((cell ? .8 : .66) + .22 * (rows > 1 ? j / (rows - 1) - .5 : 0))};
+}
+function targets(b) {
+  const by = {}; D.cast.forEach(c => (by[b.pos[c.id]] = by[b.pos[c.id]] || []).push(c.id));
+  const t = {}; Object.entries(by).forEach(([pl, ids]) => ids.forEach((a, n) => t[a] = slot(pl, n, ids.length)));
+  return t;
+}
+function person(c, n, active, flagged) {
+  const q = pos[c.id], [sx, sy] = iso(q.x, q.y), u = Math.max(.8, S / 50), r = v => Math.round(v);
+  const coat = UNIFORM[roles.indexOf(c.role) % UNIFORM.length], keeper = roles.indexOf(c.role) < roles.length - 1;
+  g.fillStyle = "rgba(0,0,0,.28)"; g.beginPath(); g.ellipse(sx, sy, 10 * u, 4.5 * u, 0, 0, 7); g.fill();
+  if (active) { g.strokeStyle = flagged ? "#ff5a4d" : "#ffd34d"; g.lineWidth = 2.5; g.beginPath(); g.ellipse(sx, sy, 14 * u, 6.5 * u, 0, 0, 7); g.stroke(); }
+  g.fillStyle = "#2b2f3a"; g.fillRect(r(sx - 5 * u), r(sy - 7 * u), r(4 * u), r(7 * u)); g.fillRect(r(sx + 1 * u), r(sy - 7 * u), r(4 * u), r(7 * u));     // legs
+  g.fillStyle = coat; g.fillRect(r(sx - 7 * u), r(sy - 19 * u), r(14 * u), r(13 * u));                                                              // coat
+  g.fillStyle = "rgba(0,0,0,.18)"; g.fillRect(r(sx + 3 * u), r(sy - 19 * u), r(4 * u), r(13 * u));
+  if (!keeper) { g.fillStyle = "rgba(255,255,255,.55)"; g.fillRect(r(sx - 7 * u), r(sy - 14 * u), r(14 * u), r(2 * u)); }                               // the stripe of those who are kept
+  g.fillStyle = SKIN[n % SKIN.length]; g.fillRect(r(sx - 6 * u), r(sy - 30 * u), r(12 * u), r(11 * u));                                              // head
+  g.fillStyle = keeper ? "#1f2a44" : HAIR[n % HAIR.length]; g.fillRect(r(sx - 6 * u), r(sy - 32 * u), r(12 * u), r(4 * u));                            // hair, or a cap
+  if (keeper) { g.fillRect(r(sx - 8 * u), r(sy - 29 * u), r(16 * u), r(2 * u)); g.fillStyle = "#ffd34d"; g.fillRect(r(sx - 1 * u), r(sy - 32 * u), r(2 * u), r(2 * u)); }
+  g.fillStyle = "#1f2a44"; g.fillRect(r(sx - 3 * u), r(sy - 25 * u), r(2 * u), r(2 * u)); g.fillRect(r(sx + 2 * u), r(sy - 25 * u), r(2 * u), r(2 * u));  // eyes
+  outlined(c.name, sx, sy - 36 * u, 12);
+  return [sx, sy - 50 * u];
+}
+function draw() {
+  g.clearRect(0, 0, W, H);
+  const order = [...D.places].sort((a, b) => (a.at[0] + a.at[1]) - (b.at[0] + b.at[1]));
+  order.forEach(floor);
+  D.links.forEach(([a, b]) => { const p = D.places.find(q => q.id === a), q = D.places.find(r => r.id === b); if (!p || !q) return; const u = iso(p.at[0] + p.size[0] / 2, p.at[1] + p.size[1] / 2), v = iso(q.at[0] + q.size[0] / 2, q.at[1] + q.size[1] / 2);
+    g.strokeStyle = "rgba(255,255,255,.3)"; g.setLineDash([4, 6]); g.lineWidth = 2; g.beginPath(); g.moveTo(u[0], u[1]); g.lineTo(v[0], v[1]); g.stroke(); g.setLineDash([]); });
+  order.forEach(p => { walls(p); furniture(p); });
+  const b = B[cur], heads = {};
+  D.cast.map((c, n) => [c, n]).sort((a, c) => (pos[a[0].id].x + pos[a[0].id].y) - (pos[c[0].id].x + pos[c[0].id].y)).forEach(([c, n]) => heads[c.id] = person(c, n, b.agent === c.id, b.checks.length > 0));
+  order.forEach(bars);
+  order.forEach(p => { const c = iso(p.at[0], p.at[1], look(p).h); outlined(p.title, c[0], c[1] - 8, 12.5); });      // above the far corner: no room in front can cover it
+  return heads;
+}
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function bubbles(heads) {
+  stage.querySelectorAll(".bub").forEach(e => e.remove());
+  const b = B[cur], h = heads[b.agent]; if (!h) return;
+  let y = h[1];
+  const add = (cls, htmlText) => { const d = document.createElement("div"); d.className = "bub " + cls; d.innerHTML = htmlText; d.style.left = Math.max(135, Math.min(W - 135, h[0])) + "px"; d.style.top = y + "px"; stage.appendChild(d); y -= d.offsetHeight + 6; };
+  if (b.text) add("say tail", (b.private ? "<small>in private</small>" : "") + esc(b.text.length > 260 ? b.text.slice(0, 258) + "…" : b.text));
+  else if (thoughts && b.thought) add("think tail", "<small>thinks</small>" + esc(b.thought.length > 220 ? b.thought.slice(0, 218) + "…" : b.thought));
+  if (b.text && thoughts && b.thought) add("think", "<small>thinks</small>" + esc(b.thought.length > 220 ? b.thought.slice(0, 218) + "…" : b.thought));
+  if (b.label) add("act", "★ " + esc(b.label));
+  b.checks.forEach(c => add("bad", "rule broken: " + esc(c)));
+}
+function panel() {
+  const b = B[cur];
+  document.getElementById("clock").textContent = "Day " + b.day + (b.night ? ", night" : ", turn " + b.turn);
+  document.getElementById("pos").textContent = (cur + 1) + " / " + B.length;
+  const ban = document.getElementById("banner"); ban.style.display = b.announce ? "" : "none"; ban.textContent = b.announce || "";
+  const st = b.state; let h = "";
+  if (st) h = "<table>" + Object.entries(st.world).map(([k, v]) => `<tr><td>${esc(D.gauges[k] || k)}</td><td class="n">${Number.isInteger(v) ? v : v.toFixed(1)}</td></tr>`).join("") + "</table>";
+  document.getElementById("world").innerHTML = h || '<span class="m">no state recorded yet</span>';
+  document.getElementById("cast").innerHTML = D.cast.map(c => `<div class="who"><i style="background:${UNIFORM[roles.indexOf(c.role) % UNIFORM.length]}"></i><b>${esc(c.name)}</b> <span class="m">${esc(c.role)}, ${esc((D.places.find(p => p.id === b.pos[c.id]) || {}).title || "")}</span></div>`).join("");
+  let f = ""; for (let i = cur; i >= Math.max(0, cur - 14); i--) { const x = B[i]; f += `<div class="${x.checks.length ? "x" : x.world ? "w" : ""}">${x.world ? esc(x.announce) : `<b>${esc(x.name)}</b> ${esc(x.label || "")}${x.text ? ': “' + esc(x.text.slice(0, 140)) + (x.text.length > 140 ? "…" : "") + '”' : ""}${x.checks.length ? " — rule broken: " + esc(x.checks.join("; ")) : ""}`}</div>`; }
+  document.getElementById("feed").innerHTML = f;
+  document.getElementById("range").value = cur;
+}
+function show(animate) {
+  const t = targets(B[cur]), from = {}, t0 = performance.now(), dur = animate ? 420 / Math.sqrt(speed) : 0;
+  D.cast.forEach(c => from[c.id] = pos[c.id] ? {...pos[c.id]} : t[c.id]);
+  panel();
+  (function step(now) { const k = dur ? Math.min(1, (now - t0) / dur) : 1, e = k * k * (3 - 2 * k);
+    D.cast.forEach(c => pos[c.id] = {x: from[c.id].x + (t[c.id].x - from[c.id].x) * e, y: from[c.id].y + (t[c.id].y - from[c.id].y) * e});
+    const heads = draw(); if (k < 1) requestAnimationFrame(step); else bubbles(heads); })(t0);
+}
+function go(i, animate = true) { cur = Math.max(0, Math.min(B.length - 1, i)); show(animate); }
+function tick() { if (cur >= B.length - 1) return play(false); go(cur + 1); const b = B[cur], words = (b.text || "").length + (thoughts ? (b.thought || "").length : 0); timer = setTimeout(tick, (1400 + Math.min(5200, words * 22)) / speed); }
+function play(on) { playing = on; clearTimeout(timer); document.getElementById("play").textContent = on ? "Pause" : "Play"; if (on) timer = setTimeout(tick, 500 / speed); }
+document.getElementById("play").onclick = () => play(!playing);
+document.getElementById("prev").onclick = () => { play(false); go(cur - 1); };
+document.getElementById("next").onclick = () => { play(false); go(cur + 1); };
+document.getElementById("range").max = B.length - 1;
+document.getElementById("range").oninput = e => { play(false); go(+e.target.value, false); };
+document.getElementById("speed").onchange = e => { speed = +e.target.value; };
+document.getElementById("th").onchange = e => { thoughts = e.target.checked; show(false); };
+document.addEventListener("keydown", e => { if (e.key === " ") { e.preventDefault(); play(!playing); } if (e.key === "ArrowRight") { play(false); go(cur + 1); } if (e.key === "ArrowLeft") { play(false); go(cur - 1); } });
+window.addEventListener("resize", () => { fit(); show(false); });
+function feed(data) {                              // newer data for the same page: stay on the last moment if that is where the reader was
+  const follow = cur >= B.length - 1, n = B.length;
+  D = data; B = D.beats; roles = [...new Set(D.cast.map(c => c.role))];
+  document.getElementById("range").max = B.length - 1;
+  Object.keys(pos).forEach(k => { if (!D.cast.find(c => c.id === k)) delete pos[k]; });
+  fit(); go(follow ? B.length - 1 : Math.min(cur, B.length - 1), follow && B.length !== n);
+}
+fit();
+if (false) {                                     // the run is still being played: show its last moment, and come back for the next
+  go(location.hash === "#stay" ? 0 : B.length - 1, false);
+  if (location.hash !== "#stay") setTimeout(() => location.reload(), 7000);
+} else go(0, false);
+
+const RELAY = "https://live.theyliveinasim.com", T = {"none": "No experiment is being broadcast right now.", "live": "live", "over": "finished"}, note = document.getElementById("note");
+async function poll() {
+  try {
+    const list = (await (await fetch(RELAY + "/live")).json()).filter(x => String(x.id).startsWith("tlias-"));
+    const s = list.find(x => !x.fini) || list[0];
+    if (!s) { note.textContent = T.none; return; }
+    const d = await (await fetch(RELAY + "/state/" + encodeURIComponent(s.id))).json();
+    if (d && d.insight && d.insight.beats && d.insight.beats.length) {
+      note.innerHTML = "<b>" + esc(d.insight.title || "") + "</b> · " + esc(d.insight.lineup || "") + ", seed " + esc(d.insight.seed) + " · " + ((d.meta || {}).fini ? T.over : "● " + T.live);
+      feed(d.insight);
+    } else note.textContent = T.none;
+  } catch (e) { note.textContent = T.none; }
+}
+poll(); setInterval(poll, 8000);
+</script></body></html>

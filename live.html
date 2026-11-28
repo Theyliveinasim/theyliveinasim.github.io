@@ -748,7 +748,7 @@ function recevoirEtat(d){
   etatLive(((d.meta||{}).fini?LIVE_T.over2:LIVE_T.live2)+" · "+((d.meta||{}).modele||""),(d.meta||{}).fini?"rejeu":"ok")}
 async function connectRelay(){let delai=3000;
   for(;;){let liste=[];
-    try{liste=await (await fetch(LIVE_RELAY+"/live")).json()}catch(err){etatLive(LIVE_T.err,"ko");await dormir(30000);continue}
+    try{liste=(await (await fetch(LIVE_RELAY+"/live")).json()).filter(x=>!String(x.id).startsWith("tlias-"))}catch(err){etatLive(LIVE_T.err,"ko");await dormir(30000);continue}
     const voulu=new URLSearchParams(location.search).get("d"),s=liste.find(x=>x.id===voulu)||liste.find(x=>!x.fini)||liste[0];
     if(!s){$("#aide").classList.add("on");etatLive(LIVE_T.none,"ko");await dormir(30000);continue}
     await new Promise(fin=>{const ws=new WebSocket(LIVE_RELAY.replace(/^http/,"ws")+"/watch/"+encodeURIComponent(s.id));
