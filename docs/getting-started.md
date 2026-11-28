@@ -70,6 +70,12 @@ All flags belong to `src/main.py`. Flag names are French; they are listed here e
 | `--cerveau NAME=PROVIDER[:MODEL]` | Give one character to another model: `--cerveau Léo=claude`, `--cerveau Ysolde=deepseek`, `--cerveau tous=ollama:qwen2.5:7b` for everyone. Repeatable. See [One model per character](#one-model-per-character) |
 | `--avec NAMES` | Add characters from `personnages/extra/`: `--avec Anouk,Octave`, or `--avec tous` for all of them |
 | `--personnages FOLDER` | Load the cast from another folder instead of `personnages/` |
+| `--nom OLD=NEW` | Rename a character for this session: `--nom Léo=Hugo`. Repeatable |
+| `--nouveau NAME[,SEX[,AGE]]` | Create one more character: `--nouveau "Zoé,femme,31"`. Its measurements are drawn from its name, so the same name always gives the same body. Repeatable |
+| `--carte aleatoire[:SEED]` | Draw the island from a seed instead of using the map of `config.toml`. Without a seed, the session seed is used |
+| `--meteo oui\|non` | Turn the weather on or off for this session |
+| `--sans-dieu` | Forbid observer interventions (weather changes and catastrophes from the island page) |
+| `--regle SECTION.KEY=VALUE` | Change one setting of `config.toml` for this session: `--regle betes.loup.nombre=0`. Repeatable |
 | `--jours N` | Stop after `N` simulated days. Overrides `jours` in `[simulation]`; `0` means until the last death |
 | `--seed N` | Random seed. Overrides `seed` in `[simulation]` |
 | `--vitesse X` | Starting speed multiplier (the help text suggests 1, 4 or 16). Overrides `vitesse`; the viewer can change it afterwards to 1, 2, 4, 8 or 16 |
@@ -137,7 +143,24 @@ What changes with an online service:
 - **Reproducibility.** The per-call seed is sent only where the provider accepts one. Do not expect two runs to match.
 - **Status.** This is new. The OpenAI-compatible path was tested against a local server. The Claude path was written against the SDK documentation and has not yet been run with a real key; a mixed-model session has not been played to the end.
 
+## The world: island, weather and the observer
+
+**A different island for each seed.** `--carte aleatoire` keeps the six places and the same amounts of water, trees, rock, bushes and buildings, but lays them out differently for every seed. `--carte aleatoire:7` fixes the island while the session seed varies. The map of a session is saved in its run folder (`lancement.json`).
+
+**Weather.** Seven kinds of weather follow one another at random: clear, overcast, rain, storm, heat, fog and cold. Weather acts on the physical world only: how fast the body loses water and food, how far one can see, how aggressive the beasts are, how well berries regrow overnight, and rain waters the crops and fills the cisterns. Characters receive plain observations ("it is raining", "the heat is crushing: your throat dries faster") and nothing else. Everything is tunable in `[meteo.types.*]`; `--meteo non` turns it off.
+
+**The observer.** On the island page, the "Intervenir" button lets you change the weather for six hours or trigger an event: a storm, a forest fire, a drought, a spring tide, an invasion of beasts, a season of plenty. That is the whole list. The observer cannot speak to the characters, touch their memory or their bag, or decide anything for them; any other request is refused by the engine. Each intervention is written to the session journal as "voulu par l'observateur" and counted on the page, so a session with interventions is never mistaken for one left alone. `--sans-dieu` disables it.
+
+These options change the conditions of the experiment. The nine documented sessions were all played on the fixed island, without weather and without interventions: compare new sessions with them accordingly.
+
 ## More characters
+
+Add any number of characters with `--nouveau`, and rename anyone with `--nom`:
+
+```bash
+python src/main.py --nom Léo=Hugo --nouveau "Zoé,femme,31" --nouveau Karim
+```
+
 
 Three extra characters ship in `personnages/extra/`: Anouk, Octave and Inès. Add them with `--avec Anouk,Octave` or `--avec tous`. A full engine test game with all eight passes, but no real session has been played with more than five: expect a slower game, since every character is one more model call per decision. To write your own, copy a file, change `id`, `nom` and the measurements, and see [Configuration](configuration.md).
 
