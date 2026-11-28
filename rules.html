@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>They Live in a Sim — wiki</title>
+<title>Rules of the world — They Live in a Sim</title>
 <style>
   :root{--fond:#ffffff;--carte:#f8f9fa;--bord:#dadce0;--texte:#202124;--doux:#5f6368;--or:#1a73e8;--vert:#188038;--bleu:#1a73e8}
   *{box-sizing:border-box}
@@ -47,7 +47,7 @@
 <body>
 <div id="page">
 <nav>
-  <h1>📖 They Live in a Sim wiki</h1>
+  <h1>They Live in a Sim wiki</h1>
   <p>All the rules of the world, with the real settings of the current session.</p>
   <a class="haut" href="index.html">▶ The live session</a>
   <a class="haut" href="how-they-think.html">🧠 How they think (diagrams, prompts)</a>
@@ -69,64 +69,6 @@
   <a href="#fichiers">Project files</a><a href="#parties">Recorded sessions, replay</a><a href="#reglages">All the settings</a><a href="#ameliorer">Improving their behaviour</a>
 </nav>
 <main>
-
-<h2 id="projet">The project in brief</h2>
-<p>Castaways, five by default, live on an island. Each one is played by a language model: the local model served by Ollama, or another model chosen for that character. Nobody tells them what to do: the program tells them what is true (their state, what they see, what is possible), and they decide. Their only goal is to survive as long as possible.</p>
-<ul>
-  <li>They must drink and eat, otherwise they die for good.</li>
-  <li>They have no character written in advance: a name and some measurements. Their personality forms out of what they live through.</li>
-  <li>They do not know the rules: the rules are in books that must be paid for, or are learnt by trying, by watching and by asking.</li>
-  <li>They can talk, trade, give, promise, explain, lie, steal, fight, work together, grow crops, build.</li>
-  <li>Every evening, a council votes a ration for one of them and a sanction for another.</li>
-  <li>Every night, they sort their own memory within a limited budget.</li>
-  <li>The weather changes the world around them. The person watching the session can change the weather and trigger six events, nothing else.</li>
-</ul>
-<div class="note">The tables marked <span class="vif">real setting</span> are read from the settings of the session that is running: they are always up to date.</div>
-
-<h2 id="demarrer">Starting and options</h2>
-<p>You need Python 3.12 or newer (no package to install) and Ollama running, with the model given in <code>[llm.jour] modele</code>. A session can be started in two ways.</p>
-<h3>The launcher window</h3>
-<p>Double-click <code>Launch.bat</code> on Windows, run <code>./launch.sh</code> elsewhere, or <code>python launcher.py</code>. The window lets you choose who plays each character, rename them, add characters, then set up the session: number of days, seed, speed, local model, island drawn at random, weather, observer interventions, other settings. It only builds the command line below. The API keys typed in are used for that session and are never written to disk.</p>
-<h3>The command line</h3>
-<pre>cd theyliveinasim
-python src/main.py</pre>
-<p>The page opens at <code>http://127.0.0.1:8765</code>. For the other devices on the local network, the console shows the address to use, for example <code>http://192.168.1.20:8765</code>.</p>
-<table>
-  <tr><th>Option</th><th>Effect</th></tr>
-  <tr><td><code>--jours N</code></td><td>stops the session after N days. By default (0), it lasts until the last castaway dies.</td></tr>
-  <tr><td><code>--seed N</code></td><td>seed of the random draws: the same seed gives the same starting world (hidden objects, berries, draws).</td></tr>
-  <tr><td><code>--vitesse 1|4|16</code></td><td>starting speed (can be changed on screen).</td></tr>
-  <tr><td><code>--rapide</code></td><td>smaller, faster local model during the day (<code>[llm.rapide]</code>).</td></tr>
-  <tr><td><code>--modele NOM</code></td><td>forces this Ollama model, day and night.</td></tr>
-  <tr><td><code>--cerveau NOM=FOURNISSEUR[:MODELE]</code></td><td>hands a character over to another model: <code>--cerveau Léo=claude</code>, <code>--cerveau Ysolde=deepseek</code>. <code>tous=…</code> applies to everyone. Repeatable. See <a href="#modele">The language model</a>.</td></tr>
-  <tr><td><code>--avec NOMS</code></td><td>adds characters from <code>personnages/extra/</code>: <code>--avec Anouk,Octave</code>, or <code>--avec tous</code>.</td></tr>
-  <tr><td><code>--nouveau "NOM[,SEXE[,AGE]]"</code></td><td>creates one more character: <code>--nouveau "Zoé,femme,31"</code>. Their measurements are drawn from their name. Repeatable.</td></tr>
-  <tr><td><code>--nom ANCIEN=NOUVEAU</code></td><td>renames a character for this session. Repeatable.</td></tr>
-  <tr><td><code>--personnages DOSSIER</code></td><td>reads the character sheets from a folder other than <code>personnages/</code>.</td></tr>
-  <tr><td><code>--carte aleatoire[:GRAINE]</code></td><td>draws the island from a seed instead of using the drawn map. Without a seed, the session's seed is used.</td></tr>
-  <tr><td><code>--meteo oui|non</code></td><td>turns the weather on or off (<code>[meteo] actif</code>).</td></tr>
-  <tr><td><code>--sans-dieu</code></td><td>forbids the observer to change the weather and to trigger events.</td></tr>
-  <tr><td><code>--regle SECTION.CLE=VALEUR</code></td><td>changes one setting for this session only: <code>--regle betes.loup.nombre=0</code>. Repeatable.</td></tr>
-  <tr><td><code>--config FICHIER</code></td><td>reads a settings file other than <code>config.toml</code>.</td></tr>
-  <tr><td><code>--port N</code></td><td>serves the page on another port.</td></tr>
-  <tr><td><code>--rejouer DOSSIER</code></td><td>replays a session recorded in <code>runs/</code>, without simulating anything.</td></tr>
-  <tr><td><code>--sans-navigateur</code></td><td>does not open the page in the browser.</td></tr>
-  <tr><td><code>--quitter-a-la-fin</code></td><td>quits the program as soon as the session is over.</td></tr>
-</table>
-<p>If another device cannot open the page, the cause is usually the Windows firewall. In PowerShell run as administrator: <code>Set-NetFirewallRule -DisplayName "Python" -Action Allow -Profile Private</code></p>
-
-<h2 id="ecran">Reading the screen</h2>
-<table>
-  <tr><th>Area</th><th>What it shows</th></tr>
-  <tr><td>Map</td><td>The whole island. Hover over a tile to find out what it is and what it allows. Click a character to follow them. The lit tiles around them are their range: golden within contact, bright within earshot, pale within sight. Beasts are circled in red.</td></tr>
-  <tr><td>Bubbles</td><td>Cream: what they say. Cloud: what they think (the others do not hear it; “Thoughts” button).</td></tr>
-  <tr><td>Under their feet</td><td>Blue bar: thirst. Green bar: hunger. A skull blinks when life is low.</td></tr>
-  <tr><td>Players (on the right)</td><td>All the characters at a glance: what they are doing, with whom, thirst, hunger, life, energy, bag, thought. A click opens a window with every detail: main brain, stored memories, notebook, schedule, opinions of the others. Escape to close.</td></tr>
-  <tr><td>✨ Hiding places</td><td>Shows the viewer where the hidden objects are. The characters themselves do not know.</td></tr>
-  <tr><td>The weather and 🌩 Intervene</td><td>At the top, the current weather. The “Intervene” button opens the observer's only actions: changing the weather, triggering an event. It appears neither in a replay nor in a session started with <code>--sans-dieu</code>.</td></tr>
-  <tr><td>Event feed</td><td>Everything that happens. ★ = highlight. “Dialogues” and “Highlights” filters.</td></tr>
-  <tr><td>Trading Post, council, noticeboard</td><td>Items of the day, latest vote, group work, crops, the island's reserves, model statistics.</td></tr>
-</table>
 
 <h2 id="ile">The island and its terrains</h2>
 <p>The island is a single map of hexagons, with no roads. What can be done somewhere depends on the terrain of the tile. The six places (Pontoon, Forest, Mine, Trading Post, Camp, Library) are only the names of the regions of this map. The Camp, the Library and the Trading Post touch one another and form the <b>village</b>, which can be improved: oven, smokehouse, huts, workshop, granary. <span class="vif">real setting</span></p>

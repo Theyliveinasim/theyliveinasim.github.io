@@ -195,8 +195,151 @@ This part concerns developers only. `Factice` in `src/llm.py` implements the sam
 
 ## Recording, live stream and replay
 
-`Journal` writes four things into the run folder as the game goes: scored events, every model call, state snapshots, and the exact stream of messages sent to the viewer. The formats are described in [use cases](use-cases.md#reading-the-recorded-data).
+`Journal` writes four things into the run folder as the game goes: scored events, every model call, state snapshots, and the exact stream of messages sent to the viewer. The formats are described in [use cases](how-it-works.md#reading-the-recorded-data).
 
 The server (`src/serveur.py`) is a `ThreadingHTTPServer` from the standard library. It serves the pages of `viewer/`, a few JSON endpoints (`/sessions.json`, `/session.json?d=`, `/stats.json`, `/config.json`, `/prompts.json`), a Server-Sent Events stream at `/events`, and accepts `POST /control` for pause, play and speed. A viewer that connects mid-game first receives the full current state, then the live stream.
 
 A replay (`--rejouer`) reads `flux.jsonl` and re-emits it with the recorded timing, compressed where the model was slow.
+
+## Reading the recorded data
+
+Every game creates one folder:
+
+```text
+runs/<YYYY-MM-DD>_<HHhMMSS>_seed<N>/
+├── config.toml                the configuration used by this game
+├── journal/J<day>.jsonl       events, one JSON object per line
+├── llm/J<day>.jsonl           model calls, one JSON object per line
+├── etats/J<day>_<HHMM>.json   a full state snapshot every 30 simulated minutes
+├── flux.jsonl                 every message sent to the viewer (used by the replay)
+└── recit.md                   the generated story
+```
+
+`runs/` is ignored by git. With full prompts stored, the recorded sessions take from about 55 MB (two days) to about 690 MB (ten days). Most of that is `flux.jsonl`, the viewer stream (about 460 MB of the 550 MB of session 9); `llm/`, with the full prompts, is about 70 MB. Folders whose name ends in `_factice` come from the engine test mode used by developers and the automated checks; they contain random answers and are not games.
+
+All files are UTF-8. Time is counted in simulated minutes: `tick` is the number of minutes since midnight of day 1, so day = `tick // 1440 + 1`.
+
+### `journal/J<day>.jsonl`: events
+
+```json
+{"id": "ev_00002", "t": "J1 06:41", "tick": 401, "jour": 1, "type": "dialogue", "zone": "camp",
+ "texte": "Bastien : « Salut, je m'appelle Bastien. Quel est ton nom ? »",
+ "acteurs": ["npc_04"], "cibles": ["npc_02"], "temoins": ["npc_05"],
+ "donnees": {"conv": "conv_0001", "cites": []},
+ "pensees": {"npc_04": "Je dois apprendre à connaître les autres et voir ce qu'ils ont."},
+ "score_interet": 30}
+```
+
+| Field | Meaning |
+|---|---|
+| `id` | Sequential event identifier |
+| `t`, `tick`, `jour` | Clock label (`J<day> HH:MM`), minute counter, day number |
+| `type` | Event type; see the table below |
+| `zone` | Region identifier (`camp`, `ponton`, `foret`, `mine`, `biblio`, `comptoir`) or null |
+| `texte` | The event in a French sentence, with real names |
+| `acteurs`, `cibles`, `temoins` | Character ids: who did it, to whom, and who was awake and close enough to witness it |
+| `donnees` | Type-specific data (conversation id, people mentioned, the offer made, …) |
+| `pensees` | The private thought of the actor at that moment, by character id |
+| `score_interet` | Interest score, 0 to 100 |
+
+The main event types:
+
+| Family | Types |
+|---|---|
+| Speech and exchange | `dialogue`, `proposition`, `contre_offre`, `refus`, `echange`, `don`, `enseignement` (a long explanation), `ensemble` (going to do something together), `promesse`, `rdv_pris`, `rdv_honore`, `rdv_manque`, `panneau` (notice board), `musique` |
+| Conflict | `vol`, `vol_vu`, `combat`, `cache`, `trahison` |
+| Council | `conseil`, `vote`, `election`, `sanction`, `loi_proposee`, `loi`, `loi_rejetee`, `promesse_tenue` |
+| Survival | `repas`, `recolte`, `faim_critique`, `soif_critique`, `attaque_bete`, `bete_repoussee`, `bete_tuee`, `endormi_dehors`, `mort` |
+| Learning and making | `lecture_livre`, `recette`, `craft`, `construction`, `plantation`, `piege`, `trouvaille`, `indice`, `progres` (skill), `achat`, `vente`, `appel`, `succes_groupe`, `echec_groupe` |
+| Mind | `reve` (night memory sort), `cerveau` (main brain rewritten), `oubli`, `evolution_persona`, `epuisement_lucidite`, `epuisement_parole`, `echec_action` |
+| Other | `sommeil`, `reveil`, `arrivage` (shop delivery), `systeme` |
+
+Base scores per type are the `BASE` table in `src/journal.py`; a type absent from it has a base of 10.
+
+### `llm/J<day>.jsonl`: model calls
+
+```json
+{"t": "06:33", "tick": 393, "perso": "Léo", "mode": "jour", "modele": "qwen2.5:14b",
+ "prompt_hash": "d8a811eabf89", "tokens_entree": 5188, "tokens_sortie": 54, "latence_s": 4.77,
+ "valide": true, "erreur": null,
+ "sortie": {"pensee": "Il faut chercher quelque chose d'utile ici.", "action": "fouiller",
+            "plan": null, "retenir": null, "ranger": null, "humeur": "determine"},
+ "systeme": "Tu joues un personnage dans une série de survie…", "utilisateur": "[TON CERVEAU PRINCIPAL]…"}
+```
+
+| Field | Meaning |
+|---|---|
+| `perso` | Character name |
+| `mode` | `jour` (a decision), `conv` (a line in a conversation), `vote` (a council ballot, or the choice of the object given under sanction), `loi` (a vote on proposed rules), `nuit` (memory sort) |
+| `modele` | Model that answered |
+| `prompt_hash` | First 12 hex digits of the SHA-1 of system + user prompt |
+| `tokens_entree`, `tokens_sortie` | Prompt and output tokens as reported by Ollama |
+| `latence_s` | Wall-clock seconds for the call |
+| `valide`, `erreur` | Whether the answer parsed as a JSON object; otherwise the reason |
+| `sortie` | The parsed answer, or the raw text if invalid |
+| `systeme`, `utilisateur` | The full prompts, present when `[llm] prompts_complets = true` |
+
+Prompts and answers are stored as the character saw and wrote them: a person whose name it has not heard appears as "la femme en turquoise" (the woman in turquoise), not by name. The events journal uses real names.
+
+### `etats/J<day>_<HHMM>.json`: state snapshots
+
+One JSON object with `t` (tick), `horo` (clock label), `monde` and `npcs`.
+
+- `monde` is the state of the world: `stocks` (fish, berries, shellfish left), `baies` per bush, `betes` (beasts and their positions), `pieges` (traps), `coffres` (chests), `caches` (hidden objects), `boutique` (today's stall), `lois` (rules in force), `conseil` (last council and its ballots), `parcelles` (garden plots), `chantiers` (group work), `panneau` (notice board), `livres`, the map, `allegements` (number of prompts folded by the context guard so far) and `llm` (running call statistics: calls, invalid answers, tokens, latency).
+- `npcs` is a list with one complete record per character. The most useful fields:
+
+| Field | Meaning |
+|---|---|
+| `id`, `etat`, `zone`, `case` | Identity, state (`eveille` awake, `endormi` asleep, `mort` dead), region, hex coordinates |
+| `soif`, `faim`, `vie`, `energie`, `moral`, `curiosite`, `parole`, `lucidite` | Gauges |
+| `inv`, `outils`, `charge`, `capacite` | Bag, tools with their wear, load and capacity |
+| `action`, `trajet`, `conv`, `pensee`, `humeur`, `plan`, `projet` | What it is doing, where it is walking, current conversation, last thought, mood, plan, project |
+| `noyau` | The main brain |
+| `carte_mem`, `fiches`, `objets_mem`, `recit` | Stored memories: map, people, objects, knowledge |
+| `carnet`, `mem`, `tampon` | Notebook, recent perceptions, perceptions that have slipped out |
+| `mem_tokens`, `mem_budget` | Stored memory size and budget, in tokens |
+| `recettes`, `savoirs`, `lectures`, `maitrise` | Known recipes, knowledge, books read, practice per gesture |
+| `connus`, `rel` | Whose names it knows; its scores towards the others (`c` trust, `a` affinity, `e` a label) |
+| `resume`, `traits` | Who it says it has become, and its six traits |
+| `journee`, `releves` | The day's data from its body, and what its eyes recorded per place |
+| `edt` | Schedule |
+| `stats` | Counts of what it has done since the start |
+
+### `flux.jsonl`: the viewer stream
+
+One JSON object per line, exactly as pushed to the browser, each with `k` (kind) and `ms_reel` (real milliseconds since the start).
+
+| `k` | Content |
+|---|---|
+| `init` | Once at the start: model, seed, map, regions, books, the cast |
+| `tick` | The clock, the characters whose view changed, and the world when it changed |
+| `ev` | An event, in short form (id, time, type, text, actors, score) |
+| `bulle` | A speech or thought bubble |
+| `pense` | The ids of the characters the model is currently thinking for |
+| `conv` | A conversation opens or closes |
+| `fx` | A visual effect (objects flying between two characters, a harvest) |
+| `conseil` | Phases of the evening council |
+| `nuit` | Phases of the night, including each character's memory sort |
+| `fin` | End of the game, with model statistics |
+
+### `recit.md`
+
+Markdown, in French: a header with the model, the seed and the call statistics; the ten best scenes; each day with its dialogue (and thoughts in italics) and notable events (a star marks a score of 50 or more); a final table of states; and what each character kept in memory.
+
+### Over HTTP
+
+While the server runs, the same data is available as JSON: `/sessions.json` (all runs), `/session.json?d=<run folder>` (one run: the film, per-day counts, who talks about whom, council events), `/stats.json?d=<run folder>` (time series of gauges and memory, token and latency summaries per call mode, action counts per character), `/config.json` (the configuration in use) and `/prompts.json` (the last prompt of each character).
+
+## Documenting and sharing a session
+
+The session notes shown by the viewer are entries of `viewer/sessions.json`, keyed by run folder name. To document a run of your own, add an entry with the same fields as the existing ones:
+
+| Field | Content |
+|---|---|
+| `titre`, `accroche` | A title and a one-sentence summary |
+| `hypothese` | The question the game should answer |
+| `changements` | The list of what changed since the reference run |
+| `verdict` | What happened, counted, and whether the hypothesis held |
+| `problemes` | A list of `{ "probleme", "solution", "fait" }`: each problem observed, the fix chosen, and whether it is done (`true`) or left open on purpose (`false`) |
+
+Run folders are not committed. To share a result, the useful artefacts are that entry, the `config.toml` of the run, the seed, the model name, the code revision and `recit.md`. To propose a change to the world or to the information the characters receive, open an "Experiment idea" issue in the repository.

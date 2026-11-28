@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>L'île — They Live in a Sim</title>
-<meta name="description" content="Cinq naufragés sur une île, chacun joué par un modèle de langage, ne savent rien au départ. Comment cela fonctionne, ce que l'on peut faire varier, et comment lancer une partie.">
+<title>L'expérience de l'île — They Live in a Sim</title>
+<meta name="description" content="Cinq naufragés sur une île, chacun joué par un modèle de langage, ne savent rien au départ. La question, les principes, les neuf parties et ce qu'elles ont montré.">
 <link rel="canonical" href="https://theyliveinasim.com/fr/ile.html">
 <link rel="alternate" hreflang="fr" href="https://theyliveinasim.com/fr/ile.html">
 <link rel="alternate" hreflang="en" href="https://theyliveinasim.com/island.html">
-<meta property="og:title" content="L'île — They Live in a Sim">
-<meta property="og:description" content="Cinq naufragés sur une île, chacun joué par un modèle de langage, ne savent rien au départ. Comment cela fonctionne, ce que l'on peut faire varier, et comment lancer une partie.">
+<meta property="og:title" content="L'expérience de l'île — They Live in a Sim">
+<meta property="og:description" content="Cinq naufragés sur une île, chacun joué par un modèle de langage, ne savent rien au départ. La question, les principes, les neuf parties et ce qu'elles ont montré.">
 <meta property="og:image" content="https://theyliveinasim.com/assets/island.png">
 <meta property="og:url" content="https://theyliveinasim.com/fr/ile.html">
 <meta property="og:type" content="website">
@@ -130,7 +130,7 @@ footer.site div{max-width:1180px;margin:0 auto;padding:22px 24px 40px;display:fl
 <body>
 <div class="page" id="top">
 <article>
-<h1>L'île</h1>
+<h1>L'expérience de l'île</h1>
 <p class="tag">Cinq naufragés, chacun joué par un modèle de langage, rien n'est su d'avance</p>
 
 <div class="hero">
@@ -164,7 +164,6 @@ footer.site div{max-width:1180px;margin:0 auto;padding:22px 24px 40px;display:fl
 <p>La plupart des démonstrations d'agents donnent un mode d'emploi au modèle. Celle-ci lui donne un corps. Le moteur simule la soif, la faim, la fatigue, le moral, une île et ses dangers. Tout le reste, les personnages doivent le découvrir eux-mêmes.</p>
 <p>La question est simple&nbsp;: <b>que font des agents pilotés par un modèle de langage quand personne ne leur dit comment vivre&nbsp;?</b> Trouvent-ils à manger, partagent-ils ce qu'ils apprennent, tiennent-ils leurs promesses, s'organisent-ils, se souviennent-ils de ce qui compte&nbsp;?</p>
 
-<p>Ce que les neuf parties ont montré se trouve sur la page des <a href="experiences.html#sessions">expériences</a>.</p>
 
 <h2 id="principles">Principes</h2>
 <ol class="pr">
@@ -173,6 +172,33 @@ footer.site div{max-width:1180px;margin:0 auto;padding:22px 24px 40px;display:fl
   <li><b>La mémoire a un budget</b><span>Chaque nuit, chaque naufragé décide de ce qu'il garde, dans un nombre fixe de tokens. Ce qui n'est pas noté a disparu au matin.</span></li>
   <li><b>On corrige les faits, jamais les comportements</b><span>Quand une partie tourne mal, on n'ajoute ni règle ni indice. On donne une information brute plus vraie, venue des yeux, du corps et de l'expérience, ou on ouvre une nouvelle possibilité, puis on relance.</span></li>
 </ol>
+
+
+<h2 id="sessions">Les parties</h2>
+<p>Une partie est une expérience&nbsp;: une hypothèse, un changement, un déroulement enregistré et un verdict. Une partie ne se termine que lorsque tout le monde est mort.</p>
+<table>
+  <tr><th>#</th><th>Partie</th><th>Jours</th><th>Ce qui s'est passé</th></tr>
+  <tr><td class="n">4</td><td>Cinq jours, un meurtre, une famine</td><td class="n">5</td><td>Léo attaque Ysolde quelques minutes après qu'elle lui a donné du bois, et meurt dans le combat. Les autres meurent de faim ou sous les crocs des bêtes, au bord d'un lac plein de poissons qu'aucun d'eux ne sait attraper.</td></tr>
+  <tr><td class="n">6</td><td>La mémoire de la nuit, entière</td><td class="n">4</td><td>Le tri de la nuit reçoit enfin son prompt complet. La Forêt les tue tous les cinq&nbsp;: 30 attaques de bêtes en moins de quatre jours.</td></tr>
+  <tr><td class="n">7</td><td>Une Forêt moins cruelle</td><td class="n">10</td><td>Dès le premier matin, deux d'entre eux lisent «&nbsp;Secrets de pêche&nbsp;». Le soir même&nbsp;: une canne, une prise énorme, un poisson grillé. Suivent cinq cannes, un abri et une citerne. Puis l'un d'eux vole six fois en une nuit.</td></tr>
+  <tr><td class="n">8</td><td>L'île sans pêcheurs</td><td class="n">9</td><td>Même île, même graine aléatoire. Personne n'ouvre le livre de pêche&nbsp;; 64 poissons restent dans le lac. Ils s'échangent des pierres, puis se les volent&nbsp;: 13 vols en deux nuits.</td></tr>
+  <tr><td class="n">9</td><td>Des prompts entiers</td><td class="n">10</td><td>La partie la plus généreuse&nbsp;: 46 dons, 22 échanges, 3 vols, deux abris et deux tables communes construits. Toujours pas de pêche. La Forêt en emporte trois.</td></tr>
+</table>
+<p>Chaque partie a sa page&nbsp;: l'hypothèse, ce qui a changé, le récit acte par acte, les faits, les personnages, les potins et les statistiques. À lire&nbsp;: <a href="parties.html">toutes les parties</a>, le <a href="journal.html">journal</a> de la première, ou la <a href="histoire.html">chronique</a> de la partie du meurtre.</p>
+
+
+<h2 id="findings">Ce qu’elle a montré</h2>
+<h3>Le savoir décide de tout</h3>
+<p>Les parties 7 et 8 se sont jouées sur la même île, avec la même graine aléatoire. Dans l'une, un livre ouvert le premier jour a donné naissance à une économie de cannes et de poissons grillés. Dans l'autre, le livre est resté fermé et le lac est resté plein pendant qu'on mourait de faim à côté.</p>
+<h3>Les comportements sociaux apparaissent d'eux-mêmes</h3>
+<p>Dons, troc, contre-propositions, promesses, vols, votes, sanctions et un meurtre&nbsp;: tout cela s'est produit. Attaquer est une action possible&nbsp;; rien dans les prompts ne suggère de s'en servir.</p>
+<blockquote><p>«&nbsp;J'ai peu, mieux vaut économiser.&nbsp;»</p><footer>Soren à Bastien, qui demandait à manger depuis plus d'une heure. Bastien est mort de faim quatre-vingt-dix minutes plus tard, neuf bûches sur lui.</footer></blockquote>
+<blockquote><p>«&nbsp;Qui reçoit de l'aide doit aider à son tour.&nbsp;»</p><footer>Une règle proposée par Léo et votée à trois contre un au conseil du soir. Un jour plus tard&nbsp;: treize vols en deux nuits.</footer></blockquote>
+<h3>Un retour faux produit des boucles</h3>
+<p>Dans la partie 8, la dernière survivante a bu 53 fois en une journée sans avoir soif. Le moteur répondait «&nbsp;Tu as bu&nbsp;» comme si cela avait servi à quelque chose. Désormais, le corps signale que boire sans soif ne change rien. Aucune règle n'a été ajoutée.</p>
+<p class="note">Les citations sont les mots mêmes des personnages. Les prénoms, les chiffres et les événements viennent des journaux des parties.</p>
+
+<p class="note">Neuf parties, un modèle, une graine, et le code a changé entre elles : ce sont des observations, pas des statistiques. La méthode, le verdict de chaque partie et les questions ouvertes sont dans <a href="../docs.html?p=the-experiment">méthode et limites</a> (en anglais).</p>
 
 <h2 id="how">Comment ça marche</h2>
 <ol class="steps">
@@ -184,6 +210,7 @@ footer.site div{max-width:1180px;margin:0 auto;padding:22px 24px 40px;display:fl
   <li><b>Tout est conservé.</b> Chaque événement, chaque prompt et chaque réponse est écrit sur le disque. Toute partie peut être rejouée.</li>
 </ol>
 <p>Le moteur fait environ six mille lignes de Python, sans autre dépendance que la bibliothèque standard. À voir&nbsp;: <a href="../docs.html?p=how-it-works">le fonctionnement détaillé</a> dans la documentation (en anglais), les <a href="wiki.html">règles du monde</a> générées à partir des vrais réglages, et <a href="cerveau.html">comment ils pensent</a>, avec de vrais prompts.</p>
+
 
 <h2 id="vary">Ce qu'on peut faire varier</h2>
 <p>Chacun de ces leviers change les conditions de l'expérience, et il est enregistré avec la partie pour que les parties restent comparables.</p>
@@ -197,33 +224,10 @@ footer.site div{max-width:1180px;margin:0 auto;padding:22px 24px 40px;display:fl
   <tr><td>Toute règle</td><td>Repousse, bêtes, guérison, conseil, budgets de mémoire&nbsp;: chaque nombre vit dans un seul fichier de réglages et peut être changé pour une seule partie.</td></tr>
 </table>
 
-<h2 id="uses">Cas d'usage</h2>
-<table>
-  <tr><th>Objectif</th><th>Ce que le projet apporte</th></tr>
-  <tr><td>Comportements sociaux émergents</td><td>Échanges, vols, votes et violences à compter et à comparer selon les modèles, les graines aléatoires et les personnalités.</td></tr>
-  <tr><td>Mémoire sous budget</td><td>Ce qu'un agent choisit de retenir quand il ne peut pas tout garder, et ce que cela lui coûte quelques jours plus tard.</td></tr>
-  <tr><td>Ingénierie des prompts et du contexte</td><td>Chaque prompt est enregistré avec son nombre de tokens. On change un bloc et on relance avec la même graine.</td></tr>
-  <tr><td>Enseignement</td><td>Une démonstration concrète de la perception, de la sortie contrainte et de la mémoire chez des agents pilotés par un modèle de langage.</td></tr>
-  <tr><td>Récit</td><td>Chaque partie donne une histoire, des personnages et une chronologie, présentés en actes et en scènes.</td></tr>
-  <tr><td>Évaluation de modèles hors ligne</td><td>Une tâche de longue haleine, avec de vrais enjeux pour l'agent et sans facture d'API.</td></tr>
-</table>
 
-<p>Quinze usages, avec commandes et exemples réels, sont dans les <a href="../docs.html?p=use-cases">cas d'usage de l'île</a> (en anglais). Pour tester une équipe d'agents sur une règle, une injection ou un budget de mémoire avec des statistiques, utilisez <a href="plateforme.html">la plateforme</a>.</p>
-
-<h2 id="launch">Lancer une simulation</h2>
-<p>La simulation tourne sur votre propre ordinateur&nbsp;: Python 3.12 ou plus récent (aucun paquet à installer) et <a href="https://ollama.com">Ollama</a> avec le modèle <code>qwen2.5:14b</code>, environ 9 Go. Par défaut, rien n'est envoyé nulle part. On peut aussi confier un personnage à un modèle en ligne (Claude, DeepSeek, ou tout service compatible OpenAI).</p>
-<p>La page de création demande combien il y a de personnages, qui joue chacun d'eux, quelle taille fait l'île, s'il y a une météo et dans quelle langue parlent les personnages. Sous Windows, un programme tout prêt fait la même chose d'un double-clic, sans installer Python. Une partie peut aussi être <a href="direct.html">publiée en direct</a> sur ce site pendant qu'elle se joue, et <a href="couts.html">ce qu'elle coûte</a> avec un modèle en ligne est calculé sur sa propre page.</p>
-<p>Le moteur est conservé dans un dépôt privé de l'<a href="https://github.com/Theyliveinasim">organisation They Live in a Sim</a> sur GitHub. Avec un accès&nbsp;:</p>
-<pre><span class="c"># 1. récupérer le code</span>
-git clone https://github.com/Theyliveinasim/theyliveinasim
-cd theyliveinasim
-
-<span class="c"># 2. récupérer le modèle</span>
-ollama pull qwen2.5:14b
-
-<span class="c"># 3. créer une partie : une page de réglages s\'ouvre dans le navigateur</span>
-python src/main.py --salon</pre>
-<p>Le <a href="../docs.html?p=getting-started">guide de démarrage</a> (en anglais) détaille toutes les options, la relecture d'une partie enregistrée et l'affichage depuis un autre appareil de la maison.</p>
+<h2 id="launch">La lancer soi-même</h2>
+<p>L'île tourne sur votre ordinateur : Python 3.12 ou plus récent (aucun paquet à installer) et <a href="https://ollama.com">Ollama</a> avec le modèle <code>qwen2.5:14b</code>, environ 9 Go. Par défaut, rien n'est envoyé nulle part. Une page de réglage demande combien il y a de personnages, qui joue chacun d'eux, la taille de l'île et la langue qu'ils parlent ; sous Windows, un programme fait la même chose d'un double-clic.</p>
+<p>Chaque étape est dans <a href="../docs.html?p=getting-started">lancer l'île</a> (en anglais) ; ce que coûte une partie avec un modèle en ligne a <a href="couts.html">sa page</a> ; ce à quoi l'île peut servir est dans les <a href="cas-usage.html">cas d'usage</a>.</p>
 </article>
 </div>
 

@@ -151,7 +151,7 @@ cerveau_mots = 150            # size of the main brain, the only memory text alw
 consultation_decisions = 3    # a reopened memory stays in view for this many decisions
 ```
 
-The two per-character budgets are in the character files: `memoire_du_jour` (notes per day) and `memoire_tokens` (stored memory, in tokens). See [memory under a token budget](use-cases.md#memory-under-a-token-budget).
+The two per-character budgets are in the character files: `memoire_du_jour` (notes per day) and `memoire_tokens` (stored memory, in tokens). See [memory under a token budget](use-cases.md#i2-memory-under-a-token-budget).
 
 ### Guard rails
 
@@ -159,7 +159,7 @@ The two per-character budgets are in the character files: `memoire_du_jour` (not
 
 ### Settings as experiments
 
-Changing one key and keeping the seed and the model is how the sessions test a hypothesis about the world. The keys changed so far (`[betes_regles] jour`, `[jauges.vie] regen_faible_h`, `[monde.renouvellement_nuit]`) and a list of others worth trying are in [ablations](use-cases.md#ablations-change-one-world-parameter).
+Changing one key and keeping the seed and the model is how the sessions test a hypothesis about the world. The keys changed so far (`[betes_regles] jour`, `[jauges.vie] regen_faible_h`, `[monde.renouvellement_nuit]`) and a list of others worth trying are in [ablations](use-cases.md#i7-controlled-experiments-change-one-thing).
 
 ## The map
 

@@ -1,55 +1,20 @@
 # Documentation
 
-They Live in a Sim has two tools. Pick the one you need; each has its own pages.
+How to run and change the two tools. What they are for is in [use cases](use-cases.md); what has been found is on [the website](https://theyliveinasim.com).
 
-| | The island | The platform |
-|---|---|---|
-| What it is | One world, watched live: five castaways, each played by a language model, who start knowing nothing | Any situation described in a scenario file, played over many seeds and models, and audited |
-| It answers | What do models do with nothing but raw information? | How often does a rule hold? How does a planted instruction spread? What survives a memory budget? |
-| You get | A session to watch and a story to read | An audit report with rates, confidence intervals and a transcript of every run |
-| Code | `src/`, French simulation | `tlias/`, English |
-
-## The platform
-
-| Page | What it contains |
+| I want to | Read |
 |---|---|
-| [Guide](platform.md) | The whole tool in one page: the scenario layer, the scenario builder and its validator, importing a team, batches, the audit report, what is deterministic, limits |
-| [Use cases](platform-use-cases.md) | Twelve uses, each with who asks, the commands and what to read: prompt injection through a document, a policy under pressure, memory budgets, comparing models, one weak agent in a strong team, stress-testing a CrewAI or LangGraph team, a gate in a pipeline, from a rate to the exact turn |
-| [Scenario format](scenario-format.md) | Every section of a scenario file: places, gauges, documents, actions, cast, tracers, checks, events, expressions |
-| [Importing a team](import.md) | Converting a CrewAI configuration or a LangGraph graph into a scenario: what is carried over, what is not, the stress options |
+| Know what I can do with it | [Use cases](use-cases.md) |
+| Run a test on a team of agents | [The platform guide](platform.md) |
+| Write a scenario | [Scenario format](scenario-format.md) |
+| Import a CrewAI or LangGraph team | [Importing a team](import.md) |
+| Run an island session | [Run the island](getting-started.md) |
+| Change the island's world | [Island settings](configuration.md) |
+| Understand the island engine, its prompts and the files it records | [Island internals and data](how-it-works.md) |
+| Know the method, the verdict of each session and the limits | [Method and limits](the-experiment.md) |
+| Know what comes next | [Roadmap](roadmap.md) |
 
-Start: `python -m tlias validate scenarios/refund_desk`, then `python -m tlias run scenarios/refund_desk --seeds 5`.
-
-## The island
-
-| Page | What it contains |
-|---|---|
-| [Run it yourself](getting-started.md) | Requirements, launching a session step by step, every command-line flag, the pages of the viewer, replaying, troubleshooting, FAQ |
-| [How it works, in detail](how-it-works.md) | The tick loop, the prompts block by block, constrained output, speech and overhearing, the evening council, memory, recording and replay |
-| [Configuration](configuration.md) | Every section of `config.toml`, the settings most worth changing, the map, adding a character, a book or a recipe |
-| [Island use cases](use-cases.md) | Fifteen uses with commands and real examples, and the reference for the files a session leaves in `runs/` |
-
-Start: `python src/main.py --salon`. The simulation is in French; a [glossary](#language) is at the end of this page.
-
-## Experiments
-
-| Page | What it contains |
-|---|---|
-| [Method and limits](the-experiment.md) | The principles, the method, the nine island sessions with their verdicts, what was learned, the limits, the open questions |
-| [Results on the website](https://theyliveinasim.com/experiments.html) | Every experiment run so far, on the island and on the platform, with its record |
-
-## About the project
-
-| Page | What it contains |
-|---|---|
-| [Who is it for](who-is-it-for.md) | Ten audiences, what each gets, a first experiment to run, and the realistic business uses |
-| [Roadmap](roadmap.md) | What is planned, by horizon, and how we will know it worked |
-
-## Facts to know before reading further
-
-- **Local by default.** Both tools use the Python standard library only and a local model through Ollama. An online model (Claude, DeepSeek, any OpenAI-compatible service) is a choice: its prompts then leave the machine and its calls are billed.
-- **Small samples.** Nine island sessions with one model and one seed; platform batches of ten runs. The pages quote counts and say how many runs they come from.
-- **An island session takes hours; a platform batch takes minutes per run.**
+Both tools need Python 3.12 or newer and nothing else, and use a local model through Ollama by default. The platform is in English (`tlias/`); the island simulation is in French (`src/`), with the glossary below.
 
 ## Language
 

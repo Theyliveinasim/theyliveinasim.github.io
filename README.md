@@ -11,13 +11,14 @@ Static files only, served by GitHub Pages from the `main` branch. No build step 
 | Path | What it is |
 |---|---|
 | `index.html`, `fr/index.html` | The home pages: the two tools, which one to use, the results so far |
-| `island.html`, `platform.html`, `experiments.html` (and `fr/ile.html`, `fr/plateforme.html`, `fr/experiences.html`) | One page per tool, and one page listing every experiment |
+| `island.html`, `platform.html` (and `fr/ile.html`, `fr/plateforme.html`) | The island experiment and the platform, one page each |
+| `fr/cas-usage.html` | The use cases in French (the English ones are the documentation page `use-cases`) |
 | `audits/` | Audit reports written by the platform, each with the transcript of every run |
 | `sessions.html`, `session.html` | Every recorded session: hypothesis, what changed, the story act by act, facts, characters, statistics |
 | `journal.html`, `chronicle.html` | Long-form write-ups of two sessions |
 | `rules.html` | The rules of the simulated world, generated from its real settings |
 | `how-they-think.html` | How a character decides: diagrams and a real prompt |
-| `docs.html`, `docs/` | The documentation: getting started, how it works, the experiment, the platform, its use cases and its scenario format, importing a CrewAI or LangGraph team, island use cases, who it is for, roadmap |
+| `docs.html`, `docs/` | The documentation: use cases, running the platform and the island, scenario format, importing a team, settings, method, roadmap |
 | `data/`, `fr/data/` | The recorded data of each session, in English (translated) and in French (as recorded) |
 | `assets/site.css`, `assets/site.js` | The theme and the single side navigation, shared by every page |
 
@@ -25,7 +26,7 @@ The French pages under `fr/` mirror the English ones. The simulation itself runs
 
 ## How it is updated
 
-The session pages, the data and the documentation are generated from the project's private repository by its build script, then committed here. The home, island, platform and experiments pages, the documentation page and the shared assets are edited by hand in this repository.
+The session pages, the data and the documentation are generated from the project's private repository by its build script, then committed here. The home, island, platform and French use-case pages, the documentation page and the shared assets are edited by hand in this repository.
 
 To preview locally:
 

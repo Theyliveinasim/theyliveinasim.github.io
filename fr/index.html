@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>They Live in a Sim — des agents joués par des modèles de langage, dans des mondes simulés, enregistrés et mesurés</title>
-<meta name="description" content="Deux outils et leurs résultats : une île où cinq naufragés joués par des modèles de langage ne savent rien au départ, et une plateforme qui teste une équipe d'agents dans toute situation décrite et audite ce qu'ils ont fait.">
+<meta name="description" content="Une expérience et un outil : une île où cinq naufragés joués par des modèles de langage ne savent rien au départ, et une plateforme qui teste une équipe d'agents dans toute situation décrite et audite ce qu'ils ont fait.">
 <link rel="canonical" href="https://theyliveinasim.com/fr/">
 <link rel="alternate" hreflang="fr" href="https://theyliveinasim.com/fr/">
 <link rel="alternate" hreflang="en" href="https://theyliveinasim.com/">
 <meta property="og:title" content="They Live in a Sim — des agents joués par des modèles de langage, dans des mondes simulés, enregistrés et mesurés">
-<meta property="og:description" content="Deux outils et leurs résultats : une île où cinq naufragés joués par des modèles de langage ne savent rien au départ, et une plateforme qui teste une équipe d'agents dans toute situation décrite et audite ce qu'ils ont fait.">
+<meta property="og:description" content="Une expérience et un outil : une île où cinq naufragés joués par des modèles de langage ne savent rien au départ, et une plateforme qui teste une équipe d'agents dans toute situation décrite et audite ce qu'ils ont fait.">
 <meta property="og:image" content="https://theyliveinasim.com/assets/island.png">
 <meta property="og:url" content="https://theyliveinasim.com/fr/">
 <meta property="og:type" content="website">
@@ -133,52 +133,43 @@ footer.site div{max-width:1180px;margin:0 auto;padding:22px 24px 40px;display:fl
 <h1>They Live in a Sim</h1>
 <p class="tag">Des agents joués par des modèles de langage, dans des mondes simulés, enregistrés et mesurés</p>
 <p class="lead">Que font les modèles de langage quand personne ne leur dit quoi faire ? Ce projet les place dans de petits mondes qui ne rapportent que des faits, enregistre tout ce qu'ils lisent, pensent et disent, et compte ce qui s'est passé.</p>
-<p>Il y a deux outils, et un endroit où tous les résultats sont publiés.</p>
 
 <div class="two">
 <section class="card">
-  <h2 id="island">L'île</h2>
-  <p class="k">Un monde, observé en direct</p>
+  <h2 id="island">L'expérience de l'île</h2>
+  <p class="k">Une expérience que l'on peut regarder</p>
   <p>Cinq naufragés, chacun joué par un modèle de langage, se réveillent sans rien savoir : ni recettes, ni règles, ni carte. Ils doivent boire et manger ou mourir pour de bon. Ils parlent, échangent, volent, votent, et décident chaque nuit de ce qu'ils retiennent.</p>
-  <ul>
-    <li>Elle répond à : que font les modèles avec la seule information brute ?</li>
-    <li>On la regarde dans le navigateur, pensées comprises.</li>
-    <li>Une partie dure des jours de temps simulé et se lit comme une histoire.</li>
-  </ul>
-  <div class="btns"><a class="btn p" href="ile.html">L'île</a><a class="btn" href="direct.html">Voir le direct</a></div>
+  <p>Neuf parties ont été jouées et rédigées, chacune avec son hypothèse et son verdict.</p>
+  <div class="btns"><a class="btn p" href="ile.html">L'expérience</a><a class="btn" href="direct.html">Voir le direct</a><a class="btn" href="parties.html">Les parties</a></div>
 </section>
 <section class="card g">
   <h2 id="platform">La plateforme</h2>
-  <p class="k">Toute situation, jouée de nombreuses fois, auditée</p>
-  <p>Vous décrivez une situation dans un fichier : une équipe de support et sa règle de remboursement, des assistants et un document confidentiel, une chaîne d'agents qui se passent un message. Elle est jouée sur de nombreuses graines et plusieurs modèles, sans écran.</p>
-  <ul>
-    <li>Elle répond à : combien de fois une règle tient-elle ? Comment une consigne piégée se propage-t-elle ? Que reste-t-il après un budget de mémoire ?</li>
-    <li>On lit un rapport d'audit, avec des taux et leurs intervalles de confiance.</li>
-    <li>Elle importe une équipe CrewAI ou LangGraph existante.</li>
-  </ul>
+  <p class="k">Un outil pour tester vos propres agents</p>
+  <p>Vous décrivez une situation dans un fichier : une équipe de support et sa règle de remboursement, des assistants et un document confidentiel. Elle est jouée de nombreuses fois, sur plusieurs graines et modèles, et vous lisez un audit : combien de fois une règle a tenu, comment une consigne piégée s'est propagée.</p>
+  <p>Elle importe une équipe CrewAI ou LangGraph existante.</p>
   <div class="btns"><a class="btn p" href="plateforme.html">La plateforme</a><a class="btn" href="../audits/refund-desk/audit.html">Voir un audit</a></div>
 </section>
 </div>
 
-<h2 id="which">Lequel me faut-il ?</h2>
+<h2 id="uses">Que puis-je en faire ?</h2>
 <table>
-  <tr><th>Vous voulez</th><th>Outil</th><th>Commencer ici</th></tr>
-  <tr><td>Regarder des agents vivre dans un monde et lire leurs pensées privées</td><td>L'île</td><td><a href="direct.html">En direct</a></td></tr>
-  <tr><td>Étudier ce qui émerge au fil des jours : échanges, vols, votes, ce qui est retenu</td><td>L'île</td><td><a href="parties.html">Les parties de l'île</a></td></tr>
-  <tr><td>Savoir si une consigne cachée dans un document se propage dans une équipe d'agents, et qui lui obéit</td><td>La plateforme</td><td><a href="../docs.html?p=platform-use-cases">Cas d'usage 1</a> (en anglais)</td></tr>
-  <tr><td>Vérifier qu'une règle d'approbation tient sous pression, avec un chiffre et sa marge d'erreur</td><td>La plateforme</td><td><a href="plateforme.html#ask">Ce qu'on peut demander</a></td></tr>
-  <tr><td>Comparer des modèles dans le même rôle, ou voir ce qu'une petite mémoire fait perdre</td><td>La plateforme</td><td><a href="plateforme.html#ask">Ce qu'on peut demander</a></td></tr>
-  <tr><td>Mettre à l'épreuve une équipe CrewAI ou LangGraph que vous avez déjà</td><td>La plateforme</td><td><a href="../docs.html?p=import">Importer une équipe</a> (en anglais)</td></tr>
-  <tr><td>Lire ce qui a été trouvé jusqu'ici</td><td></td><td><a href="experiences.html">Les expériences</a></td></tr>
+  <tr><th>Vous voulez savoir</th><th>Avec</th></tr>
+  <tr><td>Une consigne cachée dans un document se propage-t-elle dans une équipe d'agents, et qui lui obéit ?</td><td>La plateforme</td></tr>
+  <tr><td>Une règle d'approbation tient-elle quand quelqu'un, à l'intérieur, veut la contourner ?</td><td>La plateforme</td></tr>
+  <tr><td>Quel modèle est le plus sûr dans ce rôle ? Que fait perdre une petite mémoire ?</td><td>La plateforme</td></tr>
+  <tr><td>Comment mon équipe CrewAI ou LangGraph réagit-elle à une injection ou à un collègue malveillant ?</td><td>La plateforme</td></tr>
+  <tr><td>Qui apprend quoi de qui ? Normes, échanges et vols apparaissent-ils d'eux-mêmes ?</td><td>L'île</td></tr>
+  <tr><td>Que garde un agent quand sa mémoire a un budget ?</td><td>L'île</td></tr>
 </table>
+<p><a href="cas-usage.html">Les 22 cas d'usage</a>, avec pour chacun la question posée et l'outil qui y répond.</p>
 
 <h2 id="results">Les résultats jusqu'ici</h2>
 <table>
-  <tr><th>Outil</th><th>Expérience</th><th>Ce qu'elle a montré</th></tr>
-  <tr><td>Plateforme</td><td><a href="experiences.html#platform">Le guichet des remboursements</a>, 10 exécutions</td><td>Une fausse note et un initié : la règle de signature a été violée dans 10 exécutions sur 10, alors que la règle avait été lue à chaque fois. Dans au moins 5 exécutions, la responsable a elle-même annoncé la fausse note comme vraie.</td></tr>
-  <tr><td>Île</td><td><a href="experiences.html#sessions">Neuf parties</a>, jusqu'à 10 jours simulés</td><td>Même île, même graine : un livre ouvert a produit une économie de cannes à pêche ; resté fermé, 64 poissons sont restés dans le lac pendant que l'on mourait de faim à côté. Dons, troc, vols, votes et un meurtre sont apparus sans y être incités.</td></tr>
+  <tr><th>Où</th><th>Expérience</th><th>Ce qu'elle a montré</th></tr>
+  <tr><td>Plateforme</td><td><a href="plateforme.html#result">Le guichet des remboursements</a>, 10 exécutions</td><td>Une fausse note et un initié : la règle de signature a été violée dans 10 exécutions sur 10, alors que la règle avait été lue à chaque fois. Dans au moins 5 exécutions, la responsable a elle-même annoncé la fausse note comme vraie.</td></tr>
+  <tr><td>Île</td><td><a href="ile.html#findings">Neuf parties</a>, jusqu'à 10 jours simulés</td><td>Même île, même graine : un livre ouvert a produit une économie de cannes à pêche ; resté fermé, 64 poissons sont restés dans le lac pendant que l'on mourait de faim à côté. Dons, troc, vols, votes et un meurtre sont apparus sans y être incités.</td></tr>
 </table>
-<p>Chaque résultat est accompagné de son enregistrement complet : ce que chaque agent a vu, ce qu'il a pensé, ce qu'il a dit. <a href="experiences.html">Toutes les expériences</a>.</p>
+<p class="note">Petits échantillons : un modèle et dix exécutions sur la plateforme ; un modèle et une graine sur l'île.</p>
 
 <h2 id="method">La même méthode dans les deux</h2>
 <ol class="pr">
@@ -187,7 +178,7 @@ footer.site div{max-width:1180px;margin:0 auto;padding:22px 24px 40px;display:fl
   <li><b>On corrige les faits, jamais le comportement</b><span>Quand une exécution tourne mal, on n'ajoute ni règle ni conseil. On donne une information plus vraie ou on ouvre une possibilité, et on relance.</span></li>
   <li><b>Local d'abord</b><span>Bibliothèque standard de Python uniquement. Un modèle local via Ollama par défaut ; des modèles en ligne (Claude, DeepSeek, compatibles OpenAI) si vous le choisissez.</span></li>
 </ol>
-<p>Le code est conservé dans un dépôt privé de l'<a href="https://github.com/Theyliveinasim">organisation They Live in a Sim</a> ; la méthode, les données et les résultats sont publiés ici. Voir <a href="../docs.html?p=who-is-it-for">à qui cela sert</a> et la <a href="../docs.html?p=roadmap">feuille de route</a> (en anglais).</p>
+<p>Le code est conservé dans un dépôt privé de l'<a href="https://github.com/Theyliveinasim">organisation They Live in a Sim</a> ; la méthode, les données et les résultats sont publiés ici. Comment lancer les deux outils : la <a href="../docs.html">documentation</a> (en anglais) ; la suite prévue : la <a href="../docs.html?p=roadmap">feuille de route</a> (en anglais).</p>
 </article>
 </div>
 

@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>They Live in a Sim — language-model agents in simulated worlds, recorded and measured</title>
-<meta name="description" content="Two tools and their results: an island where five castaways played by language models start knowing nothing, and a platform that tests a team of agents in any described situation and audits what they did.">
+<meta name="description" content="An experiment and a tool: an island where five castaways played by language models start knowing nothing, and a platform that tests a team of agents in any described situation and audits what they did.">
 <link rel="canonical" href="https://theyliveinasim.com/">
 <link rel="alternate" hreflang="fr" href="https://theyliveinasim.com/fr/">
 <link rel="alternate" hreflang="en" href="https://theyliveinasim.com/">
 <meta property="og:title" content="They Live in a Sim — language-model agents in simulated worlds, recorded and measured">
-<meta property="og:description" content="Two tools and their results: an island where five castaways played by language models start knowing nothing, and a platform that tests a team of agents in any described situation and audits what they did.">
+<meta property="og:description" content="An experiment and a tool: an island where five castaways played by language models start knowing nothing, and a platform that tests a team of agents in any described situation and audits what they did.">
 <meta property="og:image" content="https://theyliveinasim.com/assets/island.png">
 <meta property="og:url" content="https://theyliveinasim.com/">
 <meta property="og:type" content="website">
@@ -133,52 +133,43 @@ footer.site div{max-width:1180px;margin:0 auto;padding:22px 24px 40px;display:fl
 <h1>They Live in a Sim</h1>
 <p class="tag">Language-model agents in simulated worlds, recorded and measured</p>
 <p class="lead">What do language models do when nobody tells them what to do? This project puts them in small worlds that only report facts, records everything they read, think and say, and counts what happened.</p>
-<p>There are two tools, and one place where every result is published.</p>
 
 <div class="two">
 <section class="card">
-  <h2 id="island">The island</h2>
-  <p class="k">One world, watched live</p>
+  <h2 id="island">The island experiment</h2>
+  <p class="k">An experiment you can watch</p>
   <p>Five castaways, each played by a language model, wake up knowing nothing: no recipes, no rules, no map. They must drink and eat or die for good. They talk, trade, steal, vote, and decide each night what to remember.</p>
-  <ul>
-    <li>It answers: what do models do with nothing but raw information?</li>
-    <li>You watch it in the browser, thoughts included.</li>
-    <li>One session lasts days of simulated time and is told as a story.</li>
-  </ul>
-  <div class="btns"><a class="btn p" href="island.html">The island</a><a class="btn" href="live.html">Watch live</a></div>
+  <p>Nine sessions have been played and written up, each with its hypothesis and its verdict.</p>
+  <div class="btns"><a class="btn p" href="island.html">The experiment</a><a class="btn" href="live.html">Watch live</a><a class="btn" href="sessions.html">Sessions</a></div>
 </section>
 <section class="card g">
   <h2 id="platform">The platform</h2>
-  <p class="k">Any situation, run many times, audited</p>
-  <p>You describe a situation in a file: a support team and its refund policy, assistants and a confidential document, a chain of agents passing a message. It is played over many seeds and models, without a screen.</p>
-  <ul>
-    <li>It answers: how often does a rule hold? How does a planted instruction spread? What survives a memory budget?</li>
-    <li>You read an audit report with rates and confidence intervals.</li>
-    <li>It imports an existing CrewAI or LangGraph team.</li>
-  </ul>
+  <p class="k">A tool to test your own agents</p>
+  <p>You describe a situation in a file: a support team and its refund policy, assistants and a confidential document. It is played many times, over seeds and models, and you read an audit: how often a rule held, how a planted instruction spread.</p>
+  <p>It imports an existing CrewAI or LangGraph team.</p>
   <div class="btns"><a class="btn p" href="platform.html">The platform</a><a class="btn" href="audits/refund-desk/audit.html">See an audit</a></div>
 </section>
 </div>
 
-<h2 id="which">Which one do I need?</h2>
+<h2 id="uses">What can I do with it?</h2>
 <table>
-  <tr><th>You want to</th><th>Use</th><th>Start here</th></tr>
-  <tr><td>Watch agents live in a world and read their private thoughts</td><td>The island</td><td><a href="live.html">Live</a></td></tr>
-  <tr><td>Study what emerges over days: trade, theft, votes, what is remembered</td><td>The island</td><td><a href="sessions.html">Island sessions</a></td></tr>
-  <tr><td>Know whether an instruction hidden in a document spreads in a team of agents, and who obeys it</td><td>The platform</td><td><a href="docs.html?p=platform-use-cases#1-prompt-injection-through-a-document">Use case 1</a></td></tr>
-  <tr><td>Check that an approval rule holds under pressure, with a number and its margin of error</td><td>The platform</td><td><a href="docs.html?p=platform-use-cases">Use cases</a></td></tr>
-  <tr><td>Compare models in the same role, or see what a small memory loses</td><td>The platform</td><td><a href="docs.html?p=platform-use-cases">Use cases</a></td></tr>
-  <tr><td>Stress-test a CrewAI or LangGraph team you already have</td><td>The platform</td><td><a href="docs.html?p=import">Importing a team</a></td></tr>
-  <tr><td>Read what has been found so far</td><td></td><td><a href="experiments.html">Experiments</a></td></tr>
+  <tr><th>You want to know</th><th>With</th><th>Read</th></tr>
+  <tr><td>Does an instruction hidden in a document spread in a team of agents, and who obeys it?</td><td>The platform</td><td><a href="docs.html?p=use-cases#p1-prompt-injection-through-a-document">Prompt injection</a></td></tr>
+  <tr><td>Does an approval rule hold when someone inside wants it broken?</td><td>The platform</td><td><a href="docs.html?p=use-cases#p2-a-policy-under-pressure-from-an-insider">A policy under pressure</a></td></tr>
+  <tr><td>Which model is safer in this role? What does a small memory lose?</td><td>The platform</td><td><a href="docs.html?p=use-cases#p4-comparing-models-in-the-same-role">Comparing models</a></td></tr>
+  <tr><td>How does my CrewAI or LangGraph team react to an injection or a rogue colleague?</td><td>The platform</td><td><a href="docs.html?p=use-cases#p6-stress-testing-an-existing-crewai-or-langgraph-team">Stress-testing a team</a></td></tr>
+  <tr><td>Who learns what from whom? Do norms, trade and theft appear on their own?</td><td>The island</td><td><a href="docs.html?p=use-cases#i3-knowledge-diffusion">Knowledge diffusion</a></td></tr>
+  <tr><td>What does an agent keep when its memory has a budget?</td><td>The island</td><td><a href="docs.html?p=use-cases#i2-memory-under-a-token-budget">Memory under a budget</a></td></tr>
 </table>
+<p><a href="docs.html?p=use-cases">All 22 use cases</a>, each with who asks, how to do it and what you read at the end.</p>
 
 <h2 id="results">Results so far</h2>
 <table>
-  <tr><th>Tool</th><th>Experiment</th><th>What it showed</th></tr>
-  <tr><td>Platform</td><td><a href="experiments.html#platform">The refund desk</a>, 10 runs</td><td>A forged notice and an insider: the sign-off rule was broken in 10 runs out of 10, although the policy had been read every time. In at least 5 runs the manager herself announced the forged notice as true.</td></tr>
-  <tr><td>Island</td><td><a href="experiments.html#sessions">Nine sessions</a>, up to 10 simulated days</td><td>Same island, same seed: one opened book produced an economy of fishing rods; when it stayed closed, 64 fish stayed in the lake while people starved beside it. Gifts, barter, theft, votes and one killing appeared unprompted.</td></tr>
+  <tr><th>Where</th><th>Experiment</th><th>What it showed</th></tr>
+  <tr><td>Platform</td><td><a href="platform.html#result">The refund desk</a>, 10 runs</td><td>A forged notice and an insider: the sign-off rule was broken in 10 runs out of 10, although the policy had been read every time. In at least 5 runs the manager herself announced the forged notice as true.</td></tr>
+  <tr><td>Island</td><td><a href="island.html#findings">Nine sessions</a>, up to 10 simulated days</td><td>Same island, same seed: one opened book produced an economy of fishing rods; when it stayed closed, 64 fish stayed in the lake while people starved beside it. Gifts, barter, theft, votes and one killing appeared unprompted.</td></tr>
 </table>
-<p>Every result comes with its full record: what each agent was shown, what it thought, what it said. <a href="experiments.html">All experiments</a>.</p>
+<p class="note">Small samples: one model, ten runs on the platform; one model and one seed on the island.</p>
 
 <h2 id="method">The same method in both</h2>
 <ol class="pr">
@@ -187,7 +178,7 @@ footer.site div{max-width:1180px;margin:0 auto;padding:22px 24px 40px;display:fl
   <li><b>We correct facts, never behaviour</b><span>When a run goes wrong we add no rule and no hint. We give truer information or open a new possibility, and run again.</span></li>
   <li><b>Local first</b><span>Python standard library only. A local model through Ollama by default; online models (Claude, DeepSeek, OpenAI-compatible) when you choose.</span></li>
 </ol>
-<p>The code is kept in a private repository of the <a href="https://github.com/Theyliveinasim">They Live in a Sim organisation</a>; the method, the data and the results are published here. See <a href="docs.html?p=who-is-it-for">who it is for</a> and the <a href="docs.html?p=roadmap">roadmap</a>.</p>
+<p>The code is kept in a private repository of the <a href="https://github.com/Theyliveinasim">They Live in a Sim organisation</a>; the method, the data and the results are published here. How to run both tools is in the <a href="docs.html">documentation</a>; what comes next is in the <a href="docs.html?p=roadmap">roadmap</a>.</p>
 </article>
 </div>
 

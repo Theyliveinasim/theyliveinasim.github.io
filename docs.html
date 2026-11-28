@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Documentation — They Live in a Sim</title>
-<meta name="description" content="Documentation of They Live in a Sim: the platform (guide, use cases, scenario format, importing a team), the island (running it, how it works, configuration), method and roadmap.">
+<meta name="description" content="Documentation of They Live in a Sim: use cases, running the platform and the island, the scenario format, importing a team, settings, method and roadmap.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,700;1,400&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -50,21 +50,22 @@ blockquote{margin:16px 0;padding:4px 0 4px 16px;border-left:3px solid var(--line
 <article id="doc"><p>Loading…</p></article>
 </div>
 <script src="vendor/marked.min.js"></script>
-<script src="vendor/mermaid.min.js"></script>
 <script>
-const PAGES=["README","getting-started","how-it-works","the-experiment","platform","import","scenario-format","platform-use-cases","use-cases","who-is-it-for","roadmap","configuration"];
+const PAGES=["README","use-cases","platform","scenario-format","import","getting-started","configuration","how-it-works","the-experiment","roadmap"];
 const GH="https://github.com/Theyliveinasim";
 let p=new URLSearchParams(location.search).get("p")||"README";if(!PAGES.includes(p))p="README";
 fetch("docs/"+p+".md").then(r=>{if(!r.ok)throw new Error(r.status);return r.text()}).then(md=>{
   const el=document.getElementById("doc");el.innerHTML=marked.parse(md);
   const h=el.querySelector("h1");if(h)document.title=h.textContent+" — They Live in a Sim";
+  // anchors like on GitHub, so that links to a section work here too
+  const seen={};el.querySelectorAll("h1,h2,h3,h4").forEach(x=>{let k=x.textContent.trim().toLowerCase().replace(/[^\p{L}\p{N} _-]/gu,"").replace(/ /g,"-");if(seen[k]!==undefined)k+="-"+(++seen[k]);else seen[k]=0;x.id=k});
   el.querySelectorAll("a[href]").forEach(a=>{const u=a.getAttribute("href");if(/^(https?:|#|mailto:)/.test(u))return;
     const m=u.match(/^(?:\.\/)?([\w-]+)\.md(#.*)?$/);
     if(m&&PAGES.includes(m[1]))a.setAttribute("href","?p="+m[1]+(m[2]||""));
     else{a.setAttribute("href",GH);a.title="In the private code repository"}});
   el.querySelectorAll("img[src]").forEach(i=>{const u=i.getAttribute("src");if(!/^https?:/.test(u))i.setAttribute("src","docs/"+u)});
   const ms=[...el.querySelectorAll("pre code.language-mermaid")].map(c=>{const d=document.createElement("div");d.className="mermaid";d.textContent=c.textContent;c.parentElement.replaceWith(d);return d});
-  if(ms.length&&window.mermaid){mermaid.initialize({startOnLoad:false,theme:"neutral"});mermaid.run({nodes:ms})}
+  if(ms.length){const sc=document.createElement("script");sc.src="vendor/mermaid.min.js";sc.onload=()=>{mermaid.initialize({startOnLoad:false,theme:"neutral"});mermaid.run({nodes:ms})};document.head.appendChild(sc)}   // the diagram library is large: loaded only by a page that has a diagram
   if(location.hash){const t=document.getElementById(location.hash.slice(1));if(t)t.scrollIntoView()}
 }).catch(e=>{document.getElementById("doc").innerHTML="<p>This page could not be loaded ("+e.message+").</p>"});
 </script>

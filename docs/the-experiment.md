@@ -187,4 +187,4 @@ These are the problems the session notes list as unresolved. Each was left open 
 7. **Does a character know what its goods are worth?** One starved with ten pieces of wood that the Comptoir would have bought. Was that fact ever in his prompts?
 8. **Names.** Two characters lived side by side for six days without exchanging names. This one is kept as an observation, not a defect: a name passes only through speech.
 
-The recorded data needed to work on most of these is described in [use cases](use-cases.md). To run a session of your own and document it in the same form, see [the common recipe](use-cases.md#the-common-recipe) and the "Experiment idea" issue form in the repository.
+The recorded data needed to work on most of these is described in [reading the recorded data](how-it-works.md#reading-the-recorded-data). To run a session of your own and document it in the same form, see [the common recipe](use-cases.md#studying-agents-over-days-the-island) and the "Experiment idea" issue form in the repository.

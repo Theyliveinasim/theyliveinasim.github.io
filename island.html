@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The island — They Live in a Sim</title>
-<meta name="description" content="Five castaways on an island, each played by a language model, start knowing nothing. How it works, what you can vary, and how to launch a session.">
+<title>The island experiment — They Live in a Sim</title>
+<meta name="description" content="Five castaways on an island, each played by a language model, start knowing nothing. The question, the principles, the nine sessions and what they showed.">
 <link rel="canonical" href="https://theyliveinasim.com/island.html">
 <link rel="alternate" hreflang="fr" href="https://theyliveinasim.com/fr/ile.html">
 <link rel="alternate" hreflang="en" href="https://theyliveinasim.com/island.html">
-<meta property="og:title" content="The island — They Live in a Sim">
-<meta property="og:description" content="Five castaways on an island, each played by a language model, start knowing nothing. How it works, what you can vary, and how to launch a session.">
+<meta property="og:title" content="The island experiment — They Live in a Sim">
+<meta property="og:description" content="Five castaways on an island, each played by a language model, start knowing nothing. The question, the principles, the nine sessions and what they showed.">
 <meta property="og:image" content="https://theyliveinasim.com/assets/island.png">
 <meta property="og:url" content="https://theyliveinasim.com/island.html">
 <meta property="og:type" content="website">
@@ -130,7 +130,7 @@ footer.site div{max-width:1180px;margin:0 auto;padding:22px 24px 40px;display:fl
 <body>
 <div class="page" id="top">
 <article>
-<h1>The island</h1>
+<h1>The island experiment</h1>
 <p class="tag">Five castaways, each played by a language model, nothing known in advance</p>
 
 <div class="hero">
@@ -164,7 +164,6 @@ footer.site div{max-width:1180px;margin:0 auto;padding:22px 24px 40px;display:fl
 <p>Most agent demonstrations give the model a manual. This one gives it a body. The engine simulates thirst, hunger, fatigue, morale, an island and its dangers. Everything else has to be discovered by the characters themselves.</p>
 <p>The question is simple: <b>what do language-model agents do when nobody tells them how to live?</b> Do they find food, share what they learn, keep their promises, organise, remember what matters?</p>
 
-<p>What the nine sessions showed is on the <a href="experiments.html#sessions">experiments</a> page.</p>
 
 <h2 id="principles">Principles</h2>
 <ol class="pr">
@@ -173,6 +172,33 @@ footer.site div{max-width:1180px;margin:0 auto;padding:22px 24px 40px;display:fl
   <li><b>Memory has a budget</b><span>Each night every castaway decides what to keep, within a fixed number of tokens. What is not written down is gone in the morning.</span></li>
   <li><b>We correct facts, never behaviour</b><span>When a run goes wrong we add no rule and no hint. We give truer raw information from eyes, body and experience, or open a new possibility, and run again.</span></li>
 </ol>
+
+
+<h2 id="sessions">The sessions</h2>
+<p>One session is one experiment: a hypothesis, a change, a recorded run, and a verdict. A session ends only when everyone is dead.</p>
+<table>
+  <tr><th>#</th><th>Session</th><th>Days</th><th>What happened</th></tr>
+  <tr><td class="n">4</td><td>A murder, a famine</td><td class="n">5</td><td>Léo attacks Ysolde minutes after she gives him wood, and dies in the fight. The others starve or fall to the beasts beside a lake full of fish none of them knows how to catch.</td></tr>
+  <tr><td class="n">6</td><td>The whole night memory</td><td class="n">4</td><td>The nightly memory sort finally receives its full prompt. The forest kills all five: 30 beast attacks in under four days.</td></tr>
+  <tr><td class="n">7</td><td>A less cruel forest</td><td class="n">10</td><td>On the first morning two of them read <i>Secrets of Fishing</i>. By evening: a rod, a huge catch, a grilled fish. Five rods, a shelter and a cistern follow. Then one of them steals six times in a night.</td></tr>
+  <tr><td class="n">8</td><td>The island without fishermen</td><td class="n">9</td><td>Same island, same seed. Nobody opens the fishing book; 64 fish stay in the lake. They trade stones, then steal them: 13 thefts in two nights.</td></tr>
+  <tr><td class="n">9</td><td>Whole prompts</td><td class="n">10</td><td>The most generous run: 46 gifts, 22 trades, 3 thefts, two shelters and two common tables built. Still no fishing. The forest takes three of them.</td></tr>
+</table>
+<p>Every session has its own page: the hypothesis, what changed, the story told act by act, the facts, the characters, the gossip and the statistics. <a href="sessions.html">Read all sessions</a>, the <a href="journal.html">journal</a> of the first one, or the <a href="chronicle.html">chronicle</a> of the session with the murder.</p>
+
+
+<h2 id="findings">What it showed</h2>
+<h3>Knowledge decides everything</h3>
+<p>Sessions 7 and 8 ran on the same island with the same random seed. In one, a book opened on day 1 produced an economy of rods and grilled fish. In the other the book stayed closed and the lake stayed full while people starved next to it.</p>
+<h3>Social behaviour appears unprompted</h3>
+<p>Gifts, barter, counter-offers, promises, theft, votes, sanctions and one killing have all occurred. Attacking is a possible action; nothing in the prompts suggests using it.</p>
+<blockquote><p>“I have little. Better to save it.”</p><footer>Soren to Bastien, who had been asking for food for over an hour. Bastien starved ninety minutes later, carrying nine logs.</footer></blockquote>
+<blockquote><p>“Whoever receives help must help in turn.”</p><footer>A rule proposed by Léo and voted three to one at the evening council. A day later: thirteen thefts in two nights.</footer></blockquote>
+<h3>False feedback produces loops</h3>
+<p>In session 8 the last survivor drank 53 times in one day without being thirsty. The engine had been answering “You drank” as if it had helped. The body now reports that drinking without thirst changes nothing. No rule was added.</p>
+<p class="note">Quotes are translated from French. Names, numbers and events come from the session logs.</p>
+
+<p class="note">Nine sessions, one model, one seed, and the code changed between them: these are observations, not statistics. The method, the verdict of each session and the open questions are in <a href="docs.html?p=the-experiment">method and limits</a>.</p>
 
 <h2 id="how">How it works</h2>
 <ol class="steps">
@@ -184,6 +210,7 @@ footer.site div{max-width:1180px;margin:0 auto;padding:22px 24px 40px;display:fl
   <li><b>Everything is kept.</b> Every event, prompt and answer is written to disk. Any session can be replayed.</li>
 </ol>
 <p>The engine is about six thousand lines of Python with no dependency beyond the standard library. See <a href="docs.html?p=how-it-works">How it works</a> in the documentation, the <a href="rules.html">rules of the world</a> generated from the real settings, and <a href="how-they-think.html">how they think</a>, with real prompts.</p>
+
 
 <h2 id="vary">What you can vary</h2>
 <p>Each of these changes the conditions of the experiment, and is recorded with the session so that runs stay comparable.</p>
@@ -197,33 +224,10 @@ footer.site div{max-width:1180px;margin:0 auto;padding:22px 24px 40px;display:fl
   <tr><td>Any rule</td><td>Regrowth, beasts, healing, the council, memory budgets: every number lives in one settings file and can be changed for a single session.</td></tr>
 </table>
 
-<h2 id="uses">Use cases</h2>
-<table>
-  <tr><th>Purpose</th><th>What the project gives you</th></tr>
-  <tr><td>Emergent social behaviour</td><td>Trade, theft, votes and violence to count and compare across models, seeds and personalities.</td></tr>
-  <tr><td>Memory under a budget</td><td>What an agent chooses to remember when it cannot keep everything, and what that costs it days later.</td></tr>
-  <tr><td>Prompt and context engineering</td><td>Every prompt logged with its token count. Change one block and rerun the same seed.</td></tr>
-  <tr><td>Teaching</td><td>A concrete demonstration of perception, constrained output and memory in language-model agents.</td></tr>
-  <tr><td>Storytelling</td><td>Each session yields a narrative, a cast and a timeline, presented as acts and scenes.</td></tr>
-  <tr><td>Offline model evaluation</td><td>A long-horizon task with real stakes for the agent and no API bill.</td></tr>
-</table>
 
-<p>Fifteen uses with commands and real examples are in <a href="docs.html?p=use-cases">island use cases</a>. To test a team of agents on a rule, an injection or a memory budget with statistics, use <a href="platform.html">the platform</a>.</p>
-
-<h2 id="launch">Launch a sim</h2>
-<p>The simulation runs on your own computer: Python 3.12 or newer (no package to install) and <a href="https://ollama.com">Ollama</a> with the <code>qwen2.5:14b</code> model, about 9 GB. By default nothing is sent anywhere. Optionally, any character can be played by an online model instead (Claude, DeepSeek, or any OpenAI-compatible service).</p>
-<p>The setup page asks how many characters there are, who plays each of them, how large the island is, whether there is weather, and which language the characters speak. On Windows, a packaged program does the same with a double-click and needs no Python. A session can also be <a href="live.html">published live</a> on this site while it runs, and <a href="costs.html">what it costs</a> with an online model is worked out on its own page.</p>
-<p>The engine is kept in a private repository of the <a href="https://github.com/Theyliveinasim">They Live in a Sim organisation</a> on GitHub. With access to it:</p>
-<pre><span class="c"># 1. get the code</span>
-git clone https://github.com/Theyliveinasim/theyliveinasim
-cd theyliveinasim
-
-<span class="c"># 2. get the model</span>
-ollama pull qwen2.5:14b
-
-<span class="c"># 3. create a session: a setup page opens in the browser</span>
-python src/main.py --salon</pre>
-<p>The <a href="docs.html?p=getting-started">getting-started guide</a> covers every option, replaying a recorded session, and viewing from another device at home.</p>
+<h2 id="launch">Run it yourself</h2>
+<p>The island runs on your own computer: Python 3.12 or newer (no package to install) and <a href="https://ollama.com">Ollama</a> with the <code>qwen2.5:14b</code> model, about 9 GB. By default nothing is sent anywhere. A setup page asks how many characters there are, who plays each of them, how large the island is, and which language they speak; on Windows a packaged program does the same with a double-click.</p>
+<p>Every step is in <a href="docs.html?p=getting-started">run the island</a>; what a session costs with an online model is on <a href="costs.html">its own page</a>; what the island can be used for is in the <a href="docs.html?p=use-cases#studying-agents-over-days-the-island">use cases</a>.</p>
 </article>
 </div>
 

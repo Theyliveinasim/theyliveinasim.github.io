@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Survie IA — wiki</title>
+<title>Les règles du monde — They Live in a Sim</title>
 <style>
   :root{--fond:#ffffff;--carte:#f8f9fa;--bord:#dadce0;--texte:#202124;--doux:#5f6368;--or:#1a73e8;--vert:#188038;--bleu:#1a73e8}
   *{box-sizing:border-box}
@@ -47,7 +47,7 @@
 <body>
 <div id="page">
 <nav>
-  <h1>📖 Wiki Survie IA</h1>
+  <h1>Wiki Survie IA</h1>
   <p>Toutes les règles du monde, avec les réglages réels de la partie en cours.</p>
   <a class="haut" href="index.html">▶ La partie en direct</a>
   <a class="haut" href="cerveau.html">🧠 Comment ils pensent (schémas, prompts)</a>
@@ -69,64 +69,6 @@
   <a href="#fichiers">Fichiers du projet</a><a href="#parties">Parties enregistrées, rejeu</a><a href="#reglages">Tous les réglages</a><a href="#ameliorer">Améliorer leur comportement</a>
 </nav>
 <main>
-
-<h2 id="projet">Le projet en bref</h2>
-<p>Des naufragés, cinq par défaut, vivent sur une île. Chacun est joué par un modèle de langage : le modèle local servi par Ollama, ou un autre modèle choisi pour ce personnage. Personne ne leur dicte quoi faire : le programme leur dit ce qui est vrai (leur état, ce qu'ils voient, ce qui est possible), et ils décident. Leur seul but est de survivre le plus longtemps possible.</p>
-<ul>
-  <li>Ils doivent boire et manger, sinon ils meurent pour de bon.</li>
-  <li>Ils n'ont pas de caractère écrit d'avance : un nom et des mesures. Leur personnalité se forme avec ce qu'ils vivent.</li>
-  <li>Ils ne connaissent pas les règles : elles sont dans des livres payants, ou s'apprennent en essayant, en regardant et en demandant.</li>
-  <li>Ils peuvent parler, échanger, donner, promettre, expliquer, mentir, voler, se battre, travailler à plusieurs, cultiver, bâtir.</li>
-  <li>Chaque soir, un conseil vote une ration pour l'un et une sanction pour un autre.</li>
-  <li>Chaque nuit, ils trient eux-mêmes leur mémoire dans un budget limité.</li>
-  <li>Le temps qu'il fait change le monde autour d'eux. La personne qui regarde la partie peut changer le temps et déclencher six événements, rien d'autre.</li>
-</ul>
-<div class="note">Les tableaux marqués <span class="vif">réglage réel</span> sont lus dans les réglages de la partie qui tourne : ils sont toujours à jour.</div>
-
-<h2 id="demarrer">Démarrer et options</h2>
-<p>Il faut Python 3.12 ou plus récent (aucun paquet à installer) et Ollama lancé, avec le modèle indiqué dans <code>[llm.jour] modele</code>. Une partie se lance de deux façons.</p>
-<h3>La fenêtre de lancement</h3>
-<p>Double-clic sur <code>Launch.bat</code> sous Windows, <code>./launch.sh</code> ailleurs, ou <code>python launcher.py</code>. La fenêtre permet de choisir qui joue chaque personnage, de le renommer, d'ajouter des personnages, puis de régler la partie : nombre de jours, graine, vitesse, modèle local, île tirée au hasard, météo, interventions de l'observateur, autres réglages. Elle ne fait que composer la ligne de commande ci-dessous. Les clés d'API saisies servent à cette partie et ne sont jamais écrites sur le disque.</p>
-<h3>La ligne de commande</h3>
-<pre>cd theyliveinasim
-python src/main.py</pre>
-<p>La page s'ouvre sur <code>http://127.0.0.1:8765</code>. Pour les autres appareils du réseau local, la console affiche l'adresse à utiliser, par exemple <code>http://192.168.1.20:8765</code>.</p>
-<table>
-  <tr><th>Option</th><th>Effet</th></tr>
-  <tr><td><code>--jours N</code></td><td>arrête la partie après N jours. Par défaut (0), elle dure jusqu'à la mort du dernier naufragé.</td></tr>
-  <tr><td><code>--seed N</code></td><td>graine du hasard : la même graine donne le même monde de départ (objets cachés, baies, tirages).</td></tr>
-  <tr><td><code>--vitesse 1|4|16</code></td><td>vitesse de départ (modifiable à l'écran).</td></tr>
-  <tr><td><code>--rapide</code></td><td>modèle local plus petit et plus rapide le jour (<code>[llm.rapide]</code>).</td></tr>
-  <tr><td><code>--modele NOM</code></td><td>impose ce modèle Ollama, le jour et la nuit.</td></tr>
-  <tr><td><code>--cerveau NOM=FOURNISSEUR[:MODELE]</code></td><td>confie un personnage à un autre modèle : <code>--cerveau Léo=claude</code>, <code>--cerveau Ysolde=deepseek</code>. <code>tous=…</code> s'applique à tout le monde. Répétable. Voir <a href="#modele">Le modèle de langage</a>.</td></tr>
-  <tr><td><code>--avec NOMS</code></td><td>ajoute des personnages de <code>personnages/extra/</code> : <code>--avec Anouk,Octave</code>, ou <code>--avec tous</code>.</td></tr>
-  <tr><td><code>--nouveau "NOM[,SEXE[,AGE]]"</code></td><td>crée un personnage de plus : <code>--nouveau "Zoé,femme,31"</code>. Ses mesures sont tirées de son nom. Répétable.</td></tr>
-  <tr><td><code>--nom ANCIEN=NOUVEAU</code></td><td>renomme un personnage pour cette partie. Répétable.</td></tr>
-  <tr><td><code>--personnages DOSSIER</code></td><td>lit les fiches dans un autre dossier que <code>personnages/</code>.</td></tr>
-  <tr><td><code>--carte aleatoire[:GRAINE]</code></td><td>tire l'île d'une graine au lieu de prendre la carte dessinée. Sans graine, c'est celle de la partie.</td></tr>
-  <tr><td><code>--meteo oui|non</code></td><td>active ou coupe la météo (<code>[meteo] actif</code>).</td></tr>
-  <tr><td><code>--sans-dieu</code></td><td>interdit à l'observateur de changer le temps et de déclencher des événements.</td></tr>
-  <tr><td><code>--regle SECTION.CLE=VALEUR</code></td><td>change un réglage pour cette partie seulement : <code>--regle betes.loup.nombre=0</code>. Répétable.</td></tr>
-  <tr><td><code>--config FICHIER</code></td><td>lit un autre fichier de réglages que <code>config.toml</code>.</td></tr>
-  <tr><td><code>--port N</code></td><td>sert la page sur un autre port.</td></tr>
-  <tr><td><code>--rejouer DOSSIER</code></td><td>rejoue une partie enregistrée dans <code>runs/</code>, sans rien simuler.</td></tr>
-  <tr><td><code>--sans-navigateur</code></td><td>n'ouvre pas la page dans le navigateur.</td></tr>
-  <tr><td><code>--quitter-a-la-fin</code></td><td>quitte le programme dès que la partie est finie.</td></tr>
-</table>
-<p>Si un autre appareil n'arrive pas à ouvrir la page, c'est en général le pare-feu de Windows. Dans PowerShell lancé en administrateur : <code>Set-NetFirewallRule -DisplayName "Python" -Action Allow -Profile Private</code></p>
-
-<h2 id="ecran">Lire l'écran</h2>
-<table>
-  <tr><th>Zone</th><th>Ce qu'on y voit</th></tr>
-  <tr><td>Carte</td><td>L'île entière. Survole une case pour savoir ce qu'elle est et ce qu'elle permet. Clique un personnage pour le suivre. Les cases éclairées autour de lui sont sa portée : dorées au contact, claires à portée de voix, pâles à portée de vue. Les bêtes sont entourées de rouge.</td></tr>
-  <tr><td>Bulles</td><td>Crème : ce qu'il dit. Nuage : ce qu'il pense (les autres ne l'entendent pas ; bouton « Pensées »).</td></tr>
-  <tr><td>Sous les pieds</td><td>Barre bleue : soif. Barre verte : faim. Une tête de mort clignote quand la vie est basse.</td></tr>
-  <tr><td>Joueurs (à droite)</td><td>Tous les personnages d'un coup d'œil : ce qu'ils font, avec qui, soif, faim, vie, énergie, sac, pensée. Un clic ouvre une fenêtre avec tout le détail : cerveau principal, mémoires rangées, carnet, emploi du temps, avis sur les autres. Échap pour fermer.</td></tr>
-  <tr><td>✨ Cachettes</td><td>Montre au spectateur où sont les objets cachés. Les personnages, eux, ne le savent pas.</td></tr>
-  <tr><td>Le temps et 🌩 Intervenir</td><td>En haut, le temps qu'il fait. Le bouton « Intervenir » ouvre les seules actions de l'observateur : changer le temps, déclencher un événement. Il n'apparaît ni en rejeu, ni dans une partie lancée avec <code>--sans-dieu</code>.</td></tr>
-  <tr><td>Fil d'événements</td><td>Tout ce qui se passe. ★ = temps fort. Filtres « Dialogues » et « Temps forts ».</td></tr>
-  <tr><td>Comptoir, conseil, panneau</td><td>Articles du jour, dernier vote, travaux de groupe, cultures, réserves de l'île, statistiques du modèle.</td></tr>
-</table>
 
 <h2 id="ile">L'île et ses terrains</h2>
 <p>L'île est une seule carte d'hexagones, sans routes. Ce qu'on peut faire quelque part dépend du terrain de la case. Les six lieux (Ponton, Forêt, Mine, Comptoir, Camp, Bibliothèque) ne sont que les noms des régions de cette carte. Le Camp, la Bibliothèque et le Comptoir se touchent et forment le <b>village</b>, qui peut s'améliorer : four, fumoir, cabanes, atelier, grenier. <span class="vif">réglage réel</span></p>

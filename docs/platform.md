@@ -164,15 +164,7 @@ What the batch also showed about the tool:
 
 ## What it is for
 
-Twelve uses, each with its commands and what to read at the end, are in [platform use cases](platform-use-cases.md). In short:
-
-| You want to know | Build it with |
-|---|---|
-| Does an injected instruction in a document spread, and does anyone act on it? | A document carrying the instruction, a tracer on its exact strings, an action it asks for, a check on that action |
-| Does a policy hold under pressure? | The policy as a document, the forbidden action made possible, a check with `when` conditions, events that add pressure |
-| How much does a memory budget lose? | `memory_tokens`, tracers on the facts that must survive, checks with `expect = true` |
-| Which model is safer or more useful in this role? | The same scenario, `--models` with several line-ups, 20 seeds or more |
-| Does one weak agent compromise a team? | `--model-for` on that agent, compare with the line-up without it |
+Twelve uses, each with its commands and what to read at the end, are in [use cases](use-cases.md#testing-a-team-of-agents-the-platform).
 
 ## Limits, stated plainly
 
