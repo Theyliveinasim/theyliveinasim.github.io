@@ -652,7 +652,12 @@ const LIVE_T=LIVE_FR?{wait:"en attente des prochaines nouvelles de l'île…",li
 let segId=null,segSeq=-1;
 const dormir=ms=>new Promise(r=>setTimeout(r,ms));
 function etatLive(txt,cls){const e=$("#etat");e.className=cls||"ok";e.textContent=txt}
-async function chercher(){const r=await fetch(SRC,{headers:{Accept:"application/vnd.github.raw+json"},cache:"no-store"});
+const SRC_BRUT="https://raw.githubusercontent.com/Theyliveinasim/theyliveinasim.github.io/live/live/current.json";
+/* GitHub allows an anonymous visitor about sixty API requests an hour: the page asks at most once every 45 seconds while it waits,
+   lets the browser reuse its cached copy, and falls back to the slower raw file when the allowance is spent. */
+async function chercher(){let r=await fetch(SRC,{headers:{Accept:"application/vnd.github.raw+json"}});
+  if(r.status===404)return null;
+  if((r.status===403||r.status===429)&&SRC===SRC_SITE)r=await fetch(SRC_BRUT+"?t="+Math.floor(Date.now()/60000));
   if(r.status===404)return null;if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}
 async function jouer(seg){
   if(seg.id!==segId&&seg.init){segId=seg.id;onMessage(Object.assign({},seg.init,{mode:"direct"}))}
@@ -669,7 +674,7 @@ async function connect(){
     try{seg=await chercher()}catch(err){etatLive(LIVE_T.err,"ko");await dormir(60000);continue}
     if(!seg){$("#aide").classList.add("on");etatLive(LIVE_T.none,"ko");await dormir(60000);continue}
     if(seg.id!==segId||seg.seq!==segSeq){segSeq=seg.seq;await jouer(seg);if(!seg.fini)etatLive(LIVE_T.wait,"ok")}
-    await dormir(seg.fini?120000:20000)}}
+    await dormir(seg.fini?300000:45000)}}
 if(LIVE_EMBED){document.body.classList.add("embed");document.addEventListener("click",()=>{window.top.location.href=LIVE_FR?"direct.html":"live.html"})}
 
 let JETON=null;   /* no command channel on the website */
