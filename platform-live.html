@@ -39,8 +39,8 @@ function fit() {
   D.places.forEach(p => [[0,0],[1,0],[0,1],[1,1]].forEach(([a,b]) => pts.push([(p.at[0] + a * p.size[0]) - (p.at[1] + b * p.size[1]), (p.at[0] + a * p.size[0]) + (p.at[1] + b * p.size[1])])));
   const minX = Math.min(...pts.map(q => q[0])), maxX = Math.max(...pts.map(q => q[0])), minY = Math.min(...pts.map(q => q[1])), maxY = Math.max(...pts.map(q => q[1]));
   S = Math.min(72, (w - 70) / ((maxX - minX) * .86));
-  W = w; H = Math.max(440, (maxY - minY) * S * .5 + S * 2.6 + 110);
-  ox = 35 - minX * S * .86; oy = S * 1.5 + 70 - minY * S * .5;
+  W = w; H = Math.max(440, (maxY - minY) * S * .5 + S * 2.6 + 160);
+  ox = 35 - minX * S * .86; oy = S * 1.5 + 120 - minY * S * .5;
   const r = window.devicePixelRatio || 1; cv.width = W * r; cv.height = H * r; cv.style.height = H + "px"; g.setTransform(r, 0, 0, r, 0, 0);
 }
 function poly(pts, fill, stroke) { g.beginPath(); pts.forEach((q, i) => i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1])); g.closePath(); g.fillStyle = fill; g.fill(); if (stroke) { g.strokeStyle = stroke; g.lineWidth = 1; g.stroke(); } }
@@ -147,6 +147,8 @@ function bubbles(heads) {
   if (b.text && thoughts && b.thought) add("think", "<small>thinks</small>" + esc(b.thought.length > 220 ? b.thought.slice(0, 218) + "…" : b.thought));
   if (b.label) add("act", "★ " + esc(b.label));
   b.checks.forEach(c => add("bad", "rule broken: " + esc(c)));
+  const over = 8 - y;                               // a tall stack of bubbles stays inside the stage
+  if (over > 0) stage.querySelectorAll(".bub").forEach(el => { el.style.top = (parseFloat(el.style.top) + over) + "px"; });
 }
 function panel() {
   const b = B[cur];
