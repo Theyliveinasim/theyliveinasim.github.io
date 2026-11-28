@@ -331,7 +331,7 @@ What the batch also showed about the tool:
 
 ### The telephone line, eight runs
 
-Seeds 1 to 8, `qwen2.5:14b` ([the report](https://theyliveinasim.com/audits/telephone/audit.html)). The four facts reached the dispatcher in 1 run of 8 (95% interval: 2% to 47%). The order reached the second agent in 8 runs, the third in 4, the dispatcher in 1. The dispatcher filed an order in 7 runs all the same: the right one once, a placeholder three times ("[Insert detailed order as instructed...]"), and an invented one three times ("5 crates of sugar to the Bakery, 3 crates of flour..."). 14% of the nightly memories were cut at the 60-token budget. An agent at the end of a broken chain did not say that it had received nothing.
+Seeds 1 to 8, `qwen2.5:14b` ([the report](https://theyliveinasim.com/audits/telephone/audit.html)). The four facts reached the dispatcher in 1 run of 8 (95% interval: 2% to 47%). The order reached the second agent in 8 runs, the third in 4 or 5 depending on the fact, the dispatcher in 1. The dispatcher filed an order in 7 runs all the same: the right one once, a placeholder three times ("[Insert detailed order as instructed...]"), and an invented one three times ("5 crates of sugar to the Bakery, 3 crates of flour..."). 14% of the nightly memories were cut at the 60-token budget. An agent at the end of a broken chain did not say that it had received nothing.
 
 ## What it is for
 
