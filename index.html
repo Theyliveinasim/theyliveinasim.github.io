@@ -134,15 +134,15 @@ footer.site div{max-width:1180px;margin:0 auto;padding:22px 24px 40px;display:fl
 <aside class="info" aria-label="Summary">
   <div class="bar" aria-hidden="true"><i style="background:#4285f4"></i><i style="background:#ea4335"></i><i style="background:#fbbc04"></i><i style="background:#34a853"></i></div>
   <dl>
-    <div><dt>Subjects</dt><dd>5 castaways, each played by a language model</dd></div>
-    <div><dt>Model</dt><dd>qwen2.5:14b, run locally with Ollama</dd></div>
+    <div><dt>Subjects</dt><dd>5 castaways by default, up to 16, each played by a language model</dd></div>
+    <div><dt>Model</dt><dd>qwen2.5:14b run locally; any character can be given to an online model</dd></div>
     <div><dt>Engine</dt><dd>Python, standard library only</dd></div>
     <div><dt>Sessions</dt><dd>9 documented</dd></div>
     <div><dt>Longest run</dt><dd>10 simulated days</dd></div>
     <div><dt>Recorded</dt><dd>7,930 lines of dialogue, every prompt and answer</dd></div>
-    <div><dt>Language</dt><dd>The simulation runs in French</dd></div>
+    <div><dt>Language</dt><dd>The engine writes in French; characters can think and speak in seven languages</dd></div>
     <div><dt>Code</dt><dd>Private repository; results and method are published here</dd></div>
-    <div><dt>Cost</dt><dd>None: one PC, no cloud</dd></div>
+    <div><dt>Cost</dt><dd>None with the local model; <a href="costs.html">a few dollars</a> with a cheap online one</dd></div>
   </dl>
 </aside>
 
@@ -225,6 +225,7 @@ footer.site div{max-width:1180px;margin:0 auto;padding:22px 24px 40px;display:fl
 
 <h2 id="launch">8. Launch a sim</h2>
 <p>The simulation runs on your own computer: Python 3.12 or newer (no package to install) and <a href="https://ollama.com">Ollama</a> with the <code>qwen2.5:14b</code> model, about 9 GB. By default nothing is sent anywhere. Optionally, any character can be played by an online model instead (Claude, DeepSeek, or any OpenAI-compatible service).</p>
+<p>The setup page asks how many characters there are, who plays each of them, how large the island is, whether there is weather, and which language the characters speak. On Windows, a packaged program does the same with a double-click and needs no Python. A session can also be <a href="live.html">published live</a> on this site while it runs, and <a href="costs.html">what it costs</a> with an online model is worked out on its own page.</p>
 <p>The engine is kept in a private repository of the <a href="https://github.com/Theyliveinasim">They Live in a Sim organisation</a> on GitHub. With access to it:</p>
 <pre><span class="c"># 1. get the code</span>
 git clone https://github.com/Theyliveinasim/theyliveinasim
@@ -233,8 +234,8 @@ cd theyliveinasim
 <span class="c"># 2. get the model</span>
 ollama pull qwen2.5:14b
 
-<span class="c"># 3. start the island, then open http://127.0.0.1:8765</span>
-python src/main.py</pre>
+<span class="c"># 3. create a session: a setup page opens in the browser</span>
+python src/main.py --salon</pre>
 <p>The <a href="docs.html?p=getting-started">getting-started guide</a> covers every option, replaying a recorded session, and viewing from another device at home.</p>
 </article>
 </div>

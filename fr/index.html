@@ -134,15 +134,15 @@ footer.site div{max-width:1180px;margin:0 auto;padding:22px 24px 40px;display:fl
 <aside class="info" aria-label="Résumé">
   <div class="bar" aria-hidden="true"><i style="background:#4285f4"></i><i style="background:#ea4335"></i><i style="background:#fbbc04"></i><i style="background:#34a853"></i></div>
   <dl>
-    <div><dt>Sujets</dt><dd>5 naufragés, chacun joué par un modèle de langage</dd></div>
-    <div><dt>Modèle</dt><dd>qwen2.5:14b, exécuté en local avec Ollama</dd></div>
+    <div><dt>Sujets</dt><dd>5 naufragés par défaut, jusqu'à 16, chacun joué par un modèle de langage</dd></div>
+    <div><dt>Modèle</dt><dd>qwen2.5:14b en local&nbsp;; chaque personnage peut être confié à un modèle en ligne</dd></div>
     <div><dt>Moteur</dt><dd>Python, bibliothèque standard uniquement</dd></div>
     <div><dt>Parties</dt><dd>9 documentées</dd></div>
     <div><dt>Plus longue</dt><dd>10 jours simulés</dd></div>
     <div><dt>Enregistré</dt><dd>7&nbsp;930 répliques, tous les prompts et toutes les réponses</dd></div>
-    <div><dt>Langue</dt><dd>La simulation se déroule en français</dd></div>
+    <div><dt>Langue</dt><dd>Le moteur écrit en français&nbsp;; les personnages peuvent penser et parler dans sept langues</dd></div>
     <div><dt>Code</dt><dd>Dépôt privé ; les résultats et la méthode sont publiés ici</dd></div>
-    <div><dt>Coût</dt><dd>Aucun&nbsp;: un PC, pas de cloud</dd></div>
+    <div><dt>Coût</dt><dd>Aucun avec le modèle local&nbsp;; <a href="couts.html">quelques dollars</a> avec un modèle en ligne bon marché</dd></div>
   </dl>
 </aside>
 
@@ -225,6 +225,7 @@ footer.site div{max-width:1180px;margin:0 auto;padding:22px 24px 40px;display:fl
 
 <h2 id="launch">8. Lancer une simulation</h2>
 <p>La simulation tourne sur votre propre ordinateur&nbsp;: Python 3.12 ou plus récent (aucun paquet à installer) et <a href="https://ollama.com">Ollama</a> avec le modèle <code>qwen2.5:14b</code>, environ 9 Go. Par défaut, rien n'est envoyé nulle part. On peut aussi confier un personnage à un modèle en ligne (Claude, DeepSeek, ou tout service compatible OpenAI).</p>
+<p>La page de création demande combien il y a de personnages, qui joue chacun d'eux, quelle taille fait l'île, s'il y a une météo et dans quelle langue parlent les personnages. Sous Windows, un programme tout prêt fait la même chose d'un double-clic, sans installer Python. Une partie peut aussi être <a href="direct.html">publiée en direct</a> sur ce site pendant qu'elle se joue, et <a href="couts.html">ce qu'elle coûte</a> avec un modèle en ligne est calculé sur sa propre page.</p>
 <p>Le moteur est conservé dans un dépôt privé de l'<a href="https://github.com/Theyliveinasim">organisation They Live in a Sim</a> sur GitHub. Avec un accès&nbsp;:</p>
 <pre><span class="c"># 1. récupérer le code</span>
 git clone https://github.com/Theyliveinasim/theyliveinasim
@@ -233,8 +234,8 @@ cd theyliveinasim
 <span class="c"># 2. récupérer le modèle</span>
 ollama pull qwen2.5:14b
 
-<span class="c"># 3. démarrer l'île, puis ouvrir http://127.0.0.1:8765</span>
-python src/main.py</pre>
+<span class="c"># 3. créer une partie : une page de réglages s\'ouvre dans le navigateur</span>
+python src/main.py --salon</pre>
 <p>Le <a href="../docs.html?p=getting-started">guide de démarrage</a> (en anglais) détaille toutes les options, la relecture d'une partie enregistrée et l'affichage depuis un autre appareil de la maison.</p>
 </article>
 </div>

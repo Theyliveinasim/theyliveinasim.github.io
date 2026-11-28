@@ -5,15 +5,15 @@
   var FR = /\/fr\//.test(location.pathname), B = FR ? "../" : "";
   var file = (location.pathname.split("/").pop() || "index.html").replace(/\.html$/, "") || "index";
   /* English page name -> French page name */
-  var PAIR = { index: "index", sessions: "parties", session: "partie", journal: "journal", chronicle: "histoire", rules: "wiki", "how-they-think": "cerveau", stats: "stats", docs: null };
+  var PAIR = { index: "index", sessions: "parties", session: "partie", journal: "journal", chronicle: "histoire", rules: "wiki", "how-they-think": "cerveau", stats: "stats", live: "direct", costs: "couts", docs: null };
   var key = file;
   if (FR) { key = "index"; for (var k in PAIR) if (PAIR[k] === file) key = k; }
   var T = FR ? {
-    index: "Accueil", sessions: "Les parties", journal: "Journal de bord", chronicle: "Chronique d'une partie", rules: "Les règles du monde",
+    index: "Accueil", live: "En direct", costs: "Coût d'une partie", sessions: "Les parties", journal: "Journal de bord", chronicle: "Chronique d'une partie", rules: "Les règles du monde",
     "how-they-think": "Comment ils pensent", docs: "Documentation (en anglais)", github: "Organisation sur GitHub", here: "Sur cette page", menu: "Menu",
     foot: "Une expérience ouverte. La simulation tourne en français ; le site existe en deux langues."
   } : {
-    index: "Home", sessions: "Sessions", journal: "Journal", chronicle: "Chronicle of a session", rules: "Rules of the world",
+    index: "Home", live: "Live", costs: "Cost of a session", sessions: "Sessions", journal: "Journal", chronicle: "Chronicle of a session", rules: "Rules of the world",
     "how-they-think": "How they think", docs: "Documentation", github: "Organisation on GitHub", here: "On this page", menu: "Menu",
     foot: "An open experiment. The simulation runs in French; everything here is translated from the recordings."
   };
@@ -30,7 +30,7 @@
   var h = '<button class="st-menu" type="button" aria-expanded="false">' + T.menu + '</button>'
     + '<a class="st-logo" href="' + href("index") + '"><span class="st-dots" aria-hidden="true"><i style="background:#4285f4"></i><i style="background:#ea4335"></i><i style="background:#fbbc04"></i><i style="background:#34a853"></i></span>They Live in a Sim</a>'
     + '<div class="st-body"><nav>';
-  ["index", "sessions", "journal", "chronicle", "rules", "how-they-think", "docs"].forEach(function (k) {
+  ["index", "live", "sessions", "journal", "chronicle", "rules", "how-they-think", "costs", "docs"].forEach(function (k) {
     h += '<a class="st-l' + (k === actif ? " st-ici" : "") + '" href="' + href(k) + '"' + (k === actif ? ' aria-current="page"' : "") + ">" + T[k] + "</a>";
     if (k === actif) h += '<div class="st-sub" id="st-sub"></div>';
   });

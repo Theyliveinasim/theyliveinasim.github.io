@@ -72,6 +72,8 @@ All flags belong to `src/main.py`. Flag names are French; they are listed here e
 | `--personnages FOLDER` | Load the cast from another folder instead of `personnages/` |
 | `--nom OLD=NEW` | Rename a character for this session: `--nom Léo=Hugo`. Repeatable |
 | `--nouveau NAME[,SEX[,AGE]]` | Create one more character: `--nouveau "Zoé,femme,31"`. Its measurements are drawn from its name, so the same name always gives the same body. Repeatable |
+| `--langue fr\|en\|es\|de\|it\|pt\|nl` | The language the characters think, speak and write their memories in. The engine's own prompts and event sentences stay in French |
+| `--publier [SECONDS]` | Publish the state of the session to the Live page of the website every `SECONDS` seconds (180 by default). Needs the website repository checked out next to this one, and push access to it |
 | `--salon` | Open the session setup page first: characters, models, island, weather. See [Creating a session](#creating-a-session) |
 | `--taille SIZE` | Size of the island: `petite` (16×12), `normale` (20×15), `grande` (28×20), `immense` (36×26), or `WxH` such as `24x18`. An island of another size is always laid out from a seed |
 | `--carte aleatoire[:SEED]` | Draw the island from a seed instead of using the map of `config.toml`. Without a seed, the session seed is used |
@@ -120,6 +122,20 @@ The page opens in the browser and asks, in one screen:
 "Start the session" loads the model and switches to the island by itself. Everything chosen is saved in the run folder (`lancement.json`).
 
 Larger islands and larger casts make longer walks and more model calls: a session on a huge island with twelve characters is much slower than the standard one. Only the standard island with five characters has been played with a real model so far.
+
+## Without Python: the Windows program
+
+`tools\build_exe.bat` builds `dist\TheyLiveInASim\TheyLiveInASim.exe` with PyInstaller (`pip install pyinstaller` first). Double-clicking it opens the setup page; the folder carries its own `config.toml`, `personnages\` and `viewer\`, which stay editable, and writes its recordings to `runs\` beside the program. Ollama is still needed for the local model. The Claude provider needs the `anthropic` package, which is not bundled: use the Python version for it.
+
+The program was built and run end to end with the engine test mode (setup page, session, island page). It has not been tried on a machine without Python, nor with a real model.
+
+## Language of the characters
+
+The setup page, or `--langue`, sets the language the characters think and speak in: French, English, Spanish, German, Italian, Portuguese or Dutch. It adds one line to each character's fixed prompt. The engine itself still writes in French: the prompts the model reads, the event sentences of the journal and the island page are French, and the characters answer in the chosen language. A fully translated engine is on the [roadmap](roadmap.md). No real session has been played in another language yet, so how well a model keeps to the language is not known.
+
+## Publishing a session live
+
+`--publier`, or the checkbox on the setup page, sends a snapshot of the running session to the website every few minutes: game time, weather, where everyone is, gauges, last thought, the latest events and the options the session was started with. The [Live page](https://theyliveinasim.com/live.html) lists published sessions and shows the latest snapshot, a few minutes behind the island. It is public. Nothing is sent unless you ask for it, and API keys are never part of it.
 
 ## The island page
 

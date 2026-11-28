@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ce que coûte une partie — They Live in a Sim</title>
+<meta name="description" content="Ce que coûte une partie de They Live in a Sim avec des modèles en ligne de cinq fournisseurs, avec un calculateur fondé sur la consommation mesurée.">
+<link rel="canonical" href="https://theyliveinasim.com/fr/couts.html">
+<link rel="icon" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js"></script>
+<style>
+:root{--blue:#1a73e8;--ink:#202124;--mut:#5f6368;--line:#dadce0;--soft:#f8f9fa}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.65 Roboto,system-ui,"Segoe UI",sans-serif}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.page{max-width:1200px;margin:0 auto;padding:0 40px}
+main{padding:36px 0 80px}
+h1{font-size:36px;font-weight:400;line-height:1.2;margin:0 0 6px}
+.tag{color:var(--mut);margin:0 0 20px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+h2{font-size:24px;font-weight:400;margin:40px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+h3{font-size:17px;font-weight:500;margin:22px 0 8px}
+p{max-width:860px;margin:0 0 14px}.lead{font-size:18px}.mut{color:var(--mut);font-size:14px}
+code{font-family:"Roboto Mono",Consolas,monospace;font-size:.9em;background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:1px 5px}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:12px 0}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:middle}
+th{background:var(--soft);font-weight:500}.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+ul{max-width:860px}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px 20px;margin:14px 0}
+.cgrid label{font-size:13px;color:var(--mut)}
+.cgrid input,#ctab input{font:inherit;color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:5px 8px;width:100%}
+#ctab input{width:84px;text-align:right}
+#ctab code{white-space:nowrap}
+.ctot{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:10px 14px;max-width:none}
+.cbar{position:relative;min-width:150px;height:22px}.cbar i{position:absolute;left:0;top:3px;height:16px;background:#4285f4;border-radius:0 3px 3px 0;opacity:.28}
+.cbar b{position:relative;padding-left:6px;font-weight:500}
+.pill{display:inline-block;border-radius:12px;padding:1px 10px;font-size:13px;border:1px solid var(--line);color:var(--mut)}
+.pill.run{background:#e6f4ea;border-color:#e6f4ea;color:#188038}.pill.over{background:var(--soft)}
+.lgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;align-items:start}
+.pc{border:1px solid var(--line);border-radius:8px;padding:9px 12px;margin-bottom:8px}.pc.mort{opacity:.55}
+.pc b i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:7px;border:1px solid rgba(0,0,0,.25)}
+.pc small{color:var(--mut)}.pc q{display:block;font-style:italic;color:#3c4043;margin-top:5px;quotes:none;font-size:14.5px}
+.gs{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--mut);margin-top:5px}
+.gs u{display:inline-block;width:46px;height:6px;background:#e8eaed;border-radius:3px;vertical-align:1px;text-decoration:none;overflow:hidden}.gs u b{display:block;height:100%;background:#4285f4}
+@media(max-width:900px){.page{padding:0 16px}.lgrid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="page"><main>
+<h1>Ce que coûte une partie</h1>
+<p class="tag">Avec le modèle local, une partie ne coûte que de l'électricité. Avec un modèle en ligne, voici la facture.</p>
+<p class="lead">Une partie de dix jours à cinq personnages fait environ 5&nbsp;000 appels au modèle et lit des dizaines de millions de tokens. Avec les modèles en ligne les moins chers, cela fait quelques dollars&nbsp;; avec un modèle de milieu de gamme, d'une trentaine à une centaine de dollars.</p>
+<p>À chaque décision, le moteur renvoie tout ce qu'un personnage voit, ressent et se rappelle&nbsp;: environ 6&nbsp;700 tokens de prompt pour environ 100 tokens de réponse. La lecture fait presque tout le coût. Changez n'importe quel nombre ci-dessous, le tableau se recalcule.</p>
+<h2 id="calc-h">1. Calculateur</h2>
+<div id="calc"></div>
+<p class="mut">Prix en dollars américains par million de tokens, relevés sur la page de prix de chaque fournisseur le 28 novembre 2026. Ils changent souvent&nbsp;: vérifiez la page du fournisseur et corrigez les cases de prix.</p>
+<h2 id="measured">2. D'où viennent les nombres</h2>
+<p>Les valeurs par défaut sont mesurées sur les trois plus longues parties enregistrées, toutes jouées par cinq personnages sur le modèle local.</p>
+<table>
+  <tr><th>Partie</th><th class="n">Jours simulés</th><th class="n">Appels au modèle</th><th class="n">Tokens lus</th><th class="n">Tokens écrits</th><th class="n">Lus par appel</th><th class="n">Écrits par appel</th></tr>
+  <tr><td>7. Une Forêt moins cruelle</td><td class="n">10</td><td class="n">4&nbsp;081</td><td class="n">27,6 M</td><td class="n">0,40 M</td><td class="n">6&nbsp;752</td><td class="n">99</td></tr>
+  <tr><td>8. L'île sans pêcheurs</td><td class="n">9</td><td class="n">2&nbsp;824</td><td class="n">18,2 M</td><td class="n">0,27 M</td><td class="n">6&nbsp;451</td><td class="n">95</td></tr>
+  <tr><td>9. Des prompts entiers</td><td class="n">10</td><td class="n">3&nbsp;349</td><td class="n">22,5 M</td><td class="n">0,33 M</td><td class="n">6&nbsp;717</td><td class="n">97</td></tr>
+</table>
+<ul>
+  <li><b>Appels par personnage et par jour.</b> Environ 100 tant qu'un personnage est en vie. Les personnages meurent en route, donc une vraie partie fait moins d'appels que le calcul «&nbsp;tout le monde en vie jusqu'au bout&nbsp;»&nbsp;: les trois parties ci-dessus ont fait 2&nbsp;800 à 4&nbsp;100 appels, contre 5&nbsp;000 pour cinq personnages sur dix jours complets. Le résultat est une borne haute.</li>
+  <li><b>Le schéma de réponse.</b> Le modèle local est contraint par un schéma qui ne coûte aucun token. Un modèle en ligne reçoit ce schéma écrit dans le prompt&nbsp;: environ 2&nbsp;800 tokens de plus par appel, mesurés sur une partie de test. C'est pourquoi le prompt en ligne est compté à environ 9&nbsp;500 tokens.</li>
+  <li><b>Le compte des tokens varie d'un modèle à l'autre.</b> Les mesures utilisent le découpage du modèle local sur du texte français. Un autre fournisseur peut compter 20 à 30&nbsp;% de tokens en plus ou en moins pour le même prompt.</li>
+</ul>
+<h2 id="limits">3. Ce que le calculateur ne sait pas</h2>
+<ul>
+  <li><b>Le cache.</b> Environ 40&nbsp;% d'un prompt est le texte fixe du personnage (règles, identité, livres lus), que les fournisseurs dotés d'un cache de prompt facturent au tarif réduit quand les appels sont rapprochés. La part de cache est à 0 par défaut, car elle n'a pas été mesurée sur une vraie partie en ligne&nbsp;; essayez 30 à 40&nbsp;% pour voir l'effet.</li>
+  <li><b>Les tokens de raisonnement.</b> Les modèles qui réfléchissent avant de répondre facturent leur raisonnement comme de l'écriture. La réponse fait environ 100 tokens&nbsp;; le raisonnement peut en faire plusieurs fois plus. Réglez le champ de raisonnement pour le voir.</li>
+  <li><b>Heures pleines et promotions.</b> Certains prix dépendent de l'heure ou sont promotionnels. Le tableau le dit dans la colonne des remarques.</li>
+  <li><b>Pas encore vérifié en jeu.</b> Le choix d'un modèle par personnage est récent&nbsp;: aucune partie complète n'a été jouée avec un modèle en ligne. Ce sont des estimations tirées de mesures locales, pas des factures.</li>
+</ul>
+<h2 id="mixed">4. Mélanger les modèles</h2>
+<p>Chaque personnage peut être joué par un modèle différent, ce qui permet de mettre le coût là où il est intéressant&nbsp;: quatre personnages sur le modèle local gratuit et un seul sur un modèle en ligne coûtent un cinquième des chiffres ci-dessus. Voir «&nbsp;one model per character&nbsp;» dans la <a href="../docs.html?p=getting-started#one-model-per-character">documentation (en anglais)</a>.</p>
+</main></div>
+<script src="../assets/costs.js"></script>
+</body>
+</html>
