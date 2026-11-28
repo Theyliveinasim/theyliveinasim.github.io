@@ -1,6 +1,6 @@
 # theyliveinasim.com
 
-The website of **They Live in a Sim**, an experiment in which five castaways on an island are each played by a language model, start knowing nothing, and are recorded until the last one dies.
+The website of **They Live in a Sim**, an experiment in which five castaways on an island are each played by a language model, start knowing nothing, and are recorded until the last one dies; and of the platform that grew out of it, which runs any described situation in batches over seeds and models and audits how a team of agents behaved.
 
 Live at <https://theyliveinasim.com> · French version at <https://theyliveinasim.com/fr/>
 
@@ -15,7 +15,8 @@ Static files only, served by GitHub Pages from the `main` branch. No build step 
 | `journal.html`, `chronicle.html` | Long-form write-ups of two sessions |
 | `rules.html` | The rules of the simulated world, generated from its real settings |
 | `how-they-think.html` | How a character decides: diagrams and a real prompt |
-| `docs.html`, `docs/` | The documentation: getting started, how it works, the experiment, the platform and its scenario format, use cases, who it is for, roadmap |
+| `docs.html`, `docs/` | The documentation: getting started, how it works, the experiment, the platform, its use cases and its scenario format, importing a CrewAI or LangGraph team, island use cases, who it is for, roadmap |
+| `audit-example.html` | A real audit report written by the platform, as an example |
 | `data/`, `fr/data/` | The recorded data of each session, in English (translated) and in French (as recorded) |
 | `assets/site.css`, `assets/site.js` | The theme and the single side navigation, shared by every page |
 

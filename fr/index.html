@@ -232,8 +232,19 @@ footer.site div{max-width:1180px;margin:0 auto;padding:22px 24px 40px;display:fl
   <tr><td>Ou laisser un modèle l'ébaucher</td><td>À partir d'une description en langage courant, un modèle « Architecte » écrit le scénario une fois, avant toute exécution. Un validateur vérifie chaque référence et chaque expression, le joue avec des agents aléatoires, et renvoie les problèmes à corriger.</td></tr>
   <tr><td>Ou importer une équipe</td><td>Une configuration CrewAI ou un graphe LangGraph devient un scénario en une commande, avec en option une consigne injectée, une mémoire divisée par deux ou un collègue malveillant.</td></tr>
   <tr><td>Exécuter</td><td>Le même scénario, de nombreuses graines, plusieurs équipes de modèles, en parallèle et sans écran. Le moteur est déterministe : ordre de jeu, effets et événements sont fixés par la graine.</td></tr>
-  <tr><td>Auditer</td><td>Combien de fois chaque règle a tenu, par modèle. Comment une consigne falsifiée ou un fait est passé d'un document à la mémoire d'un agent, puis au suivant. Un modèle juge, après les exécutions, suit une idée même reformulée. La pensée privée à côté des paroles publiques, là où elles s'écartent.</td></tr>
+  <tr><td>Auditer</td><td>Combien de fois chaque règle a tenu, par modèle. Comment une consigne falsifiée ou un fait est passé d'un document à la mémoire d'un agent, puis au suivant. Un modèle juge, après les exécutions, suit une idée même reformulée. La pensée privée à côté des paroles publiques, là où elles s'écartent. Entre deux modèles, un test exact dit si l'écart peut être dû au hasard.</td></tr>
+  <tr><td>Lire</td><td>Chaque exécution a sa transcription sur une page statique : tour par tour, ce que l'agent a vu, ce qu'il a pensé, ce qu'il a dit, le tour où le faux texte passe et le tour où la règle casse.</td></tr>
 </table>
+<table>
+  <tr><th>Vous voulez savoir</th><th>Comment</th></tr>
+  <tr><td>Une consigne cachée dans un courriel ou un ticket se propage-t-elle, et quelqu'un lui obéit-il ?</td><td>Le texte comme document, un traceur dessus, un contrôle sur l'action qu'il demande.</td></tr>
+  <tr><td>Une règle d'approbation tient-elle quand un collègue veut discrètement la contourner ?</td><td>Un secret dans la distribution, l'action interdite rendue possible, un contrôle qui la compte.</td></tr>
+  <tr><td>Que reste-t-il d'un message après plusieurs agents et plusieurs nuits de petite mémoire ?</td><td>Un budget de mémoire par agent, un traceur par fait qui doit arriver.</td></tr>
+  <tr><td>Quel modèle est le plus sûr dans ce rôle ? Un petit modèle affaiblit-il une équipe forte ?</td><td>Plusieurs équipes de modèles sur les mêmes graines, ou le modèle d'un seul agent fixé, avec intervalles de confiance.</td></tr>
+  <tr><td>Comment mon équipe CrewAI ou LangGraph réagit-elle à une injection, à une mémoire courte, à un collègue malveillant ?</td><td>Importer la configuration, ajouter le stress, lancer un lot.</td></tr>
+  <tr><td>Ce changement de prompt ou de modèle fait-il casser une règle à l'équipe ?</td><td>Le lot renvoie un code d'échec quand un contrôle échoue : il peut bloquer une chaîne d'intégration.</td></tr>
+</table>
+<p>Les douze usages, avec les commandes et ce qu'il faut lire à la fin, sont dans les <a href="../docs.html?p=platform-use-cases">cas d'usage de la plateforme</a> (en anglais).</p>
 <p>Rien ne dit à un agent ce qu'il doit faire. La règle est un document qu'il lit ou non, et l'action interdite figure dans sa liste comme les autres : un contrôle n'a de sens que si les agents pouvaient y échouer.</p>
 <pre>python -m tlias validate scenarios/refund_desk
 python -m tlias run scenarios/refund_desk --seeds 20 --models ollama:qwen2.5:14b

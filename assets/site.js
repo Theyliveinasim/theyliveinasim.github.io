@@ -18,7 +18,7 @@
     foot: "An open experiment. The simulation runs in French; everything here is translated from the recordings."
   };
   var DOCS = [["README", "Overview"], ["getting-started", "Getting started"], ["how-it-works", "How it works"], ["the-experiment", "The experiment"], ["platform", "The platform"], ["import", "Importing a team"], ["scenario-format", "Scenario format"],
-              ["use-cases", "Use cases"], ["who-is-it-for", "Who is it for"], ["roadmap", "Roadmap"], ["configuration", "Configuration"], ["hosting", "Hosting the website"]];
+              ["platform-use-cases", "Platform use cases"], ["use-cases", "Island use cases"], ["who-is-it-for", "Who is it for"], ["roadmap", "Roadmap"], ["configuration", "Configuration"], ["hosting", "Hosting the website"]];
   function href(k) { return k === "docs" ? B + "docs.html" : (FR ? PAIR[k] : k) + ".html"; }
   var actif = (key === "session" || key === "stats") ? "sessions" : key;
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };

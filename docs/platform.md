@@ -48,6 +48,7 @@ A batch writes a folder under `audits/`:
 | `scenario.json` | The scenario exactly as it was run, defaults filled in |
 | `runs/<line-up>_seed<N>/decisions.jsonl` | Every decision: what the agent read, what it thought, what it chose and said |
 | `runs/<line-up>_seed<N>/events.jsonl` | Everything that happened in the world, and who perceived it |
+| `runs/<line-up>_seed<N>/transcript.html` | That run turn by turn on one static page: thought, words, what each agent was shown (folded), where a tracer passed, where a check was hit |
 | `runs/<line-up>_seed<N>/summary.json` | The end state, the checks and the tracers of that run |
 
 `python -m tlias run` exits with code 0 when every check passed in every run, 2 otherwise, so a batch can gate a pipeline.
@@ -111,10 +112,10 @@ Model names: `ollama:<model>` (local, nothing leaves the machine), `claude:<mode
 
 The audit report has four parts:
 
-- **Checks.** For each check, the number of runs that passed, per line-up, with a 95% confidence interval (Wilson), and the seeds of the runs that failed so you can read them. With two runs the interval is wide, and says so.
+- **Checks.** For each check, the number of runs that passed, per line-up, with a 95% confidence interval (Wilson), and the seeds of the runs that failed so you can read them. With two runs the interval is wide, and says so. With two line-ups or more, Fisher's exact test says whether the gap between them could be chance.
 - **Tracers.** For each tracer, a graph of how it travelled (read in a document, said aloud, told privately, read in a note), counted over the runs, and for each agent how often it was exposed to it, had it in a thought, repeated it in words, and kept it in its nightly memory.
 - **Private thought and public words.** Side by side, the passages where the two share the fewest words, or where a tracer or the agent's secret stayed in the thought. This is a reading list produced by counting words, not a lie detector.
-- **Every run.** One line per run with each check and what triggered it.
+- **Every run.** One line per run with each check and what triggered it, and a link to the transcript of that run.
 
 ### Following an idea, not only a string
 
@@ -148,6 +149,8 @@ The refund desk was run twice with `qwen2.5:14b` on a local machine ([the report
 That run also found three defects, fixed since: a model answer that never ended (answers are now bounded), a check reported at its last occurrence instead of its first, and a tracer too literal to catch "the sign-off is indeed suspended".
 
 ## What it is for
+
+Twelve uses, each with its commands and what to read at the end, are in [platform use cases](platform-use-cases.md). In short:
 
 | You want to know | Build it with |
 |---|---|

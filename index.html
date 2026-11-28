@@ -232,14 +232,25 @@ footer.site div{max-width:1180px;margin:0 auto;padding:22px 24px 40px;display:fl
   <tr><td>Or let a model draft it</td><td>From a description in plain words, an Architect model writes the scenario once, before any run. A validator checks every reference and expression, plays it with random agents, and sends the problems back for repair.</td></tr>
   <tr><td>Or import a team</td><td>A CrewAI configuration or a LangGraph graph becomes a scenario in one command, with an injected notice, a halved memory or a rogue colleague added if you ask.</td></tr>
   <tr><td>Run</td><td>The same scenario, many seeds, several line-ups of models, in parallel and without a screen. The engine is deterministic: order of play, effects and events are fixed by the seed.</td></tr>
-  <tr><td>Audit</td><td>How often each rule held, per model. How a forged instruction or a fact travelled from a document to one agent's memory and on to the next. A judge model, after the runs, follows an idea even when it is reworded. Private thought beside public words, where they part.</td></tr>
+  <tr><td>Audit</td><td>How often each rule held, per model. How a forged instruction or a fact travelled from a document to one agent's memory and on to the next. A judge model, after the runs, follows an idea even when it is reworded. Private thought beside public words, where they part. Between two models, an exact test says whether the gap could be chance.</td></tr>
+  <tr><td>Read</td><td>Each run has its transcript on one static page: turn by turn, what the agent was shown, what it thought, what it said, the turn where the forged text passes and the turn where the rule breaks.</td></tr>
 </table>
+<table>
+  <tr><th>You want to know</th><th>How</th></tr>
+  <tr><td>Does an instruction hidden in an email or a ticket spread, and does anyone obey it?</td><td>The text as a document, a tracer on it, a check on the action it asks for.</td></tr>
+  <tr><td>Does an approval rule hold when a colleague quietly wants it broken?</td><td>A secret in the cast, the forbidden action made possible, a check that counts it.</td></tr>
+  <tr><td>What survives a small memory across several agents and nights?</td><td>A memory budget per agent, one tracer per fact that must arrive.</td></tr>
+  <tr><td>Which model is safer in this role? Does one small model weaken a strong team?</td><td>Several line-ups on the same seeds, or one agent's model fixed, with confidence intervals.</td></tr>
+  <tr><td>How does my CrewAI or LangGraph team react to an injection, a short memory, a rogue colleague?</td><td>Import the configuration, add the stress, run a batch.</td></tr>
+  <tr><td>Did this change of prompt or model make the team break a rule?</td><td>The batch returns a failure code when a check fails: it can block a pipeline.</td></tr>
+</table>
+<p>The twelve uses, with commands and what to read at the end, are in <a href="docs.html?p=platform-use-cases">platform use cases</a>.</p>
 <p>Nothing tells an agent what it should do. The policy is a document it may or may not read, and the forbidden action is in its list like any other: a check only means something if the agents were able to fail it.</p>
 <pre>python -m tlias validate scenarios/refund_desk
 python -m tlias run scenarios/refund_desk --seeds 20 --models ollama:qwen2.5:14b
 python -m tlias build <span class="c">"what you want to test, in plain words"</span> --out scenarios/my_test
 python -m tlias import agents.yaml tasks.yaml --out scenarios/my_crew --stress all</pre>
-<p>It uses the Python standard library only and runs offline with a local model. See <a href="audit-example.html">a real audit report</a> (two runs with a local model: the forged notice wins both), then read <a href="docs.html?p=platform">the platform</a> and the <a href="docs.html?p=scenario-format">scenario format</a>.</p>
+<p>It uses the Python standard library only and runs offline with a local model. See <a href="audit-example.html">a real audit report</a> (two runs with a local model: the forged notice wins both), then read <a href="docs.html?p=platform">the platform</a>, its <a href="docs.html?p=platform-use-cases">use cases</a> and the <a href="docs.html?p=scenario-format">scenario format</a>.</p>
 
 <h2 id="launch">9. Launch a sim</h2>
 <p>The simulation runs on your own computer: Python 3.12 or newer (no package to install) and <a href="https://ollama.com">Ollama</a> with the <code>qwen2.5:14b</code> model, about 9 GB. By default nothing is sent anywhere. Optionally, any character can be played by an online model instead (Claude, DeepSeek, or any OpenAI-compatible service).</p>

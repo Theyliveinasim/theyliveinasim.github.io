@@ -1,8 +1,8 @@
-# Use cases
+# Island use cases
 
 This page lists fifteen things the project can be used for, and for each use: who it is for, the question it answers, exactly how to do it, and what a result looks like. Examples come from the nine recorded sessions described in [the experiment](the-experiment.md). The last part of the page is the reference for the files a game leaves in `runs/`.
 
-> **Looking for policy tests, prompt-injection tests, memory budgets or model benchmarks on a team of agents?** Those are what [the platform](platform.md) is built for: a scenario file, a batch over seeds and models, and an audit with pass rates and propagation graphs. This page is about the island.
+> **Looking for policy tests, prompt-injection tests, memory budgets or model benchmarks on a team of agents?** Those are what [the platform](platform.md) is built for: a scenario file, a batch over seeds and models, and an audit with pass rates and propagation graphs. They have their own page: [platform use cases](platform-use-cases.md). This page is about the island.
 
 ## What the evidence is, and is not
 
