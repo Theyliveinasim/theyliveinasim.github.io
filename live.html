@@ -663,7 +663,7 @@ function onMessage(m){switch(m.k){
   case "pense":onThink(m.ids||[]);break;
   case "conseil":$("#phase").textContent=m.phase==="debut"?"Conseil":phase(hr(simT));if(m.phase==="debut"&&byId[m.votants[0]])view==="suivre"&&select(byId[m.votants[0]]);break;case "fx":onFx(m);break;case "nuit":onNight(m);break;
   case "fin":finished=true;thinking.clear();$("#night").classList.remove("on");$("#reflexion").textContent="Partie terminée : plus personne n'est en vie. Le récit est dans le dossier runs/ (recit.md).";break}}
-const LIVE_FR=false,LIVE_EMBED=new URLSearchParams(location.search).has('embed');
+const LIVE_FR=false,LIVE_EMBED=new URLSearchParams(location.search).has('embed'),LIVE_RELAY="https://live.theyliveinasim.com";
 /* The Live page of the website: plays the film of a session, segment by segment.
    The computer that runs the session pushes a segment every few minutes to the "live" branch of the website repository;
    this page fetches it and replays it at the pace it happened, with the same drawing as the local island page.
@@ -671,9 +671,9 @@ const LIVE_FR=false,LIVE_EMBED=new URLSearchParams(location.search).has('embed')
 const SRC_SITE="https://api.github.com/repos/Theyliveinasim/theyliveinasim.github.io/contents/live/current.json?ref=live";
 /* another source is accepted only when the page itself is opened from this computer, for testing */
 const SRC=(["127.0.0.1","localhost"].includes(location.hostname)&&new URLSearchParams(location.search).get("src"))||SRC_SITE;
-const LIVE_T=LIVE_FR?{wait:"en attente des prochaines nouvelles de l'île…",live:"en direct, avec quelques minutes de retard",over:"partie terminée : rediffusion du dernier segment",none:"Aucune partie n'est diffusée en ce moment.",
+const LIVE_T=LIVE_FR?{wait:"en attente des prochaines nouvelles de l'île…",live:"en direct, avec quelques minutes de retard",over:"partie terminée : rediffusion du dernier segment",live2:"en direct",over2:"partie terminée",none:"Aucune partie n'est diffusée en ce moment.",
   none2:"Une partie apparaît ici quand elle est lancée avec l'option « publier en direct ».",err:"La diffusion est momentanément injoignable ; nouvel essai dans une minute."}
- :{wait:"waiting for the next news from the island…",live:"live, a few minutes behind",over:"session over: replaying its last segment",none:"No session is being broadcast right now.",
+ :{wait:"waiting for the next news from the island…",live:"live, a few minutes behind",over:"session over: replaying its last segment",live2:"live",over2:"session over",none:"No session is being broadcast right now.",
   none2:"A session appears here when it is started with the “publish live” option.",err:"The broadcast cannot be reached for the moment; trying again in a minute."};
 let segId=null,segSeq=-1;
 const dormir=ms=>new Promise(r=>setTimeout(r,ms));
@@ -726,12 +726,41 @@ async function jouer(seg){
   for(const m of M){const ms=m.ms_reel||avant;if(ms-avant>8000)decal+=ms-avant-8000;avant=ms;   /* jamais plus de huit secondes de silence */
     const attente=(ms-t0-decal)-(performance.now()-debut);if(attente>15)await dormir(attente);
     try{onMessage(m)}catch(err){console.error(err)}}}
-async function connect(){
+let connect=async function(){
   for(;;){let seg=null;
     try{seg=await chercher()}catch(err){etatLive(LIVE_T.err,"ko");await dormir(60000);continue}
     if(!seg){$("#aide").classList.add("on");etatLive(LIVE_T.none,"ko");await dormir(60000);continue}
     if(seg.id!==segId||seg.seq!==segSeq){segSeq=seg.seq;await jouer(seg);if(!seg.fini)etatLive(LIVE_T.wait,"ok")}
-    await dormir(seg.fini?300000:45000)}}
+    await dormir(seg.fini?300000:45000)}};
+/* ---- streaming mode: a relay pushes the stream over a WebSocket, a few seconds behind the island ---- */
+const file=[];let pompe=false;
+async function pomper(){if(pompe)return;pompe=true;let avant=null;
+  while(file.length){const m=file.shift();
+    if(avant!==null&&m.ms_reel&&file.length<300){const d=Math.min(3000,Math.max(0,m.ms_reel-avant));if(d>15)await dormir(d)}   /* the pace of the island, unless we are falling behind */
+    avant=m.ms_reel||avant;try{onMessage(m)}catch(err){console.error(err)}}
+  pompe=false}
+function recevoirEtat(d){
+  if(d.init){segId=(d.meta||{}).id||segId;onMessage(Object.assign({},d.init,{mode:"direct"}))}
+  onMessage(Object.assign({k:"tick",t:0,horo:"",ms:650,pause:false,vitesse:1},d.tick||{},{npcs:d.npcs||[],monde:d.monde||undefined}));
+  (d.recents||[]).slice(-60).forEach(e=>{try{addEvent(e)}catch(err){}});
+  if(d.insight)try{majAnalyse(d.insight)}catch(err){console.error(err)}
+  $("#aide").classList.remove("on");
+  etatLive(((d.meta||{}).fini?LIVE_T.over2:LIVE_T.live2)+" · "+((d.meta||{}).modele||""),(d.meta||{}).fini?"rejeu":"ok")}
+async function connectRelay(){let delai=3000;
+  for(;;){let liste=[];
+    try{liste=await (await fetch(LIVE_RELAY+"/live")).json()}catch(err){etatLive(LIVE_T.err,"ko");await dormir(30000);continue}
+    const voulu=new URLSearchParams(location.search).get("d"),s=liste.find(x=>x.id===voulu)||liste.find(x=>!x.fini)||liste[0];
+    if(!s){$("#aide").classList.add("on");etatLive(LIVE_T.none,"ko");await dormir(30000);continue}
+    await new Promise(fin=>{const ws=new WebSocket(LIVE_RELAY.replace(/^http/,"ws")+"/watch/"+encodeURIComponent(s.id));
+      ws.onopen=()=>{delai=3000};
+      ws.onmessage=e=>{let d;try{d=JSON.parse(e.data)}catch(err){return}
+        if(d.k==="etat"){file.length=0;recevoirEtat(d)}
+        else if(d.k==="lot"){for(const m of d.m||[])file.push(m);pomper()}
+        else if(d.k==="insight")try{majAnalyse(d.insight)}catch(err){console.error(err)}};
+      ws.onclose=fin;ws.onerror=()=>{try{ws.close()}catch(err){}}});
+    etatLive(LIVE_T.wait,"ko");await dormir(delai);delai=Math.min(30000,delai*1.6)}}
+const connectSegments=connect;
+if(LIVE_RELAY)connect=connectRelay;
 if(LIVE_EMBED){document.body.classList.add("embed");document.addEventListener("click",()=>{window.top.location.href=LIVE_FR?"direct.html":"live.html"})}
 
 let JETON=null;   /* no command channel on the website */
