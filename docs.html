@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Documentation — They Live in a Sim</title>
-<meta name="description" content="Documentation of They Live in a Sim: getting started, how it works, the experiment, configuration, use cases, hosting.">
+<meta name="description" content="Documentation of They Live in a Sim: the platform (guide, use cases, scenario format, importing a team), the island (running it, how it works, configuration), method and roadmap.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,700;1,400&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -52,7 +52,7 @@ blockquote{margin:16px 0;padding:4px 0 4px 16px;border-left:3px solid var(--line
 <script src="vendor/marked.min.js"></script>
 <script src="vendor/mermaid.min.js"></script>
 <script>
-const PAGES=["README","getting-started","how-it-works","the-experiment","platform","import","scenario-format","platform-use-cases","use-cases","who-is-it-for","roadmap","configuration","hosting"];
+const PAGES=["README","getting-started","how-it-works","the-experiment","platform","import","scenario-format","platform-use-cases","use-cases","who-is-it-for","roadmap","configuration"];
 const GH="https://github.com/Theyliveinasim";
 let p=new URLSearchParams(location.search).get("p")||"README";if(!PAGES.includes(p))p="README";
 fetch("docs/"+p+".md").then(r=>{if(!r.ok)throw new Error(r.status);return r.text()}).then(md=>{

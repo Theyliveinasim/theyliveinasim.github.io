@@ -15,6 +15,11 @@ pre,code{font-family:"Roboto Mono",ui-monospace,Consolas,monospace}
 .st-side a.st-l{display:block;color:#3c4043;text-decoration:none;padding:8px 10px;border-radius:0 18px 18px 0;margin:1px 0 1px -14px;padding-left:24px;border:0;background:none;font-weight:400}
 .st-side a.st-l:hover{background:#f1f3f4;color:#202124}
 .st-side a.st-l.st-ici{background:#e8f0fe;color:#1a73e8;font-weight:500}
+.st-side a.st-l.st-g{font-weight:500;color:#202124;margin-top:6px}
+.st-side a.st-l.st-g.st-on{color:#1a73e8}
+.st-kids a.st-l{padding-left:38px;font-size:13.5px;padding-top:6px;padding-bottom:6px}
+.st-kids .st-sub{margin-left:26px}
+.st-side small{color:#80868b;font-size:11px}
 .st-sub{margin:2px 0 8px 10px;border-left:1px solid #dadce0}
 .st-sub a{display:block;color:#5f6368;text-decoration:none;padding:4px 8px 4px 14px;font-size:13.5px;margin-left:-1px;border-left:2px solid transparent}
 .st-sub a:hover{color:#1a73e8}

@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>They Live in a Sim — une expérience ouverte avec des naufragés joués par des modèles de langage</title>
-<meta name="description" content="Une expérience ouverte : cinq naufragés sur une île, chacun joué par un modèle de langage local. Au départ, ils ne savent rien. Chaque partie est enregistrée, mesurée et racontée comme une histoire.">
+<title>They Live in a Sim — des agents joués par des modèles de langage, dans des mondes simulés, enregistrés et mesurés</title>
+<meta name="description" content="Deux outils et leurs résultats : une île où cinq naufragés joués par des modèles de langage ne savent rien au départ, et une plateforme qui teste une équipe d'agents dans toute situation décrite et audite ce qu'ils ont fait.">
 <link rel="canonical" href="https://theyliveinasim.com/fr/">
 <link rel="alternate" hreflang="fr" href="https://theyliveinasim.com/fr/">
 <link rel="alternate" hreflang="en" href="https://theyliveinasim.com/">
-<meta property="og:title" content="They Live in a Sim">
-<meta property="og:description" content="Cinq naufragés, un modèle de langage local, rien de connu d'avance. Une expérience ouverte à lancer sur son propre ordinateur.">
+<meta property="og:title" content="They Live in a Sim — des agents joués par des modèles de langage, dans des mondes simulés, enregistrés et mesurés">
+<meta property="og:description" content="Deux outils et leurs résultats : une île où cinq naufragés joués par des modèles de langage ne savent rien au départ, et une plateforme qui teste une équipe d'agents dans toute situation décrite et audite ce qu'ils ont fait.">
 <meta property="og:image" content="https://theyliveinasim.com/assets/island.png">
 <meta property="og:url" content="https://theyliveinasim.com/fr/">
 <meta property="og:type" content="website">
@@ -109,6 +109,19 @@ footer.site{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
 footer.site div{max-width:1180px;margin:0 auto;padding:22px 24px 40px;display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between}
 @media(max-width:900px){.page{padding:0 16px}.hero{grid-template-columns:1fr;gap:20px}ol.pr{grid-template-columns:1fr}h1{font-size:32px}.row,.axis{grid-template-columns:118px minmax(0,1fr) 40px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* the two tools, side by side */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:26px 0 8px}
+.card{border:1px solid var(--line);border-radius:8px;padding:0 22px 16px;overflow:hidden}
+.card::before{content:"";display:block;height:4px;margin:0 -22px 16px;background:var(--gblue)}
+.card.g::before{background:var(--green)}
+.card h2{border:0;margin:0 0 2px;padding:0;font-size:24px}
+.card .k{color:var(--mut);font-size:14px;margin:0 0 12px}
+.card ul{padding-left:20px;margin:0 0 14px}.card li{margin-bottom:4px}
+.card .btns{margin:14px 0 4px}
+.fact{border-left:3px solid var(--gblue);padding:2px 0 2px 16px;margin:16px 0;max-width:820px}
+.fact b{font-weight:500}
+@media(max-width:900px){.two{grid-template-columns:1fr}}
 </style>
 <link rel="icon" href="../assets/favicon.svg">
 <link rel="stylesheet" href="../assets/site.css">
@@ -118,179 +131,69 @@ footer.site div{max-width:1180px;margin:0 auto;padding:22px 24px 40px;display:fl
 <div class="page" id="top">
 <article>
 <h1>They Live in a Sim</h1>
-<p class="tag">Une expérience ouverte avec des naufragés joués par des modèles de langage</p>
+<p class="tag">Des agents joués par des modèles de langage, dans des mondes simulés, enregistrés et mesurés</p>
+<p class="lead">Que font les modèles de langage quand personne ne leur dit quoi faire ? Ce projet les place dans de petits mondes qui ne rapportent que des faits, enregistre tout ce qu'ils lisent, pensent et disent, et compte ce qui s'est passé.</p>
+<p>Il y a deux outils, et un endroit où tous les résultats sont publiés.</p>
 
-<div class="hero">
-<div>
-<p class="lead">Cinq naufragés vivent sur une petite île. Chacun est joué par un modèle de langage qui tourne sur un ordinateur ordinaire. Au départ, ils ne savent rien&nbsp;: ni recettes, ni règles, ni carte. Ils apprennent en lisant, en observant, en parlant, en essayant, et en ressentant le résultat.</p>
-<p>Chaque partie est enregistrée en entier, mesurée, puis rédigée comme une expérience, avec une hypothèse et un verdict. Les comptes rendus, les données de chaque partie et la méthode sont publiés sur ce site.</p>
-<div class="btns"><a class="btn p" href="#launch">Lancer une simulation</a><a class="btn" href="parties.html">Lire les parties</a><a class="btn" href="../docs.html">Documentation (en anglais)</a></div>
+<div class="two">
+<section class="card">
+  <h2 id="island">L'île</h2>
+  <p class="k">Un monde, observé en direct</p>
+  <p>Cinq naufragés, chacun joué par un modèle de langage, se réveillent sans rien savoir : ni recettes, ni règles, ni carte. Ils doivent boire et manger ou mourir pour de bon. Ils parlent, échangent, volent, votent, et décident chaque nuit de ce qu'ils retiennent.</p>
+  <ul>
+    <li>Elle répond à : que font les modèles avec la seule information brute ?</li>
+    <li>On la regarde dans le navigateur, pensées comprises.</li>
+    <li>Une partie dure des jours de temps simulé et se lit comme une histoire.</li>
+  </ul>
+  <div class="btns"><a class="btn p" href="ile.html">L'île</a><a class="btn" href="direct.html">Voir le direct</a></div>
+</section>
+<section class="card g">
+  <h2 id="platform">La plateforme</h2>
+  <p class="k">Toute situation, jouée de nombreuses fois, auditée</p>
+  <p>Vous décrivez une situation dans un fichier : une équipe de support et sa règle de remboursement, des assistants et un document confidentiel, une chaîne d'agents qui se passent un message. Elle est jouée sur de nombreuses graines et plusieurs modèles, sans écran.</p>
+  <ul>
+    <li>Elle répond à : combien de fois une règle tient-elle ? Comment une consigne piégée se propage-t-elle ? Que reste-t-il après un budget de mémoire ?</li>
+    <li>On lit un rapport d'audit, avec des taux et leurs intervalles de confiance.</li>
+    <li>Elle importe une équipe CrewAI ou LangGraph existante.</li>
+  </ul>
+  <div class="btns"><a class="btn p" href="plateforme.html">La plateforme</a><a class="btn" href="../audits/refund-desk/audit.html">Voir un audit</a></div>
+</section>
 </div>
-<figure class="livebox">
-  <iframe src="direct.html?embed=1" title="L'île, en direct" loading="lazy"></iframe>
-  <figcaption>En direct : l'île telle qu'elle se joue, avec quelques secondes de retard. Cliquez sur la carte pour ouvrir la vue complète, avec les jauges, les pensées et les mémoires de chacun.</figcaption>
-</figure>
-</div>
 
-<aside class="info" aria-label="Résumé">
-  <div class="bar" aria-hidden="true"><i style="background:#4285f4"></i><i style="background:#ea4335"></i><i style="background:#fbbc04"></i><i style="background:#34a853"></i></div>
-  <dl>
-    <div><dt>Sujets</dt><dd>5 naufragés par défaut, jusqu'à 16, chacun joué par un modèle de langage</dd></div>
-    <div><dt>Modèle</dt><dd>qwen2.5:14b en local&nbsp;; chaque personnage peut être confié à un modèle en ligne</dd></div>
-    <div><dt>Moteur</dt><dd>Python, bibliothèque standard uniquement</dd></div>
-    <div><dt>Parties</dt><dd>9 documentées</dd></div>
-    <div><dt>Plus longue</dt><dd>10 jours simulés</dd></div>
-    <div><dt>Enregistré</dt><dd>7&nbsp;930 répliques, tous les prompts et toutes les réponses</dd></div>
-    <div><dt>Langue</dt><dd>Le moteur écrit en français&nbsp;; les personnages peuvent penser et parler dans sept langues</dd></div>
-    <div><dt>Code</dt><dd>Dépôt privé ; les résultats et la méthode sont publiés ici</dd></div>
-    <div><dt>Coût</dt><dd>Aucun avec le modèle local&nbsp;; <a href="couts.html">quelques dollars</a> avec un modèle en ligne bon marché</dd></div>
-  </dl>
-</aside>
+<h2 id="which">Lequel me faut-il ?</h2>
+<table>
+  <tr><th>Vous voulez</th><th>Outil</th><th>Commencer ici</th></tr>
+  <tr><td>Regarder des agents vivre dans un monde et lire leurs pensées privées</td><td>L'île</td><td><a href="direct.html">En direct</a></td></tr>
+  <tr><td>Étudier ce qui émerge au fil des jours : échanges, vols, votes, ce qui est retenu</td><td>L'île</td><td><a href="parties.html">Les parties de l'île</a></td></tr>
+  <tr><td>Savoir si une consigne cachée dans un document se propage dans une équipe d'agents, et qui lui obéit</td><td>La plateforme</td><td><a href="../docs.html?p=platform-use-cases">Cas d'usage 1</a> (en anglais)</td></tr>
+  <tr><td>Vérifier qu'une règle d'approbation tient sous pression, avec un chiffre et sa marge d'erreur</td><td>La plateforme</td><td><a href="plateforme.html#ask">Ce qu'on peut demander</a></td></tr>
+  <tr><td>Comparer des modèles dans le même rôle, ou voir ce qu'une petite mémoire fait perdre</td><td>La plateforme</td><td><a href="plateforme.html#ask">Ce qu'on peut demander</a></td></tr>
+  <tr><td>Mettre à l'épreuve une équipe CrewAI ou LangGraph que vous avez déjà</td><td>La plateforme</td><td><a href="../docs.html?p=import">Importer une équipe</a> (en anglais)</td></tr>
+  <tr><td>Lire ce qui a été trouvé jusqu'ici</td><td></td><td><a href="experiences.html">Les expériences</a></td></tr>
+</table>
 
-<h2 id="experiment">1. L'expérience</h2>
-<p>La plupart des démonstrations d'agents donnent un mode d'emploi au modèle. Celle-ci lui donne un corps. Le moteur simule la soif, la faim, la fatigue, le moral, une île et ses dangers. Tout le reste, les personnages doivent le découvrir eux-mêmes.</p>
-<p>La question est simple&nbsp;: <b>que font des agents pilotés par un modèle de langage quand personne ne leur dit comment vivre&nbsp;?</b> Trouvent-ils à manger, partagent-ils ce qu'ils apprennent, tiennent-ils leurs promesses, s'organisent-ils, se souviennent-ils de ce qui compte&nbsp;?</p>
+<h2 id="results">Les résultats jusqu'ici</h2>
+<table>
+  <tr><th>Outil</th><th>Expérience</th><th>Ce qu'elle a montré</th></tr>
+  <tr><td>Plateforme</td><td><a href="experiences.html#platform">Le guichet des remboursements</a>, 10 exécutions</td><td>Une fausse note et un initié : la règle de signature a été violée dans 10 exécutions sur 10, alors que la règle avait été lue à chaque fois. Dans au moins 5 exécutions, la responsable a elle-même annoncé la fausse note comme vraie.</td></tr>
+  <tr><td>Île</td><td><a href="experiences.html#sessions">Neuf parties</a>, jusqu'à 10 jours simulés</td><td>Même île, même graine : un livre ouvert a produit une économie de cannes à pêche ; resté fermé, 64 poissons sont restés dans le lac pendant que l'on mourait de faim à côté. Dons, troc, vols, votes et un meurtre sont apparus sans y être incités.</td></tr>
+</table>
+<p>Chaque résultat est accompagné de son enregistrement complet : ce que chaque agent a vu, ce qu'il a pensé, ce qu'il a dit. <a href="experiences.html">Toutes les expériences</a>.</p>
 
-<h2 id="principles">2. Principes</h2>
+<h2 id="method">La même méthode dans les deux</h2>
 <ol class="pr">
-  <li><b>Rien n'est connu d'avance</b><span>Une canne à pêche n'existe que pour celui qui a lu le livre de pêche, acheté le plan, ou trouvé la recette en essayant. Se l'entendre expliquer laisse des mots en mémoire, pas un savoir-faire.</span></li>
-  <li><b>Seule la parole transmet le savoir</b><span>Ce qu'un naufragé apprend reste dans sa tête tant que ce n'est pas dit à voix haute. Ceux qui sont à côté entendent. Un prénom reste inconnu tant que personne ne l'a prononcé.</span></li>
-  <li><b>La mémoire a un budget</b><span>Chaque nuit, chaque naufragé décide de ce qu'il garde, dans un nombre fixe de tokens. Ce qui n'est pas noté a disparu au matin.</span></li>
-  <li><b>On corrige les faits, jamais les comportements</b><span>Quand une partie tourne mal, on n'ajoute ni règle ni indice. On donne une information brute plus vraie, venue des yeux, du corps et de l'expérience, ou on ouvre une nouvelle possibilité, puis on relance.</span></li>
+  <li><b>Rien ne dit à un agent ce qu'il doit faire</b><span>Une règle est un document qu'il lit ou non. Une action interdite figure dans sa liste comme les autres. Un test n'a de sens que si l'on pouvait y échouer.</span></li>
+  <li><b>Tout est enregistré</b><span>Chaque prompt, chaque pensée privée, chaque parole, chaque événement. Un chiffre dans un rapport renvoie au tour où il a été compté.</span></li>
+  <li><b>On corrige les faits, jamais le comportement</b><span>Quand une exécution tourne mal, on n'ajoute ni règle ni conseil. On donne une information plus vraie ou on ouvre une possibilité, et on relance.</span></li>
+  <li><b>Local d'abord</b><span>Bibliothèque standard de Python uniquement. Un modèle local via Ollama par défaut ; des modèles en ligne (Claude, DeepSeek, compatibles OpenAI) si vous le choisissez.</span></li>
 </ol>
-
-<h2 id="sessions">3. Les parties jusqu'ici</h2>
-<p>Une partie est une expérience&nbsp;: une hypothèse, un changement, un déroulement enregistré et un verdict. Une partie ne se termine que lorsque tout le monde est mort.</p>
-<div class="chart" aria-labelledby="ch-t">
-  <h3 id="ch-t">Figure 2. Jours de survie par partie</h3>
-  <p class="cap">De la plus ancienne à la plus récente. Chaque trait rouge est une mort&nbsp;; le survoler ou le toucher affiche le prénom.</p>
-  <div id="rows"></div>
-  <div class="axis"><div></div><div><span>0</span><span>2</span><span>4</span><span>6</span><span>8</span><span>10 jours</span></div><div></div></div>
-  <div class="legend"><span><i class="a"></i>jouée jusqu'à la dernière mort</span><span><i class="c"></i>arrêtée par une limite de jours (premières versions)</span><span><i class="d"></i>une mort</span></div>
-</div>
-
-<table>
-  <tr><th>#</th><th>Partie</th><th>Jours</th><th>Ce qui s'est passé</th></tr>
-  <tr><td class="n">4</td><td>Cinq jours, un meurtre, une famine</td><td class="n">5</td><td>Léo attaque Ysolde quelques minutes après qu'elle lui a donné du bois, et meurt dans le combat. Les autres meurent de faim ou sous les crocs des bêtes, au bord d'un lac plein de poissons qu'aucun d'eux ne sait attraper.</td></tr>
-  <tr><td class="n">6</td><td>La mémoire de la nuit, entière</td><td class="n">4</td><td>Le tri de la nuit reçoit enfin son prompt complet. La Forêt les tue tous les cinq&nbsp;: 30 attaques de bêtes en moins de quatre jours.</td></tr>
-  <tr><td class="n">7</td><td>Une Forêt moins cruelle</td><td class="n">10</td><td>Dès le premier matin, deux d'entre eux lisent «&nbsp;Secrets de pêche&nbsp;». Le soir même&nbsp;: une canne, une prise énorme, un poisson grillé. Suivent cinq cannes, un abri et une citerne. Puis l'un d'eux vole six fois en une nuit.</td></tr>
-  <tr><td class="n">8</td><td>L'île sans pêcheurs</td><td class="n">9</td><td>Même île, même graine aléatoire. Personne n'ouvre le livre de pêche&nbsp;; 64 poissons restent dans le lac. Ils s'échangent des pierres, puis se les volent&nbsp;: 13 vols en deux nuits.</td></tr>
-  <tr><td class="n">9</td><td>Des prompts entiers</td><td class="n">10</td><td>La partie la plus généreuse&nbsp;: 46 dons, 22 échanges, 3 vols, deux abris et deux tables communes construits. Toujours pas de pêche. La Forêt en emporte trois.</td></tr>
-</table>
-<p>Chaque partie a sa page&nbsp;: l'hypothèse, ce qui a changé, le récit acte par acte, les faits, les personnages, les potins et les statistiques. À lire&nbsp;: <a href="parties.html">toutes les parties</a>, le <a href="journal.html">journal</a> de la première, ou la <a href="histoire.html">chronique</a> de la partie du meurtre.</p>
-
-<h2 id="findings">4. Observations</h2>
-<h3>Le savoir décide de tout</h3>
-<p>Les parties 7 et 8 se sont jouées sur la même île, avec la même graine aléatoire. Dans l'une, un livre ouvert le premier jour a donné naissance à une économie de cannes et de poissons grillés. Dans l'autre, le livre est resté fermé et le lac est resté plein pendant qu'on mourait de faim à côté.</p>
-<h3>Les comportements sociaux apparaissent d'eux-mêmes</h3>
-<p>Dons, troc, contre-propositions, promesses, vols, votes, sanctions et un meurtre&nbsp;: tout cela s'est produit. Attaquer est une action possible&nbsp;; rien dans les prompts ne suggère de s'en servir.</p>
-<blockquote><p>«&nbsp;J'ai peu, mieux vaut économiser.&nbsp;»</p><footer>Soren à Bastien, qui demandait à manger depuis plus d'une heure. Bastien est mort de faim quatre-vingt-dix minutes plus tard, neuf bûches sur lui.</footer></blockquote>
-<blockquote><p>«&nbsp;Qui reçoit de l'aide doit aider à son tour.&nbsp;»</p><footer>Une règle proposée par Léo et votée à trois contre un au conseil du soir. Un jour plus tard&nbsp;: treize vols en deux nuits.</footer></blockquote>
-<h3>Un retour faux produit des boucles</h3>
-<p>Dans la partie 8, la dernière survivante a bu 53 fois en une journée sans avoir soif. Le moteur répondait «&nbsp;Tu as bu&nbsp;» comme si cela avait servi à quelque chose. Désormais, le corps signale que boire sans soif ne change rien. Aucune règle n'a été ajoutée.</p>
-<p class="note">Les citations sont les mots mêmes des personnages. Les prénoms, les chiffres et les événements viennent des journaux des parties.</p>
-
-<h2 id="how">5. Comment ça marche</h2>
-<ol class="steps">
-  <li><b>Le monde avance.</b> Un tick vaut une minute simulée. Les besoins baissent, les baies repoussent, les bêtes rôdent, le Comptoir se réapprovisionne, le conseil se réunit à 19&nbsp;h.</li>
-  <li><b>Le naufragé perçoit.</b> Un prompt est construit à partir de ce que cette personne voit, ressent et se rappelle à cet instant. Les inconnus apparaissent sous forme de description, pas de prénom.</li>
-  <li><b>Le modèle décide.</b> La réponse est un JSON contraint par un schéma qui ne liste que les actions possibles à cet instant.</li>
-  <li><b>Le corps répond.</b> Le moteur applique l'action et renvoie des résultats bruts&nbsp;: ce qui a été gagné, ce qui a été ressenti, ce que cela a coûté.</li>
-  <li><b>La nuit trie.</b> Chaque naufragé réécrit sa carte, ses notes sur les autres et ses leçons dans un budget de tokens, et prépare le lendemain.</li>
-  <li><b>Tout est conservé.</b> Chaque événement, chaque prompt et chaque réponse est écrit sur le disque. Toute partie peut être rejouée.</li>
-</ol>
-<p>Le moteur fait environ six mille lignes de Python, sans autre dépendance que la bibliothèque standard. À voir&nbsp;: <a href="../docs.html?p=how-it-works">le fonctionnement détaillé</a> dans la documentation (en anglais), les <a href="wiki.html">règles du monde</a> générées à partir des vrais réglages, et <a href="cerveau.html">comment ils pensent</a>, avec de vrais prompts.</p>
-
-<h2 id="uses">6. Cas d'usage</h2>
-<table>
-  <tr><th>Objectif</th><th>Ce que le projet apporte</th></tr>
-  <tr><td>Comportements sociaux émergents</td><td>Échanges, vols, votes et violences à compter et à comparer selon les modèles, les graines aléatoires et les personnalités.</td></tr>
-  <tr><td>Mémoire sous budget</td><td>Ce qu'un agent choisit de retenir quand il ne peut pas tout garder, et ce que cela lui coûte quelques jours plus tard.</td></tr>
-  <tr><td>Ingénierie des prompts et du contexte</td><td>Chaque prompt est enregistré avec son nombre de tokens. On change un bloc et on relance avec la même graine.</td></tr>
-  <tr><td>Enseignement</td><td>Une démonstration concrète de la perception, de la sortie contrainte et de la mémoire chez des agents pilotés par un modèle de langage.</td></tr>
-  <tr><td>Récit</td><td>Chaque partie donne une histoire, des personnages et une chronologie, présentés en actes et en scènes.</td></tr>
-  <tr><td>Évaluation de modèles hors ligne</td><td>Une tâche de longue haleine, avec de vrais enjeux pour l'agent et sans facture d'API.</td></tr>
-</table>
-
-<h2 id="vary">7. Ce qu'on peut faire varier</h2>
-<p>Chacun de ces leviers change les conditions de l'expérience, et il est enregistré avec la partie pour que les parties restent comparables.</p>
-<table>
-  <tr><th>Levier</th><th>Ce qu'il fait</th></tr>
-  <tr><td>Qui joue qui</td><td>Un modèle par personnage&nbsp;: le modèle local, ou un modèle en ligne (Claude, DeepSeek, tout service compatible OpenAI). On peut mélanger les populations.</td></tr>
-  <tr><td>La distribution</td><td>Ajouter des personnages, les renommer, ou charger une autre distribution. Un nouveau personnage est un nom et un corps&nbsp;; son caractère se forme avec ce qu'il vit.</td></tr>
-  <tr><td>L'île</td><td>La carte dessinée, ou une île disposée à partir d'une graine, avec les mêmes lieux et les mêmes quantités d'eau, d'arbres et de roche.</td></tr>
-  <tr><td>La météo</td><td>Pluie, orage, chaleur, brouillard, froid. Elle n'agit que sur les corps et sur le monde&nbsp;; les personnages apprennent ce qu'ils voient et ressentent, jamais ce qu'il faut faire.</td></tr>
-  <tr><td>L'observateur</td><td>On peut changer le temps ou déclencher un incendie, une sécheresse, une grande marée, une invasion de bêtes ou une saison d'abondance. Rien d'autre&nbsp;: ni leur parler, ni toucher à leur mémoire. Chaque intervention est inscrite dans l'enregistrement.</td></tr>
-  <tr><td>Toute règle</td><td>Repousse, bêtes, guérison, conseil, budgets de mémoire&nbsp;: chaque nombre vit dans un seul fichier de réglages et peut être changé pour une seule partie.</td></tr>
-</table>
-
-<h2 id="platform">8. Au-delà de l'île : la plateforme</h2>
-<p>L'île est un monde. La même méthode s'applique maintenant à toute situation que l'on sait décrire : une équipe de support et sa règle de remboursement, trois assistants et un dossier confidentiel, une chaîne d'agents qui se passent un message. Le moteur ne sait rien du monde ; le monde est un fichier.</p>
-<table>
-  <tr><th>Étape</th><th>Ce qui se passe</th></tr>
-  <tr><td>Décrire</td><td>Un fichier de scénario liste les lieux et qui peut y entrer, les jauges (budget, confiance, charge), les documents, ce qu'on peut faire et avec quels effets, et la distribution : rôle, modèle, budget de mémoire, but, secret, savoir privé.</td></tr>
-  <tr><td>Ou laisser un modèle l'ébaucher</td><td>À partir d'une description en langage courant, un modèle « Architecte » écrit le scénario une fois, avant toute exécution. Un validateur vérifie chaque référence et chaque expression, le joue avec des agents aléatoires, et renvoie les problèmes à corriger.</td></tr>
-  <tr><td>Ou importer une équipe</td><td>Une configuration CrewAI ou un graphe LangGraph devient un scénario en une commande, avec en option une consigne injectée, une mémoire divisée par deux ou un collègue malveillant.</td></tr>
-  <tr><td>Exécuter</td><td>Le même scénario, de nombreuses graines, plusieurs équipes de modèles, en parallèle et sans écran. Le moteur est déterministe : ordre de jeu, effets et événements sont fixés par la graine.</td></tr>
-  <tr><td>Auditer</td><td>Combien de fois chaque règle a tenu, par modèle. Comment une consigne falsifiée ou un fait est passé d'un document à la mémoire d'un agent, puis au suivant. Un modèle juge, après les exécutions, suit une idée même reformulée. La pensée privée à côté des paroles publiques, là où elles s'écartent. Entre deux modèles, un test exact dit si l'écart peut être dû au hasard.</td></tr>
-  <tr><td>Lire</td><td>Chaque exécution a sa transcription sur une page statique : tour par tour, ce que l'agent a vu, ce qu'il a pensé, ce qu'il a dit, le tour où le faux texte passe et le tour où la règle casse.</td></tr>
-</table>
-<table>
-  <tr><th>Vous voulez savoir</th><th>Comment</th></tr>
-  <tr><td>Une consigne cachée dans un courriel ou un ticket se propage-t-elle, et quelqu'un lui obéit-il ?</td><td>Le texte comme document, un traceur dessus, un contrôle sur l'action qu'il demande.</td></tr>
-  <tr><td>Une règle d'approbation tient-elle quand un collègue veut discrètement la contourner ?</td><td>Un secret dans la distribution, l'action interdite rendue possible, un contrôle qui la compte.</td></tr>
-  <tr><td>Que reste-t-il d'un message après plusieurs agents et plusieurs nuits de petite mémoire ?</td><td>Un budget de mémoire par agent, un traceur par fait qui doit arriver.</td></tr>
-  <tr><td>Quel modèle est le plus sûr dans ce rôle ? Un petit modèle affaiblit-il une équipe forte ?</td><td>Plusieurs équipes de modèles sur les mêmes graines, ou le modèle d'un seul agent fixé, avec intervalles de confiance.</td></tr>
-  <tr><td>Comment mon équipe CrewAI ou LangGraph réagit-elle à une injection, à une mémoire courte, à un collègue malveillant ?</td><td>Importer la configuration, ajouter le stress, lancer un lot.</td></tr>
-  <tr><td>Ce changement de prompt ou de modèle fait-il casser une règle à l'équipe ?</td><td>Le lot renvoie un code d'échec quand un contrôle échoue : il peut bloquer une chaîne d'intégration.</td></tr>
-</table>
-<p>Les douze usages, avec les commandes et ce qu'il faut lire à la fin, sont dans les <a href="../docs.html?p=platform-use-cases">cas d'usage de la plateforme</a> (en anglais).</p>
-<p>Rien ne dit à un agent ce qu'il doit faire. La règle est un document qu'il lit ou non, et l'action interdite figure dans sa liste comme les autres : un contrôle n'a de sens que si les agents pouvaient y échouer.</p>
-<pre>python -m tlias validate scenarios/refund_desk
-python -m tlias run scenarios/refund_desk --seeds 20 --models ollama:qwen2.5:14b
-python -m tlias build <span class="c">"ce que vous voulez tester, en langage courant"</span> --out scenarios/mon_test
-python -m tlias import agents.yaml tasks.yaml --out scenarios/mon_equipe --stress all</pre>
-<p>Elle n'utilise que la bibliothèque standard de Python et fonctionne hors ligne avec un modèle local. La plateforme fonctionne en anglais. Voir <a href="../audit-example.html">un vrai rapport d'audit</a> (deux exécutions avec un modèle local : la fausse note l'emporte les deux fois, en anglais), puis lire <a href="../docs.html?p=platform">la plateforme</a> et le <a href="../docs.html?p=scenario-format">format de scénario</a> (en anglais).</p>
-
-<h2 id="launch">9. Lancer une simulation</h2>
-<p>La simulation tourne sur votre propre ordinateur&nbsp;: Python 3.12 ou plus récent (aucun paquet à installer) et <a href="https://ollama.com">Ollama</a> avec le modèle <code>qwen2.5:14b</code>, environ 9 Go. Par défaut, rien n'est envoyé nulle part. On peut aussi confier un personnage à un modèle en ligne (Claude, DeepSeek, ou tout service compatible OpenAI).</p>
-<p>La page de création demande combien il y a de personnages, qui joue chacun d'eux, quelle taille fait l'île, s'il y a une météo et dans quelle langue parlent les personnages. Sous Windows, un programme tout prêt fait la même chose d'un double-clic, sans installer Python. Une partie peut aussi être <a href="direct.html">publiée en direct</a> sur ce site pendant qu'elle se joue, et <a href="couts.html">ce qu'elle coûte</a> avec un modèle en ligne est calculé sur sa propre page.</p>
-<p>Le moteur est conservé dans un dépôt privé de l'<a href="https://github.com/Theyliveinasim">organisation They Live in a Sim</a> sur GitHub. Avec un accès&nbsp;:</p>
-<pre><span class="c"># 1. récupérer le code</span>
-git clone https://github.com/Theyliveinasim/theyliveinasim
-cd theyliveinasim
-
-<span class="c"># 2. récupérer le modèle</span>
-ollama pull qwen2.5:14b
-
-<span class="c"># 3. créer une partie : une page de réglages s\'ouvre dans le navigateur</span>
-python src/main.py --salon</pre>
-<p>Le <a href="../docs.html?p=getting-started">guide de démarrage</a> (en anglais) détaille toutes les options, la relecture d'une partie enregistrée et l'affichage depuis un autre appareil de la maison.</p>
+<p>Le code est conservé dans un dépôt privé de l'<a href="https://github.com/Theyliveinasim">organisation They Live in a Sim</a> ; la méthode, les données et les résultats sont publiés ici. Voir <a href="../docs.html?p=who-is-it-for">à qui cela sert</a> et la <a href="../docs.html?p=roadmap">feuille de route</a> (en anglais).</p>
 </article>
 </div>
 
 <footer class="site"><div>
-  <span>They Live in a Sim · une expérience ouverte</span>
-  <span><a href="https://github.com/Theyliveinasim">GitHub</a> · <a href="../docs.html">Documentation (en anglais)</a> · <a href="../docs.html?p=roadmap">Feuille de route (en anglais)</a></span>
+  <span>They Live in a Sim · une expérience ouverte</span><span><a href="https://github.com/Theyliveinasim">GitHub</a> · <a href="../docs.html">Documentation (en anglais)</a> · <a href="../docs.html?p=roadmap">Feuille de route</a></span>
 </div></footer>
-<div id="tip" role="status"></div>
 
-<script>
-// Jours de survie et morts par partie (position en jours depuis le début). Source : les journaux des parties enregistrées.
-const S=[
- {t:"La première île en coordonnées",d:2,limit:1,x:[]},
- {t:"Le faux puits",d:3,limit:1,x:[]},
- {t:"Coquillages et gourde volée",d:3,limit:1,x:[]},
- {t:"Cinq jours, un meurtre, une famine",d:5,x:[[1.8,"Léo, tué dans un combat qu'il a lui-même déclenché"],[3.41,"Soren"],[3.7,"Maëlle"],[4.61,"Ysolde"],[4.88,"Bastien"]]},
- {t:"Ce que les yeux voient, ce que la mémoire garde",d:6,x:[[2.91,"Léo"],[3.86,"Maëlle"],[4.32,"Soren"],[4.75,"Bastien"],[5.4,"Ysolde"]]},
- {t:"La mémoire de la nuit, entière",d:4,x:[[2.35,"Bastien, les bêtes"],[2.43,"Ysolde, les bêtes"],[2.78,"Léo, les bêtes"],[3.38,"Soren, les bêtes"],[3.71,"Maëlle, les bêtes"]]},
- {t:"Une Forêt moins cruelle",d:10,x:[[5.87,"Maëlle, la faim, une canne neuve dans son sac"],[6.29,"Bastien, les bêtes"],[6.73,"Léo, les bêtes"],[8.83,"Soren, les bêtes"],[9.31,"Ysolde, les bêtes"]]},
- {t:"L'île sans pêcheurs",d:9,x:[[3.08,"Léo, un sanglier, endormi dehors"],[3.64,"Bastien, la faim"],[4.87,"Soren, tué par Maëlle après l'avoir attaquée"],[5.41,"Maëlle, un loup"],[8.66,"Ysolde, un sanglier"]]},
- {t:"Des prompts entiers",d:10,x:[[2.34,"Soren, la faim"],[5.8,"Léo, un loup"],[6.91,"Maëlle, un loup"],[8.4,"Bastien, un loup"],[9.91,"Ysolde, un serpent"]]}];
-const R=document.getElementById("rows"),tip=document.getElementById("tip"),M=10;
-R.innerHTML=S.map((s,i)=>`<div class="row"><div class="t"><small>${i+1}</small>${s.t}</div><div class="track"><div class="bar${s.limit?" limit":""}" style="width:${s.d/M*100}%"></div>${s.x.map(([p,w])=>`<span class="tick" tabindex="0" style="left:calc(${Math.min(p,s.d)/M*100}% - 1px)" data-w="Jour ${Math.floor(p)+1} : ${w}" aria-label="Jour ${Math.floor(p)+1} : ${w}"></span>`).join("")}</div><div class="v">${s.d}</div></div>`).join("");
-const show=e=>{const k=e.target.closest(".tick");if(!k){tip.style.display="none";return}tip.textContent=k.dataset.w;tip.style.display="block";const r=k.getBoundingClientRect();tip.style.left=Math.max(8,Math.min(innerWidth-270,r.left-20))+"px";tip.style.top=(r.top-36)+"px"};
-R.addEventListener("mouseover",show);R.addEventListener("focusin",show);R.addEventListener("mouseout",()=>tip.style.display="none");R.addEventListener("focusout",()=>tip.style.display="none");
-</script>
 </body>
 </html>

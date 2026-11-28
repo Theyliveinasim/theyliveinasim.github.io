@@ -1,42 +1,69 @@
 /* They Live in a Sim — the single navigation of the website, in English and in French.
-   Every page loads this file; it builds the side menu, the list of sections of the current page, and the language switch. */
+   Every page loads this file. The menu has four groups: the island, the platform, the experiments, about.
+   Only the group of the current page is open; the sections of the current page are listed under its entry. */
 (function () {
   if (window.self !== window.top) { document.documentElement.classList.add("st-embed"); return; }   // embedded (statistics inside a session page)
   var FR = /\/fr\//.test(location.pathname), B = FR ? "../" : "";
   var file = (location.pathname.split("/").pop() || "index.html").replace(/\.html$/, "") || "index";
-  /* English page name -> French page name */
-  var PAIR = { index: "index", sessions: "parties", session: "partie", journal: "journal", chronicle: "histoire", rules: "wiki", "how-they-think": "cerveau", stats: "stats", live: "direct", costs: "couts", docs: null };
+  /* English page name -> French page name (null: the page exists in English only) */
+  var PAIR = { index: "index", island: "ile", platform: "plateforme", experiments: "experiences", sessions: "parties", session: "partie", journal: "journal", chronicle: "histoire",
+               rules: "wiki", "how-they-think": "cerveau", stats: "stats", live: "direct", costs: "couts", docs: null };
   var key = file;
   if (FR) { key = "index"; for (var k in PAIR) if (PAIR[k] === file) key = k; }
-  var T = FR ? {
-    index: "Accueil", live: "En direct", costs: "Coût d'une partie", sessions: "Les parties", journal: "Journal de bord", chronicle: "Chronique d'une partie", rules: "Les règles du monde",
-    "how-they-think": "Comment ils pensent", docs: "Documentation (en anglais)", github: "Organisation sur GitHub", here: "Sur cette page", menu: "Menu",
-    foot: "Une expérience ouverte. La simulation tourne en français ; le site existe en deux langues."
-  } : {
-    index: "Home", live: "Live", costs: "Cost of a session", sessions: "Sessions", journal: "Journal", chronicle: "Chronicle of a session", rules: "Rules of the world",
-    "how-they-think": "How they think", docs: "Documentation", github: "Organisation on GitHub", here: "On this page", menu: "Menu",
-    foot: "An open experiment. The simulation runs in French; everything here is translated from the recordings."
-  };
-  var DOCS = [["README", "Overview"], ["getting-started", "Getting started"], ["how-it-works", "How it works"], ["the-experiment", "The experiment"], ["platform", "The platform"], ["import", "Importing a team"], ["scenario-format", "Scenario format"],
-              ["platform-use-cases", "Platform use cases"], ["use-cases", "Island use cases"], ["who-is-it-for", "Who is it for"], ["roadmap", "Roadmap"], ["configuration", "Configuration"], ["hosting", "Hosting the website"]];
-  function href(k) { return k === "docs" ? B + "docs.html" : (FR ? PAIR[k] : k) + ".html"; }
-  var actif = (key === "session" || key === "stats") ? "sessions" : key;
-  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+  var page = key;                                   // the page itself, for the language switch
+  if (key === "session" || key === "stats") key = "sessions";
+  if (key === "docs") key = "doc:" + (new URLSearchParams(location.search).get("p") || "README");
 
-  var autre = FR ? B + key + ".html" + location.search : "fr/" + (PAIR[key] || "index") + ".html" + (PAIR[key] ? location.search : "");
+  var EN = " <small>(EN)</small>";
+  var T = FR ? {
+    index: "Accueil", gi: "L'île", gp: "La plateforme", ge: "Les expériences", ga: "À propos",
+    island: "Présentation", live: "En direct", rules: "Les règles du monde", "how-they-think": "Comment ils pensent", costs: "Coût d'une partie",
+    "doc:getting-started": "Lancer une partie" + EN, "doc:how-it-works": "Fonctionnement détaillé" + EN, "doc:configuration": "Réglages" + EN, "doc:use-cases": "Cas d'usage de l'île" + EN,
+    platform: "Présentation", "doc:platform-use-cases": "Cas d'usage" + EN, "doc:platform": "Guide" + EN, "doc:scenario-format": "Format de scénario" + EN, "doc:import": "Importer une équipe" + EN,
+    experiments: "Tous les résultats", audit: "Audit : le guichet des remboursements" + EN, sessions: "Les parties de l'île", journal: "Journal de bord", chronicle: "Chronique d'une partie", "doc:the-experiment": "Méthode et limites" + EN,
+    "doc:who-is-it-for": "À qui cela sert" + EN, "doc:roadmap": "Feuille de route" + EN, "doc:README": "Toute la documentation" + EN, github: "GitHub",
+    menu: "Menu", foot: "Une expérience ouverte. La documentation détaillée est en anglais."
+  } : {
+    index: "Home", gi: "The island", gp: "The platform", ge: "Experiments", ga: "About",
+    island: "Overview", live: "Live", rules: "Rules of the world", "how-they-think": "How they think", costs: "Cost of a session",
+    "doc:getting-started": "Run it yourself", "doc:how-it-works": "How it works, in detail", "doc:configuration": "Configuration", "doc:use-cases": "Island use cases",
+    platform: "Overview", "doc:platform-use-cases": "Use cases", "doc:platform": "Guide", "doc:scenario-format": "Scenario format", "doc:import": "Importing a team",
+    experiments: "All results", audit: "Audit: the refund desk", sessions: "Island sessions", journal: "Journal", chronicle: "Chronicle of a session", "doc:the-experiment": "Method and limits",
+    "doc:who-is-it-for": "Who is it for", "doc:roadmap": "Roadmap", "doc:README": "All documentation", github: "GitHub",
+    menu: "Menu", foot: "An open experiment. The island runs in French; what is shown here is translated from the recordings."
+  };
+  var NAV = [
+    ["gi", ["island", "live", "rules", "how-they-think", "costs", "doc:getting-started", "doc:how-it-works", "doc:configuration", "doc:use-cases"]],
+    ["gp", ["platform", "doc:platform-use-cases", "doc:platform", "doc:scenario-format", "doc:import"]],
+    ["ge", ["experiments", "audit", "sessions", "journal", "chronicle", "doc:the-experiment"]],
+    ["ga", ["doc:who-is-it-for", "doc:roadmap", "doc:README", "github"]]
+  ];
+  function href(k) {
+    if (k === "github") return "https://github.com/Theyliveinasim";
+    if (k === "audit") return B + "audits/refund-desk/audit.html";
+    if (k.indexOf("doc:") === 0) return B + "docs.html?p=" + k.slice(4);
+    return (FR ? PAIR[k] : k) + ".html";
+  }
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+  function lien(k) {
+    return '<a class="st-l' + (k === key ? " st-ici" : "") + '" href="' + href(k) + '"' + (k === key ? ' aria-current="page"' : "") + ">" + T[k] + "</a>"
+      + (k === key ? '<div class="st-sub" id="st-sub"></div>' : "");
+  }
+
+  var autre = FR ? (PAIR[page] === null ? B + "index.html" : B + page + ".html" + location.search) : (PAIR[page] ? "fr/" + PAIR[page] + ".html" + location.search : "fr/index.html");
   var side = document.createElement("aside");
   side.className = "st-side";
   side.setAttribute("aria-label", "Site");
   var h = '<button class="st-menu" type="button" aria-expanded="false">' + T.menu + '</button>'
     + '<a class="st-logo" href="' + href("index") + '"><span class="st-dots" aria-hidden="true"><i style="background:#4285f4"></i><i style="background:#ea4335"></i><i style="background:#fbbc04"></i><i style="background:#34a853"></i></span>They Live in a Sim</a>'
-    + '<div class="st-body"><nav>';
-  ["index", "live", "sessions", "journal", "chronicle", "rules", "how-they-think", "costs", "docs"].forEach(function (k) {
-    h += '<a class="st-l' + (k === actif ? " st-ici" : "") + '" href="' + href(k) + '"' + (k === actif ? ' aria-current="page"' : "") + ">" + T[k] + "</a>";
-    if (k === actif) h += '<div class="st-sub" id="st-sub"></div>';
+    + '<div class="st-body"><nav>' + lien("index");
+  NAV.forEach(function (g) {
+    var ouvert = g[1].indexOf(key) >= 0;
+    h += '<a class="st-l st-g' + (ouvert ? " st-on" : "") + '" href="' + href(g[1][0]) + '">' + T[g[0]] + "</a>";
+    if (ouvert) h += '<div class="st-kids">' + g[1].map(lien).join("") + "</div>";
   });
   h += '</nav><div class="st-sep"></div>'
     + '<div class="st-lang">' + (FR ? '<a href="' + autre + '" lang="en" hreflang="en">English</a><b>Français</b>' : '<b>English</b><a href="' + autre + '" lang="fr" hreflang="fr">Français</a>') + "</div>"
-    + '<div class="st-sep"></div><a class="st-l" href="https://github.com/Theyliveinasim">' + T.github + "</a>"
     + '<p class="st-foot">' + T.foot + "</p></div>";
   side.innerHTML = h;
 
@@ -58,21 +85,13 @@
     var zone = document.querySelector("main") || document.querySelector("article") || document.body;
     var hs = [].slice.call(zone.querySelectorAll("h2, details.jour > summary")).filter(function (e) { return e.offsetParent !== null && e.textContent.trim() && !e.closest(".st-side"); });
     var out = "";
-    if (key === "docs") {
-      var p = new URLSearchParams(location.search).get("p") || "README";
-      DOCS.forEach(function (d) {
-        out += '<a href="?p=' + d[0] + '"' + (d[0] === p ? ' class="st-ici"' : "") + ">" + d[1] + "</a>";
-        if (d[0] === p) hs.forEach(function (e, i) { if (!e.id) e.id = "s" + (i + 1); out += '<a class="st-n2" href="#' + e.id + '">' + esc(e.textContent.trim()) + "</a>"; });
-      });
-    } else {
-      hs.forEach(function (e, i) {
-        var cible = e.tagName === "SUMMARY" ? e.parentElement : e;
-        if (!cible.id) cible.id = "s" + (i + 1);
-        var txt = (e.tagName === "SUMMARY" ? (e.querySelector("b,strong,h3") || e) : e).textContent.trim().replace(/\s+/g, " ");
-        if (txt.length > 46) txt = txt.slice(0, 44).trim() + "…";
-        out += "<a" + (e.tagName === "SUMMARY" ? ' class="st-n2"' : "") + ' href="#' + cible.id + '">' + esc(txt) + "</a>";
-      });
-    }
+    hs.forEach(function (e, i) {
+      var cible = e.tagName === "SUMMARY" ? e.parentElement : e;
+      if (!cible.id) cible.id = "s" + (i + 1);
+      var txt = (e.tagName === "SUMMARY" ? (e.querySelector("b,strong,h3") || e) : e).textContent.trim().replace(/\s+/g, " ");
+      if (txt.length > 40) txt = txt.slice(0, 38).trim() + "…";
+      out += "<a" + (e.tagName === "SUMMARY" ? ' class="st-n2"' : "") + ' href="#' + cible.id + '">' + esc(txt) + "</a>";
+    });
     if (out !== vu) { vu = out; sub.innerHTML = out; sub.style.display = out ? "" : "none"; }
   }
 

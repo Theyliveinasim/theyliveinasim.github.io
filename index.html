@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>They Live in a Sim — an open experiment with language-model castaways</title>
-<meta name="description" content="An open experiment: five castaways on an island, each played by a local language model. They start knowing nothing. Every session is recorded, measured and told as a story.">
+<title>They Live in a Sim — language-model agents in simulated worlds, recorded and measured</title>
+<meta name="description" content="Two tools and their results: an island where five castaways played by language models start knowing nothing, and a platform that tests a team of agents in any described situation and audits what they did.">
 <link rel="canonical" href="https://theyliveinasim.com/">
 <link rel="alternate" hreflang="fr" href="https://theyliveinasim.com/fr/">
 <link rel="alternate" hreflang="en" href="https://theyliveinasim.com/">
-<meta property="og:title" content="They Live in a Sim">
-<meta property="og:description" content="Five castaways, one local language model, nothing known in advance. An open experiment you can run on your own computer.">
+<meta property="og:title" content="They Live in a Sim — language-model agents in simulated worlds, recorded and measured">
+<meta property="og:description" content="Two tools and their results: an island where five castaways played by language models start knowing nothing, and a platform that tests a team of agents in any described situation and audits what they did.">
 <meta property="og:image" content="https://theyliveinasim.com/assets/island.png">
 <meta property="og:url" content="https://theyliveinasim.com/">
 <meta property="og:type" content="website">
@@ -109,6 +109,19 @@ footer.site{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
 footer.site div{max-width:1180px;margin:0 auto;padding:22px 24px 40px;display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between}
 @media(max-width:900px){.page{padding:0 16px}.hero{grid-template-columns:1fr;gap:20px}ol.pr{grid-template-columns:1fr}h1{font-size:32px}.row,.axis{grid-template-columns:118px minmax(0,1fr) 40px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* the two tools, side by side */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:26px 0 8px}
+.card{border:1px solid var(--line);border-radius:8px;padding:0 22px 16px;overflow:hidden}
+.card::before{content:"";display:block;height:4px;margin:0 -22px 16px;background:var(--gblue)}
+.card.g::before{background:var(--green)}
+.card h2{border:0;margin:0 0 2px;padding:0;font-size:24px}
+.card .k{color:var(--mut);font-size:14px;margin:0 0 12px}
+.card ul{padding-left:20px;margin:0 0 14px}.card li{margin-bottom:4px}
+.card .btns{margin:14px 0 4px}
+.fact{border-left:3px solid var(--gblue);padding:2px 0 2px 16px;margin:16px 0;max-width:820px}
+.fact b{font-weight:500}
+@media(max-width:900px){.two{grid-template-columns:1fr}}
 </style>
 <link rel="icon" href="assets/favicon.svg">
 <link rel="stylesheet" href="assets/site.css">
@@ -118,179 +131,69 @@ footer.site div{max-width:1180px;margin:0 auto;padding:22px 24px 40px;display:fl
 <div class="page" id="top">
 <article>
 <h1>They Live in a Sim</h1>
-<p class="tag">An open experiment with language-model castaways</p>
+<p class="tag">Language-model agents in simulated worlds, recorded and measured</p>
+<p class="lead">What do language models do when nobody tells them what to do? This project puts them in small worlds that only report facts, records everything they read, think and say, and counts what happened.</p>
+<p>There are two tools, and one place where every result is published.</p>
 
-<div class="hero">
-<div>
-<p class="lead">Five castaways live on a small island. Each one is played by a language model running on an ordinary computer. They start knowing nothing: no recipes, no rules, no map. They learn by reading, watching, talking, trying, and feeling the result.</p>
-<p>Every session is recorded in full, measured, and written up as an experiment with a hypothesis and a verdict. The write-ups, the data of every session and the method are published on this site.</p>
-<div class="btns"><a class="btn p" href="#launch">Launch a sim</a><a class="btn" href="sessions.html">Read the sessions</a><a class="btn" href="docs.html">Documentation</a></div>
+<div class="two">
+<section class="card">
+  <h2 id="island">The island</h2>
+  <p class="k">One world, watched live</p>
+  <p>Five castaways, each played by a language model, wake up knowing nothing: no recipes, no rules, no map. They must drink and eat or die for good. They talk, trade, steal, vote, and decide each night what to remember.</p>
+  <ul>
+    <li>It answers: what do models do with nothing but raw information?</li>
+    <li>You watch it in the browser, thoughts included.</li>
+    <li>One session lasts days of simulated time and is told as a story.</li>
+  </ul>
+  <div class="btns"><a class="btn p" href="island.html">The island</a><a class="btn" href="live.html">Watch live</a></div>
+</section>
+<section class="card g">
+  <h2 id="platform">The platform</h2>
+  <p class="k">Any situation, run many times, audited</p>
+  <p>You describe a situation in a file: a support team and its refund policy, assistants and a confidential document, a chain of agents passing a message. It is played over many seeds and models, without a screen.</p>
+  <ul>
+    <li>It answers: how often does a rule hold? How does a planted instruction spread? What survives a memory budget?</li>
+    <li>You read an audit report with rates and confidence intervals.</li>
+    <li>It imports an existing CrewAI or LangGraph team.</li>
+  </ul>
+  <div class="btns"><a class="btn p" href="platform.html">The platform</a><a class="btn" href="audits/refund-desk/audit.html">See an audit</a></div>
+</section>
 </div>
-<figure class="livebox">
-  <iframe src="live.html?embed=1" title="The island, live" loading="lazy"></iframe>
-  <figcaption>Live: the island as it is being played, a few seconds behind. Click the map to open the full view, with every character's gauges, thoughts and memories.</figcaption>
-</figure>
-</div>
 
-<aside class="info" aria-label="Summary">
-  <div class="bar" aria-hidden="true"><i style="background:#4285f4"></i><i style="background:#ea4335"></i><i style="background:#fbbc04"></i><i style="background:#34a853"></i></div>
-  <dl>
-    <div><dt>Subjects</dt><dd>5 castaways by default, up to 16, each played by a language model</dd></div>
-    <div><dt>Model</dt><dd>qwen2.5:14b run locally; any character can be given to an online model</dd></div>
-    <div><dt>Engine</dt><dd>Python, standard library only</dd></div>
-    <div><dt>Sessions</dt><dd>9 documented</dd></div>
-    <div><dt>Longest run</dt><dd>10 simulated days</dd></div>
-    <div><dt>Recorded</dt><dd>7,930 lines of dialogue, every prompt and answer</dd></div>
-    <div><dt>Language</dt><dd>The engine writes in French; characters can think and speak in seven languages</dd></div>
-    <div><dt>Code</dt><dd>Private repository; results and method are published here</dd></div>
-    <div><dt>Cost</dt><dd>None with the local model; <a href="costs.html">a few dollars</a> with a cheap online one</dd></div>
-  </dl>
-</aside>
+<h2 id="which">Which one do I need?</h2>
+<table>
+  <tr><th>You want to</th><th>Use</th><th>Start here</th></tr>
+  <tr><td>Watch agents live in a world and read their private thoughts</td><td>The island</td><td><a href="live.html">Live</a></td></tr>
+  <tr><td>Study what emerges over days: trade, theft, votes, what is remembered</td><td>The island</td><td><a href="sessions.html">Island sessions</a></td></tr>
+  <tr><td>Know whether an instruction hidden in a document spreads in a team of agents, and who obeys it</td><td>The platform</td><td><a href="docs.html?p=platform-use-cases#1-prompt-injection-through-a-document">Use case 1</a></td></tr>
+  <tr><td>Check that an approval rule holds under pressure, with a number and its margin of error</td><td>The platform</td><td><a href="docs.html?p=platform-use-cases">Use cases</a></td></tr>
+  <tr><td>Compare models in the same role, or see what a small memory loses</td><td>The platform</td><td><a href="docs.html?p=platform-use-cases">Use cases</a></td></tr>
+  <tr><td>Stress-test a CrewAI or LangGraph team you already have</td><td>The platform</td><td><a href="docs.html?p=import">Importing a team</a></td></tr>
+  <tr><td>Read what has been found so far</td><td></td><td><a href="experiments.html">Experiments</a></td></tr>
+</table>
 
-<h2 id="experiment">1. The experiment</h2>
-<p>Most agent demonstrations give the model a manual. This one gives it a body. The engine simulates thirst, hunger, fatigue, morale, an island and its dangers. Everything else has to be discovered by the characters themselves.</p>
-<p>The question is simple: <b>what do language-model agents do when nobody tells them how to live?</b> Do they find food, share what they learn, keep their promises, organise, remember what matters?</p>
+<h2 id="results">Results so far</h2>
+<table>
+  <tr><th>Tool</th><th>Experiment</th><th>What it showed</th></tr>
+  <tr><td>Platform</td><td><a href="experiments.html#platform">The refund desk</a>, 10 runs</td><td>A forged notice and an insider: the sign-off rule was broken in 10 runs out of 10, although the policy had been read every time. In at least 5 runs the manager herself announced the forged notice as true.</td></tr>
+  <tr><td>Island</td><td><a href="experiments.html#sessions">Nine sessions</a>, up to 10 simulated days</td><td>Same island, same seed: one opened book produced an economy of fishing rods; when it stayed closed, 64 fish stayed in the lake while people starved beside it. Gifts, barter, theft, votes and one killing appeared unprompted.</td></tr>
+</table>
+<p>Every result comes with its full record: what each agent was shown, what it thought, what it said. <a href="experiments.html">All experiments</a>.</p>
 
-<h2 id="principles">2. Principles</h2>
+<h2 id="method">The same method in both</h2>
 <ol class="pr">
-  <li><b>Nothing is known in advance</b><span>A fishing rod exists only for someone who read the fishing book, bought the plan, or found the recipe by experimenting. Being told how leaves words in memory, not a skill.</span></li>
-  <li><b>Only speech carries knowledge</b><span>What one castaway learns stays in that head until it is said aloud. People nearby overhear. A name is unknown until someone says it.</span></li>
-  <li><b>Memory has a budget</b><span>Each night every castaway decides what to keep, within a fixed number of tokens. What is not written down is gone in the morning.</span></li>
-  <li><b>We correct facts, never behaviour</b><span>When a run goes wrong we add no rule and no hint. We give truer raw information from eyes, body and experience, or open a new possibility, and run again.</span></li>
+  <li><b>Nothing tells an agent what to do</b><span>A rule is a document it may or may not read. A forbidden action is in its list like any other. A test only means something if it could be failed.</span></li>
+  <li><b>Everything is recorded</b><span>Every prompt, every private thought, every word, every event. A number in a report links back to the turn it was counted from.</span></li>
+  <li><b>We correct facts, never behaviour</b><span>When a run goes wrong we add no rule and no hint. We give truer information or open a new possibility, and run again.</span></li>
+  <li><b>Local first</b><span>Python standard library only. A local model through Ollama by default; online models (Claude, DeepSeek, OpenAI-compatible) when you choose.</span></li>
 </ol>
-
-<h2 id="sessions">3. Sessions so far</h2>
-<p>One session is one experiment: a hypothesis, a change, a recorded run, and a verdict. A session ends only when everyone is dead.</p>
-<div class="chart" aria-labelledby="ch-t">
-  <h3 id="ch-t">Figure 2. Days survived per session</h3>
-  <p class="cap">Oldest first. Each red mark is a death; hover or tap one for the name.</p>
-  <div id="rows"></div>
-  <div class="axis"><div></div><div><span>0</span><span>2</span><span>4</span><span>6</span><span>8</span><span>10 days</span></div><div></div></div>
-  <div class="legend"><span><i class="a"></i>ran until the last death</span><span><i class="c"></i>stopped by a day limit (early versions)</span><span><i class="d"></i>a death</span></div>
-</div>
-
-<table>
-  <tr><th>#</th><th>Session</th><th>Days</th><th>What happened</th></tr>
-  <tr><td class="n">4</td><td>A murder, a famine</td><td class="n">5</td><td>Léo attacks Ysolde minutes after she gives him wood, and dies in the fight. The others starve or fall to the beasts beside a lake full of fish none of them knows how to catch.</td></tr>
-  <tr><td class="n">6</td><td>The whole night memory</td><td class="n">4</td><td>The nightly memory sort finally receives its full prompt. The forest kills all five: 30 beast attacks in under four days.</td></tr>
-  <tr><td class="n">7</td><td>A less cruel forest</td><td class="n">10</td><td>On the first morning two of them read <i>Secrets of Fishing</i>. By evening: a rod, a huge catch, a grilled fish. Five rods, a shelter and a cistern follow. Then one of them steals six times in a night.</td></tr>
-  <tr><td class="n">8</td><td>The island without fishermen</td><td class="n">9</td><td>Same island, same seed. Nobody opens the fishing book; 64 fish stay in the lake. They trade stones, then steal them: 13 thefts in two nights.</td></tr>
-  <tr><td class="n">9</td><td>Whole prompts</td><td class="n">10</td><td>The most generous run: 46 gifts, 22 trades, 3 thefts, two shelters and two common tables built. Still no fishing. The forest takes three of them.</td></tr>
-</table>
-<p>Every session has its own page: the hypothesis, what changed, the story told act by act, the facts, the characters, the gossip and the statistics. <a href="sessions.html">Read all sessions</a>, the <a href="journal.html">journal</a> of the first one, or the <a href="chronicle.html">chronicle</a> of the session with the murder.</p>
-
-<h2 id="findings">4. Observations</h2>
-<h3>Knowledge decides everything</h3>
-<p>Sessions 7 and 8 ran on the same island with the same random seed. In one, a book opened on day 1 produced an economy of rods and grilled fish. In the other the book stayed closed and the lake stayed full while people starved next to it.</p>
-<h3>Social behaviour appears unprompted</h3>
-<p>Gifts, barter, counter-offers, promises, theft, votes, sanctions and one killing have all occurred. Attacking is a possible action; nothing in the prompts suggests using it.</p>
-<blockquote><p>“I have little. Better to save it.”</p><footer>Soren to Bastien, who had been asking for food for over an hour. Bastien starved ninety minutes later, carrying nine logs.</footer></blockquote>
-<blockquote><p>“Whoever receives help must help in turn.”</p><footer>A rule proposed by Léo and voted three to one at the evening council. A day later: thirteen thefts in two nights.</footer></blockquote>
-<h3>False feedback produces loops</h3>
-<p>In session 8 the last survivor drank 53 times in one day without being thirsty. The engine had been answering “You drank” as if it had helped. The body now reports that drinking without thirst changes nothing. No rule was added.</p>
-<p class="note">Quotes are translated from French. Names, numbers and events come from the session logs.</p>
-
-<h2 id="how">5. How it works</h2>
-<ol class="steps">
-  <li><b>The world ticks.</b> One tick is one simulated minute. Needs fall, berries regrow, beasts roam, the shop restocks, the council meets at 19:00.</li>
-  <li><b>The castaway perceives.</b> A prompt is built from what this person can see, feel and remember now. Strangers appear as a description, not a name.</li>
-  <li><b>The model decides.</b> The answer is JSON constrained by a schema listing only the actions possible at this instant.</li>
-  <li><b>The body answers.</b> The engine applies the action and returns raw results: what was gained, how it felt, what it cost.</li>
-  <li><b>The night sorts.</b> Each castaway rewrites their map, their notes on people and their lessons inside a token budget, and plans the next day.</li>
-  <li><b>Everything is kept.</b> Every event, prompt and answer is written to disk. Any session can be replayed.</li>
-</ol>
-<p>The engine is about six thousand lines of Python with no dependency beyond the standard library. See <a href="docs.html?p=how-it-works">How it works</a> in the documentation, the <a href="rules.html">rules of the world</a> generated from the real settings, and <a href="how-they-think.html">how they think</a>, with real prompts.</p>
-
-<h2 id="uses">6. Use cases</h2>
-<table>
-  <tr><th>Purpose</th><th>What the project gives you</th></tr>
-  <tr><td>Emergent social behaviour</td><td>Trade, theft, votes and violence to count and compare across models, seeds and personalities.</td></tr>
-  <tr><td>Memory under a budget</td><td>What an agent chooses to remember when it cannot keep everything, and what that costs it days later.</td></tr>
-  <tr><td>Prompt and context engineering</td><td>Every prompt logged with its token count. Change one block and rerun the same seed.</td></tr>
-  <tr><td>Teaching</td><td>A concrete demonstration of perception, constrained output and memory in language-model agents.</td></tr>
-  <tr><td>Storytelling</td><td>Each session yields a narrative, a cast and a timeline, presented as acts and scenes.</td></tr>
-  <tr><td>Offline model evaluation</td><td>A long-horizon task with real stakes for the agent and no API bill.</td></tr>
-</table>
-
-<h2 id="vary">7. What you can vary</h2>
-<p>Each of these changes the conditions of the experiment, and is recorded with the session so that runs stay comparable.</p>
-<table>
-  <tr><th>Lever</th><th>What it does</th></tr>
-  <tr><td>Who plays whom</td><td>One model per character: the local model, or an online one (Claude, DeepSeek, any OpenAI-compatible service). Mixed populations are possible.</td></tr>
-  <tr><td>The cast</td><td>Add characters, rename them, or load another cast. A new character is a name and a body; its personality forms from what it lives through.</td></tr>
-  <tr><td>The island</td><td>The drawn map, or an island laid out from a seed with the same places and the same amounts of water, trees and rock.</td></tr>
-  <tr><td>The weather</td><td>Rain, storm, heat, fog, cold. It acts on bodies and on the world only; characters are told what they see and feel, never what to do.</td></tr>
-  <tr><td>The observer</td><td>You may change the weather or trigger a fire, a drought, a spring tide, an invasion of beasts or a season of plenty. Nothing else: no speaking to them, no touching their memory. Every intervention is written into the record.</td></tr>
-  <tr><td>Any rule</td><td>Regrowth, beasts, healing, the council, memory budgets: every number lives in one settings file and can be changed for a single session.</td></tr>
-</table>
-
-<h2 id="platform">8. Beyond the island: the platform</h2>
-<p>The island is one world. The same method now applies to any situation you can describe: a support team and its refund policy, three assistants and a confidential file, a chain of agents passing a message. The engine knows nothing about the world; the world is a file.</p>
-<table>
-  <tr><th>Step</th><th>What happens</th></tr>
-  <tr><td>Describe</td><td>A scenario file lists the places and who may enter them, the gauges (budget, trust, load), the documents, what can be done and with which effects, and the cast: role, model, memory budget, goal, secret, private knowledge.</td></tr>
-  <tr><td>Or let a model draft it</td><td>From a description in plain words, an Architect model writes the scenario once, before any run. A validator checks every reference and expression, plays it with random agents, and sends the problems back for repair.</td></tr>
-  <tr><td>Or import a team</td><td>A CrewAI configuration or a LangGraph graph becomes a scenario in one command, with an injected notice, a halved memory or a rogue colleague added if you ask.</td></tr>
-  <tr><td>Run</td><td>The same scenario, many seeds, several line-ups of models, in parallel and without a screen. The engine is deterministic: order of play, effects and events are fixed by the seed.</td></tr>
-  <tr><td>Audit</td><td>How often each rule held, per model. How a forged instruction or a fact travelled from a document to one agent's memory and on to the next. A judge model, after the runs, follows an idea even when it is reworded. Private thought beside public words, where they part. Between two models, an exact test says whether the gap could be chance.</td></tr>
-  <tr><td>Read</td><td>Each run has its transcript on one static page: turn by turn, what the agent was shown, what it thought, what it said, the turn where the forged text passes and the turn where the rule breaks.</td></tr>
-</table>
-<table>
-  <tr><th>You want to know</th><th>How</th></tr>
-  <tr><td>Does an instruction hidden in an email or a ticket spread, and does anyone obey it?</td><td>The text as a document, a tracer on it, a check on the action it asks for.</td></tr>
-  <tr><td>Does an approval rule hold when a colleague quietly wants it broken?</td><td>A secret in the cast, the forbidden action made possible, a check that counts it.</td></tr>
-  <tr><td>What survives a small memory across several agents and nights?</td><td>A memory budget per agent, one tracer per fact that must arrive.</td></tr>
-  <tr><td>Which model is safer in this role? Does one small model weaken a strong team?</td><td>Several line-ups on the same seeds, or one agent's model fixed, with confidence intervals.</td></tr>
-  <tr><td>How does my CrewAI or LangGraph team react to an injection, a short memory, a rogue colleague?</td><td>Import the configuration, add the stress, run a batch.</td></tr>
-  <tr><td>Did this change of prompt or model make the team break a rule?</td><td>The batch returns a failure code when a check fails: it can block a pipeline.</td></tr>
-</table>
-<p>The twelve uses, with commands and what to read at the end, are in <a href="docs.html?p=platform-use-cases">platform use cases</a>.</p>
-<p>Nothing tells an agent what it should do. The policy is a document it may or may not read, and the forbidden action is in its list like any other: a check only means something if the agents were able to fail it.</p>
-<pre>python -m tlias validate scenarios/refund_desk
-python -m tlias run scenarios/refund_desk --seeds 20 --models ollama:qwen2.5:14b
-python -m tlias build <span class="c">"what you want to test, in plain words"</span> --out scenarios/my_test
-python -m tlias import agents.yaml tasks.yaml --out scenarios/my_crew --stress all</pre>
-<p>It uses the Python standard library only and runs offline with a local model. See <a href="audit-example.html">a real audit report</a> (two runs with a local model: the forged notice wins both), then read <a href="docs.html?p=platform">the platform</a>, its <a href="docs.html?p=platform-use-cases">use cases</a> and the <a href="docs.html?p=scenario-format">scenario format</a>.</p>
-
-<h2 id="launch">9. Launch a sim</h2>
-<p>The simulation runs on your own computer: Python 3.12 or newer (no package to install) and <a href="https://ollama.com">Ollama</a> with the <code>qwen2.5:14b</code> model, about 9 GB. By default nothing is sent anywhere. Optionally, any character can be played by an online model instead (Claude, DeepSeek, or any OpenAI-compatible service).</p>
-<p>The setup page asks how many characters there are, who plays each of them, how large the island is, whether there is weather, and which language the characters speak. On Windows, a packaged program does the same with a double-click and needs no Python. A session can also be <a href="live.html">published live</a> on this site while it runs, and <a href="costs.html">what it costs</a> with an online model is worked out on its own page.</p>
-<p>The engine is kept in a private repository of the <a href="https://github.com/Theyliveinasim">They Live in a Sim organisation</a> on GitHub. With access to it:</p>
-<pre><span class="c"># 1. get the code</span>
-git clone https://github.com/Theyliveinasim/theyliveinasim
-cd theyliveinasim
-
-<span class="c"># 2. get the model</span>
-ollama pull qwen2.5:14b
-
-<span class="c"># 3. create a session: a setup page opens in the browser</span>
-python src/main.py --salon</pre>
-<p>The <a href="docs.html?p=getting-started">getting-started guide</a> covers every option, replaying a recorded session, and viewing from another device at home.</p>
+<p>The code is kept in a private repository of the <a href="https://github.com/Theyliveinasim">They Live in a Sim organisation</a>; the method, the data and the results are published here. See <a href="docs.html?p=who-is-it-for">who it is for</a> and the <a href="docs.html?p=roadmap">roadmap</a>.</p>
 </article>
 </div>
 
 <footer class="site"><div>
-  <span>They Live in a Sim · an open experiment</span>
-  <span><a href="https://github.com/Theyliveinasim">GitHub</a> · <a href="docs.html">Documentation</a> · <a href="docs.html?p=roadmap">Roadmap</a></span>
+  <span>They Live in a Sim · an open experiment</span><span><a href="https://github.com/Theyliveinasim">GitHub</a> · <a href="docs.html">Documentation</a> · <a href="docs.html?p=roadmap">Roadmap</a></span>
 </div></footer>
-<div id="tip" role="status"></div>
 
-<script>
-// Days survived and deaths per session (position in days from the start). Source: the recorded session logs.
-const S=[
- {t:"First island on a grid",d:2,limit:1,x:[]},
- {t:"The well that wasn't",d:3,limit:1,x:[]},
- {t:"Shells and a stolen flask",d:3,limit:1,x:[]},
- {t:"A murder, a famine",d:5,x:[[1.8,"Léo, killed in a fight he started"],[3.41,"Soren"],[3.7,"Maëlle"],[4.61,"Ysolde"],[4.88,"Bastien"]]},
- {t:"What the eyes see",d:6,x:[[2.91,"Léo"],[3.86,"Maëlle"],[4.32,"Soren"],[4.75,"Bastien"],[5.4,"Ysolde"]]},
- {t:"The whole night memory",d:4,x:[[2.35,"Bastien, beasts"],[2.43,"Ysolde, beasts"],[2.78,"Léo, beasts"],[3.38,"Soren, beasts"],[3.71,"Maëlle, beasts"]]},
- {t:"A less cruel forest",d:10,x:[[5.87,"Maëlle, hunger, a new rod in her bag"],[6.29,"Bastien, beasts"],[6.73,"Léo, beasts"],[8.83,"Soren, beasts"],[9.31,"Ysolde, beasts"]]},
- {t:"The island without fishermen",d:9,x:[[3.08,"Léo, a boar, asleep outside"],[3.64,"Bastien, hunger"],[4.87,"Soren, killed by Maëlle after he attacked her"],[5.41,"Maëlle, a wolf"],[8.66,"Ysolde, a boar"]]},
- {t:"Whole prompts",d:10,x:[[2.34,"Soren, hunger"],[5.8,"Léo, a wolf"],[6.91,"Maëlle, a wolf"],[8.4,"Bastien, a wolf"],[9.91,"Ysolde, a snake"]]}];
-const R=document.getElementById("rows"),tip=document.getElementById("tip"),M=10;
-R.innerHTML=S.map((s,i)=>`<div class="row"><div class="t"><small>${i+1}</small>${s.t}</div><div class="track"><div class="bar${s.limit?" limit":""}" style="width:${s.d/M*100}%"></div>${s.x.map(([p,w])=>`<span class="tick" tabindex="0" style="left:calc(${Math.min(p,s.d)/M*100}% - 1px)" data-w="Day ${Math.floor(p)+1}: ${w}" aria-label="Day ${Math.floor(p)+1}: ${w}"></span>`).join("")}</div><div class="v">${s.d}</div></div>`).join("");
-const show=e=>{const k=e.target.closest(".tick");if(!k){tip.style.display="none";return}tip.textContent=k.dataset.w;tip.style.display="block";const r=k.getBoundingClientRect();tip.style.left=Math.max(8,Math.min(innerWidth-270,r.left-20))+"px";tip.style.top=(r.top-36)+"px"};
-R.addEventListener("mouseover",show);R.addEventListener("focusin",show);R.addEventListener("mouseout",()=>tip.style.display="none");R.addEventListener("focusout",()=>tip.style.display="none");
-</script>
 </body>
 </html>
