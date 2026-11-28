@@ -50,8 +50,9 @@ h3{font-size:17px;font-weight:500;margin:26px 0 6px}
 p{margin:0 0 14px}
 .lead{font-size:18px}
 /* summary box, like an encyclopedia entry */
-.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:40px;align-items:center;margin:6px 0 26px}
+.hero{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:40px;align-items:center;margin:6px 0 26px}
 .hero figure{margin:0}
+.livebox iframe{display:block;width:100%;aspect-ratio:16/10;border:1px solid var(--line);border-radius:8px;background:#eaf3ff}
 .hero .lead{margin-top:0}
 .info{border:1px solid var(--line);border-radius:8px;font-size:14px;overflow:hidden;margin:0 0 8px}
 .info .bar{display:flex;height:4px}.info .bar i{flex:1}
@@ -125,9 +126,9 @@ footer.site div{max-width:1180px;margin:0 auto;padding:22px 24px 40px;display:fl
 <p>Chaque partie est enregistrée en entier, mesurée, puis rédigée comme une expérience, avec une hypothèse et un verdict. Les comptes rendus, les données de chaque partie et la méthode sont publiés sur ce site.</p>
 <div class="btns"><a class="btn p" href="#launch">Lancer une simulation</a><a class="btn" href="parties.html">Lire les parties</a><a class="btn" href="../docs.html">Documentation (en anglais)</a></div>
 </div>
-<figure>
-  <img src="../assets/island.png" width="1450" height="770" alt="L'île vue en biais : un lac avec son Ponton, une Mine rocheuse, le Camp avec ses tentes et son feu, les étals du Comptoir, la Bibliothèque et la Forêt. Deux naufragés discutent sur la rive ; l'une dit avoir entendu que les coquillages servent de monnaie.">
-  <figcaption>Figure 1. La vue en direct pendant la partie 9, jour 1. Les bulles montrent ce que les personnages disent à voix haute.</figcaption>
+<figure class="livebox">
+  <iframe src="direct.html?embed=1" title="L'île, en direct" loading="lazy"></iframe>
+  <figcaption>En direct : l'île telle qu'elle se joue, avec quelques minutes de retard. Cliquez sur la carte pour ouvrir la vue complète, avec les jauges, les pensées et les mémoires de chacun.</figcaption>
 </figure>
 </div>
 

@@ -50,8 +50,9 @@ h3{font-size:17px;font-weight:500;margin:26px 0 6px}
 p{margin:0 0 14px}
 .lead{font-size:18px}
 /* summary box, like an encyclopedia entry */
-.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:40px;align-items:center;margin:6px 0 26px}
+.hero{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:40px;align-items:center;margin:6px 0 26px}
 .hero figure{margin:0}
+.livebox iframe{display:block;width:100%;aspect-ratio:16/10;border:1px solid var(--line);border-radius:8px;background:#eaf3ff}
 .hero .lead{margin-top:0}
 .info{border:1px solid var(--line);border-radius:8px;font-size:14px;overflow:hidden;margin:0 0 8px}
 .info .bar{display:flex;height:4px}.info .bar i{flex:1}
@@ -125,9 +126,9 @@ footer.site div{max-width:1180px;margin:0 auto;padding:22px 24px 40px;display:fl
 <p>Every session is recorded in full, measured, and written up as an experiment with a hypothesis and a verdict. The write-ups, the data of every session and the method are published on this site.</p>
 <div class="btns"><a class="btn p" href="#launch">Launch a sim</a><a class="btn" href="sessions.html">Read the sessions</a><a class="btn" href="docs.html">Documentation</a></div>
 </div>
-<figure>
-  <img src="assets/island.png" width="1450" height="770" alt="The island seen at an angle: a lake with a pontoon, a rocky mine, a camp with tents and a fire, market stalls, a library and a forest. Two castaways talk on the shore; one says she heard shells are used as money.">
-  <figcaption>Figure 1. The live viewer during session 9, day 1. Speech bubbles show what the characters say aloud.</figcaption>
+<figure class="livebox">
+  <iframe src="live.html?embed=1" title="The island, live" loading="lazy"></iframe>
+  <figcaption>Live: the island as it is being played, a few minutes behind. Click the map to open the full view, with every character's gauges, thoughts and memories.</figcaption>
 </figure>
 </div>
 

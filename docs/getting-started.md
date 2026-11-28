@@ -136,9 +136,20 @@ The setup page, or `--langue`, sets the language the characters think and speak 
 
 ## Publishing a session live
 
-There are two ways to publish. The owner of the website can write directly to its repository. Everyone else publishes through the relay (`cloud/relay/`): the owner gives you a personal key, you put the relay's address in `[publication] url` of `config.toml` and the key in the `TLIAS_PUBLISH_KEY` environment variable. Either way, your computer only makes outgoing requests.
+`--publier`, or the checkbox on the setup page, broadcasts the running session on the [Live page](https://theyliveinasim.com/live.html) of the website, and on its home page.
 
-`--publier`, or the checkbox on the setup page, sends a snapshot of the running session to the website every few minutes: game time, weather, where everyone is, gauges, last thought, the latest events and the options the session was started with. The [Live page](https://theyliveinasim.com/live.html) lists published sessions and shows the latest snapshot, a few minutes behind the island. It is public. Nothing is sent unless you ask for it, and API keys are never part of it.
+How it works: every two minutes, your computer writes the film of the last two minutes (positions, gauges, thoughts, speech, events: what the island page shows, nothing else) and pushes it with git to the `live` branch of the website repository. The Live page fetches that segment and replays it at the pace it happened, with the same isometric island as the local page. Viewers are therefore about two to four minutes behind the island.
+
+What this means for the computer that runs the session:
+
+- it only makes outgoing requests; the website is static files and nothing can connect back to your computer;
+- the Live page has no pause, speed or intervention button, and there is no channel through which it could send one;
+- API keys, file paths and local settings are never part of a segment;
+- everything broadcast is public, in the language the characters speak.
+
+The `live` branch holds a single commit, replaced at each push, so the website's history does not grow and the site is not rebuilt.
+
+This way of publishing needs push access to the website repository, so it is for the maintainers. For other people, the relay in `cloud/relay/` gives each publisher a personal, revocable key; it currently carries simple snapshots, not the film.
 
 ## The island page
 
