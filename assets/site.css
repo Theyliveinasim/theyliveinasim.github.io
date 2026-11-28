@@ -49,6 +49,7 @@ html.st-embed body{padding:0}
   .st-side.st-open .st-body{display:block}
   body.st #page>main,body.st>main,body.st>header{padding-left:16px;padding-right:16px}
 }
+@media (max-width:900px){article table,main table{display:block;overflow-x:auto;max-width:100%}body.st{overflow-x:hidden}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{.st-side{display:none}body.st{padding-left:0}}
 
