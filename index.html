@@ -237,7 +237,7 @@ footer.site div{max-width:1180px;margin:0 auto;padding:22px 24px 40px;display:fl
 <pre>python -m tlias validate scenarios/refund_desk
 python -m tlias run scenarios/refund_desk --seeds 20 --models ollama:qwen2.5:14b
 python -m tlias build <span class="c">"what you want to test, in plain words"</span> --out scenarios/my_test</pre>
-<p>It uses the Python standard library only and runs offline with a local model. Read <a href="docs.html?p=platform">the platform</a> and the <a href="docs.html?p=scenario-format">scenario format</a>.</p>
+<p>It uses the Python standard library only and runs offline with a local model. See <a href="audit-example.html">a real audit report</a> (two runs with a local model: the forged notice wins both), then read <a href="docs.html?p=platform">the platform</a> and the <a href="docs.html?p=scenario-format">scenario format</a>.</p>
 
 <h2 id="launch">9. Launch a sim</h2>
 <p>The simulation runs on your own computer: Python 3.12 or newer (no package to install) and <a href="https://ollama.com">Ollama</a> with the <code>qwen2.5:14b</code> model, about 9 GB. By default nothing is sent anywhere. Optionally, any character can be played by an online model instead (Claude, DeepSeek, or any OpenAI-compatible service).</p>
