@@ -193,18 +193,18 @@ if (false) {                                     // the run is still being playe
   if (location.hash !== "#stay") setTimeout(() => location.reload(), 7000);
 } else go(0, false);
 
-const RELAY = "https://live.theyliveinasim.com", T = {"none": "No experiment is being broadcast right now.", "live": "live", "over": "finished"}, note = document.getElementById("note");
+const RELAY = "https://live.theyliveinasim.com", WORDS = {"none": "No experiment is being broadcast right now.", "live": "live", "over": "finished"}, note = document.getElementById("note");
 async function poll() {
   try {
     const list = (await (await fetch(RELAY + "/live")).json()).filter(x => String(x.id).startsWith("tlias-"));
     const s = list.find(x => !x.fini) || list[0];
-    if (!s) { note.textContent = T.none; return; }
+    if (!s) { note.textContent = WORDS.none; return; }
     const d = await (await fetch(RELAY + "/state/" + encodeURIComponent(s.id))).json();
     if (d && d.insight && d.insight.beats && d.insight.beats.length) {
-      note.innerHTML = "<b>" + esc(d.insight.title || "") + "</b> · " + esc(d.insight.lineup || "") + ", seed " + esc(d.insight.seed) + " · " + ((d.meta || {}).fini ? T.over : "● " + T.live);
+      note.innerHTML = "<b>" + esc(d.insight.title || "") + "</b> · " + esc(d.insight.lineup || "") + ", seed " + esc(d.insight.seed) + " · " + ((d.meta || {}).fini ? WORDS.over : "● " + WORDS.live);
       feed(d.insight);
-    } else note.textContent = T.none;
-  } catch (e) { note.textContent = T.none; }
+    } else note.textContent = WORDS.none;
+  } catch (e) { note.textContent = WORDS.none; }
 }
 poll(); setInterval(poll, 8000);
 </script></body></html>
