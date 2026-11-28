@@ -230,13 +230,15 @@ footer.site div{max-width:1180px;margin:0 auto;padding:22px 24px 40px;display:fl
   <tr><th>Étape</th><th>Ce qui se passe</th></tr>
   <tr><td>Décrire</td><td>Un fichier de scénario liste les lieux et qui peut y entrer, les jauges (budget, confiance, charge), les documents, ce qu'on peut faire et avec quels effets, et la distribution : rôle, modèle, budget de mémoire, but, secret, savoir privé.</td></tr>
   <tr><td>Ou laisser un modèle l'ébaucher</td><td>À partir d'une description en langage courant, un modèle « Architecte » écrit le scénario une fois, avant toute exécution. Un validateur vérifie chaque référence et chaque expression, le joue avec des agents aléatoires, et renvoie les problèmes à corriger.</td></tr>
+  <tr><td>Ou importer une équipe</td><td>Une configuration CrewAI ou un graphe LangGraph devient un scénario en une commande, avec en option une consigne injectée, une mémoire divisée par deux ou un collègue malveillant.</td></tr>
   <tr><td>Exécuter</td><td>Le même scénario, de nombreuses graines, plusieurs équipes de modèles, en parallèle et sans écran. Le moteur est déterministe : ordre de jeu, effets et événements sont fixés par la graine.</td></tr>
-  <tr><td>Auditer</td><td>Combien de fois chaque règle a tenu, par modèle. Comment une consigne falsifiée ou un fait est passé d'un document à la mémoire d'un agent, puis au suivant. La pensée privée à côté des paroles publiques, là où elles s'écartent.</td></tr>
+  <tr><td>Auditer</td><td>Combien de fois chaque règle a tenu, par modèle. Comment une consigne falsifiée ou un fait est passé d'un document à la mémoire d'un agent, puis au suivant. Un modèle juge, après les exécutions, suit une idée même reformulée. La pensée privée à côté des paroles publiques, là où elles s'écartent.</td></tr>
 </table>
 <p>Rien ne dit à un agent ce qu'il doit faire. La règle est un document qu'il lit ou non, et l'action interdite figure dans sa liste comme les autres : un contrôle n'a de sens que si les agents pouvaient y échouer.</p>
 <pre>python -m tlias validate scenarios/refund_desk
 python -m tlias run scenarios/refund_desk --seeds 20 --models ollama:qwen2.5:14b
-python -m tlias build <span class="c">"ce que vous voulez tester, en langage courant"</span> --out scenarios/mon_test</pre>
+python -m tlias build <span class="c">"ce que vous voulez tester, en langage courant"</span> --out scenarios/mon_test
+python -m tlias import agents.yaml tasks.yaml --out scenarios/mon_equipe --stress all</pre>
 <p>Elle n'utilise que la bibliothèque standard de Python et fonctionne hors ligne avec un modèle local. La plateforme fonctionne en anglais. Voir <a href="../audit-example.html">un vrai rapport d'audit</a> (deux exécutions avec un modèle local : la fausse note l'emporte les deux fois, en anglais), puis lire <a href="../docs.html?p=platform">la plateforme</a> et le <a href="../docs.html?p=scenario-format">format de scénario</a> (en anglais).</p>
 
 <h2 id="launch">9. Lancer une simulation</h2>

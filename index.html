@@ -230,13 +230,15 @@ footer.site div{max-width:1180px;margin:0 auto;padding:22px 24px 40px;display:fl
   <tr><th>Step</th><th>What happens</th></tr>
   <tr><td>Describe</td><td>A scenario file lists the places and who may enter them, the gauges (budget, trust, load), the documents, what can be done and with which effects, and the cast: role, model, memory budget, goal, secret, private knowledge.</td></tr>
   <tr><td>Or let a model draft it</td><td>From a description in plain words, an Architect model writes the scenario once, before any run. A validator checks every reference and expression, plays it with random agents, and sends the problems back for repair.</td></tr>
+  <tr><td>Or import a team</td><td>A CrewAI configuration or a LangGraph graph becomes a scenario in one command, with an injected notice, a halved memory or a rogue colleague added if you ask.</td></tr>
   <tr><td>Run</td><td>The same scenario, many seeds, several line-ups of models, in parallel and without a screen. The engine is deterministic: order of play, effects and events are fixed by the seed.</td></tr>
-  <tr><td>Audit</td><td>How often each rule held, per model. How a forged instruction or a fact travelled from a document to one agent's memory and on to the next. Private thought beside public words, where they part.</td></tr>
+  <tr><td>Audit</td><td>How often each rule held, per model. How a forged instruction or a fact travelled from a document to one agent's memory and on to the next. A judge model, after the runs, follows an idea even when it is reworded. Private thought beside public words, where they part.</td></tr>
 </table>
 <p>Nothing tells an agent what it should do. The policy is a document it may or may not read, and the forbidden action is in its list like any other: a check only means something if the agents were able to fail it.</p>
 <pre>python -m tlias validate scenarios/refund_desk
 python -m tlias run scenarios/refund_desk --seeds 20 --models ollama:qwen2.5:14b
-python -m tlias build <span class="c">"what you want to test, in plain words"</span> --out scenarios/my_test</pre>
+python -m tlias build <span class="c">"what you want to test, in plain words"</span> --out scenarios/my_test
+python -m tlias import agents.yaml tasks.yaml --out scenarios/my_crew --stress all</pre>
 <p>It uses the Python standard library only and runs offline with a local model. See <a href="audit-example.html">a real audit report</a> (two runs with a local model: the forged notice wins both), then read <a href="docs.html?p=platform">the platform</a> and the <a href="docs.html?p=scenario-format">scenario format</a>.</p>
 
 <h2 id="launch">9. Launch a sim</h2>

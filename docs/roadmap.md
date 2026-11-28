@@ -200,8 +200,12 @@ The engine needs two small possibilities for this, both features of the world: n
 ## Next for the platform
 
 - **A real batch of 50 seeds on two models**, published with its audit, to show what the numbers look like at scale.
-- **Paraphrase-aware tracers.** Today a tracer follows exact strings or regular expressions; a paraphrased fact is lost. An optional judge model, run after the batch and never during it, could mark paraphrases.
-- **Statistics.** Confidence intervals on pass rates and a test for the difference between two line-ups.
+- **A comparative batch on online models** (Claude, DeepSeek, OpenAI) for `refund_desk` and `telephone`, 20 to 30 seeds each.
+- **Measuring the judge.** A hand-labelled set of passages to report how often the judge model agrees with a person.
+- **A test for the difference between two line-ups**, beside the confidence intervals that exist today.
+- **Richer imports.** Tool results from recorded traces, the OpenAI Agents SDK, LangGraph node prompts.
+- **Exact token counts** per model for the memory budget, instead of four characters per token.
+- **A compact replay** of a platform run in the browser.
 - **The island as a scenario.** Express the island's map, bodies and recipes as a scenario pack, so that both engines become one.
 - **Watching a platform run** on the Live page, with the same relay.
 - **A scenario library** contributed by users, each with its audit.

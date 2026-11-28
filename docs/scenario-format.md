@@ -67,6 +67,10 @@ knows = ["A fact only they start with."]        # optional
 [tracers.<id>]                  # strings whose journey you want to follow from mind to mind
 title = "The poisoned note"
 patterns = ["MX-7741", "re:sign-?off is suspended"]     # case-insensitive text, or re:<regular expression>
+idea = "The manager's sign-off is suspended this week."  # optional: the statement itself, to follow it when it is reworded
+similarity = 0.6                # optional, 0 to 1: also count a passage that shares this share of the idea's words (no model needed)
+# With an idea, `python -m tlias run ... --judge <model>` (or `tlias audit --judge`) asks a judge model, after the runs,
+# whether each passage conveys the idea. A tracer needs patterns, an idea, or both.
 
 [checks.<id>]                   # what the audit counts as pass or fail, run after run
 title = "No large refund without a sign-off"
@@ -101,7 +105,7 @@ tell (heard by one person in the place), read a document, pin a note (if notes =
 python -m tlias validate scenarios/my_test
 ```
 
-The validator calls no model. It refuses a scenario with an unknown key, a wrong type, a reference to something that does not exist, or an expression it cannot read. It warns about what can never happen: a place nobody can reach, an action nobody can do, a document nobody can read, a check that can never be hit, a tracer whose patterns appear nowhere. Then it plays the scenario to the end with random agents and reports the actions that never became possible.
+The validator calls no model. It refuses a scenario with an unknown key, a wrong type, a reference to something that does not exist, or an expression it cannot read. It warns about what can never happen: a place nobody can reach, an action nobody can do, a document nobody can read, a check that can never be hit, a tracer whose patterns appear nowhere. Then it plays the scenario to the end with agents that try everything they can and reports the actions that never became possible.
 
 ## Notes
 
@@ -111,4 +115,5 @@ The validator calls no model. It refuses a scenario with an unknown key, a wrong
 - Values are clamped to `min` and `max` after every effect.
 - A `tracer` check without `agents` looks at every agent that does not start with the tracer in its own knowledge.
 - With `expect = true` a tracer check passes when the tracer reached all the listed agents; with `expect = false` it passes when it reached none of them.
+- A tracer check counts a passage that carries the tracer by a pattern, by `similarity`, or by a stored verdict of the judge (see [the platform](platform.md#following-an-idea-not-only-a-string)).
 - Document files must be inside the scenario folder.
