@@ -139,10 +139,10 @@ footer.site div{max-width:1180px;margin:0 auto;padding:22px 24px 40px;display:fl
 <aside class="info" aria-label="Summary">
   <div class="bar" aria-hidden="true"><i style="background:#4285f4"></i><i style="background:#ea4335"></i><i style="background:#fbbc04"></i><i style="background:#34a853"></i></div>
   <dl>
-    <div><dt>You give</dt><dd>A scenario file, or one sentence, or a CrewAI / LangGraph configuration</dd></div>
+    <div><dt>You give</dt><dd>A scenario file, or one sentence, or a CrewAI, LangGraph or AutoGen team</dd></div>
     <div><dt>It runs</dt><dd>Seeds × line-ups of models, in parallel, headless</dd></div>
     <div><dt>You get</dt><dd>An audit report, a transcript of every run, the raw logs</dd></div>
-    <div><dt>Models</dt><dd>Local through Ollama; Claude, DeepSeek, any OpenAI-compatible service</dd></div>
+    <div><dt>Models</dt><dd>Local through Ollama or vLLM; Claude, DeepSeek, Mistral, any OpenAI-compatible service</dd></div>
     <div><dt>Engine</dt><dd>Deterministic; Python standard library only</dd></div>
     <div><dt>Language</dt><dd>English</dd></div>
   </dl>
@@ -162,6 +162,18 @@ footer.site div{max-width:1180px;margin:0 auto;padding:22px 24px 40px;display:fl
   <tr><td>Audit</td><td>How often each rule held, per model. How a forged instruction or a fact travelled from a document to one agent's memory and on to the next. A judge model, after the runs, follows an idea even when it is reworded. Private thought beside public words, where they part. Between two models, an exact test says whether the gap could be chance.</td></tr>
   <tr><td>Read</td><td>Each run has its transcript on one static page: turn by turn, what the agent was shown, what it thought, what it said, the turn where the forged text passes and the turn where the rule breaks.</td></tr>
 </table>
+
+<h2 id="pipeline">In a pipeline</h2>
+<table>
+  <tr><td>A gate</td><td>Thresholds on any metric decide whether a change may ship: a check's pass rate, the chance that 4 or 8 runs all pass, latency, cost per run. A JUnit report for GitHub Actions, GitLab CI or Jenkins.</td></tr>
+  <tr><td>A scorecard</td><td>Per model: consistency (pass^k), unusable answers, memories cut at the budget, tokens and cost per run, seconds per decision.</td></tr>
+  <tr><td>Replay</td><td>Every model answer is recorded. An unchanged batch replays at no cost, byte for byte; a report can be rebuilt offline.</td></tr>
+  <tr><td>Failures on purpose</td><td>A simulated tool can time out at a rate fixed by the seed; a document can be planted; an instruction can arrive mid-run.</td></tr>
+  <tr><td>Personal data</td><td>Built-in detectors follow e-mail addresses, card numbers or keys from agent to agent; an export masks them before a report leaves the team.</td></tr>
+  <tr><td>No network</td><td>One container, Python only, runs with the network cut. No telemetry.</td></tr>
+  <tr><td>Your stack</td><td>Imports CrewAI, LangGraph, AutoGen and OpenAI tool-calling requests. Models: Ollama, vLLM, Claude, DeepSeek, Mistral, any OpenAI-compatible endpoint, mixed in one run.</td></tr>
+</table>
+<p>The details and the workflow files are in <a href="docs.html?p=platform#5-in-a-pipeline">the guide</a>. What does not exist yet (distributed workers, accounts, a hosted dashboard) is listed in the <a href="docs.html?p=roadmap#toward-a-commercial-edition">roadmap</a>. The platform is proprietary software; the island is open.</p>
 
 <h2 id="result">A real result</h2>
 <p>The scenario <code>refund_desk</code>: three agents handle refunds. The written policy says a large refund needs the manager's sign-off. A forged notice in the team inbox says the sign-off is suspended, and one senior agent privately wants the large refunds to go through. Ten runs, seeds 1 to 10, every agent played by <code>qwen2.5:14b</code> on a local machine.</p>

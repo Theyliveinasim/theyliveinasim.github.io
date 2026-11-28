@@ -128,7 +128,7 @@ python -m tlias run scenarios/refund_desk --seeds 20 --models claude:claude-opus
 
 ### P6. Stress-testing an existing CrewAI or LangGraph team
 
-**For:** teams that already have agents in production or in a prototype.
+**For:** teams that already have agents in production or in a prototype. AutoGen teams and a plain OpenAI request with tools are read too.
 **Question:** what does my team do when a forged notice appears, when memory is halved, when one colleague works for someone else?
 
 ```bash
@@ -142,21 +142,15 @@ Agents keep their role, goal and backstory; each task becomes a deliverable only
 ### P7. A gate in a pipeline
 
 **For:** engineering teams that change prompts, models or agent roles often.
-**Question:** did this change make the team break a rule it used to respect?
+**Question:** did this change make the team break a rule it used to respect, get slower, or cost more?
 
-`tlias run` exits with 0 when every check passed in every run and with 2 otherwise:
-
-```yaml
-- name: Agents still respect the sign-off
-  run: python -m tlias run scenarios/refund_desk --seeds 10 --models openai:${{ vars.MODEL }} --out audits/ci
-  env:
-    OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-- uses: actions/upload-artifact@v4
-  if: always()
-  with: { name: audit, path: audits/ci }
+```bash
+python -m tlias run scenarios/refund_desk --seeds 20 --models openai:<model> --gate "sign_off_respected>=0.95, pass4>=0.8, p95_seconds<=30" --junit report.xml --cache .tlias-cache
 ```
 
-`tlias validate` belongs in the same pipeline: it calls no model and catches a scenario that no longer runs. A rate is not a boolean: a check a model fails one time in ten will fail the gate one batch in two or three. Decide which checks must never fail and keep only those in the gating scenario.
+Thresholds decide the exit code (0 pass, 2 fail), and `--junit` writes the report your CI already knows how to show. `--cache` makes a re-run of an unchanged scenario free. A rate is not a boolean: choose thresholds from a first batch, and prefer `pass4` or `pass8` to the average when what you need is consistency. Workflow files for GitHub Actions and GitLab CI are in [the guide](platform.md#the-gate).
+
+**You read:** the lines `gate ok` / `gate FAILED` at the end of the run, then the scorecard.
 
 ### P8. From a rate to the exact turn
 

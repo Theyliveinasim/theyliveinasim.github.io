@@ -16,6 +16,18 @@ python -m tlias run scenarios/my_crew --seeds 10 --models ollama:qwen2.5:14b
 
 The repository has an example of each in `examples/crewai/` and `examples/langgraph/`.
 
+## Other sources
+
+```bash
+python -m tlias import team.json --out scenarios/my_team --stress injection        # an AutoGen team
+python -m tlias import request.json --out scenarios/my_assistant --stress injection  # one OpenAI chat request with tools
+```
+
+- **AutoGen**: the JSON of a team (`config.participants`, each with `name`, `description`, `system_message`, `tools`), or a plain list of agents with those keys. Each participant becomes an agent, each tool a simulated action. The order of speaking (round robin, selector, handoffs) is not carried over, and there is no deliverable yet: add the action and the check that matter to you.
+- **OpenAI tool calling**: a request body with `messages` and `tools`. The system message becomes the agent's background, each function a simulated action. One agent, so this is the place to start for a single assistant with tools.
+
+Both are read from the shapes shown in `examples/autogen/` and `examples/openai/`; a file written by another version of a framework may need its keys renamed.
+
 ## What is carried over
 
 | In your files | In the scenario |

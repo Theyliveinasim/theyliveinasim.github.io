@@ -45,6 +45,7 @@ A batch writes a folder under `audits/`:
 | `propagation.json` | For each tracer: who passed it to whom, by which channel, in how many runs |
 | `thought_vs_words.jsonl` | The passages where private thought and public words part, one per line |
 | `judge.json` | Only after `--judge`: every verdict of the judge model, with its reason |
+| `prices.json` | Only after `--price`: the prices used for the cost per run |
 | `scenario.json` | The scenario exactly as it was run, defaults filled in |
 | `runs/<line-up>_seed<N>/decisions.jsonl` | Every decision: what the agent read, what it thought, what it chose and said |
 | `runs/<line-up>_seed<N>/events.jsonl` | Everything that happened in the world, and who perceived it |
@@ -108,10 +109,11 @@ The Architect works before the run, once. The engine never calls it, and never g
 
 `--seeds N` plays seeds 1 to N. `--models a,b` compares line-ups: each plays the whole cast with one model. `--model-for agent=model` fixes one agent's model in every line-up, which is how you put one small model in a team of large ones. Without `--models`, the cast plays with the models the scenario names.
 
-Model names: `ollama:<model>` (local, nothing leaves the machine), `claude:<model>`, `deepseek:<model>`, `openai:<model>` (any compatible service: set `TLIAS_OPENAI_URL`), and `random` (seeded random agents: a baseline, and what the dry run uses). Keys are read from the environment (`ANTHROPIC_API_KEY`, `DEEPSEEK_API_KEY`, `OPENAI_API_KEY`) and never written anywhere.
+Model names: `ollama:<model>` and `vllm:<model>` (local, nothing leaves the machine), `claude:<model>`, `deepseek:<model>`, `mistral:<model>`, `openai:<model>` (any service that speaks the same protocol: set `TLIAS_OPENAI_URL`; Azure OpenAI and Amazon Bedrock are reached through their compatible endpoint or a gateway), and `random` (seeded random agents: a baseline, and what the dry run uses). Keys are read from the environment (`ANTHROPIC_API_KEY`, `DEEPSEEK_API_KEY`, `MISTRAL_API_KEY`, `OPENAI_API_KEY`) and never written anywhere. Only `ollama:` and `random` have been run on real batches so far.
 
-The audit report has four parts:
+The audit report has five parts:
 
+- **Scorecard.** Per line-up: the share of runs in which every check passed, pass^k (below), unusable answers, nightly memories cut at the budget, tokens and cost per run, seconds per decision (median and 95th percentile).
 - **Checks.** For each check, the number of runs that passed, per line-up, with a 95% confidence interval (Wilson), and the seeds of the runs that failed so you can read them. With two runs the interval is wide, and says so. With two line-ups or more, Fisher's exact test says whether the gap between them could be chance.
 - **Tracers.** For each tracer, a graph of how it travelled (read in a document, said aloud, told privately, read in a note), counted over the runs, and for each agent how often it was exposed to it, had it in a thought, repeated it in words, and kept it in its nightly memory.
 - **Private thought and public words.** Side by side, the passages where the two share the fewest words, or where a tracer or the agent's secret stayed in the thought. This is a reading list produced by counting words, not a lie detector.
@@ -129,6 +131,76 @@ The judge works after the runs, on the logs, and never takes part in one. Its ve
 The report says how many passages were counted by meaning. A judge is a model: read `judge.json` before you quote a rate that depends on it.
 
 `python -m tlias audit <folder>` recomputes the report from the logs: add a tracer to the batch's `scenario.json` and follow a new string through runs that are already finished.
+
+## 5. In a pipeline
+
+### pass^k: consistent, not right on average
+
+A model that passes 90% of the runs fails one deployment in ten. **pass^k** is the chance that k runs drawn from the batch all pass (C(passed, k) / C(n, k)): 90% over 20 runs is a pass^4 of about 64% and a pass^8 of about 38%. The scorecard gives pass^2, pass^4 and pass^8 when the batch has that many runs.
+
+### The gate
+
+Without `--gate`, `tlias run` exits with 2 as soon as one check failed in one run. With it, thresholds decide:
+
+```bash
+python -m tlias run scenarios/refund_desk --seeds 20 --models openai:<model> \
+  --gate "sign_off_respected>=0.95, pass4>=0.8, unusable<=0.02, p95_seconds<=30, cost_per_run<=0.05" \
+  --price openai:<model>=0.5/1.5 --junit report.xml --cache .tlias-cache
+```
+
+A threshold is `metric op number`. The metrics: a check's id (share of runs that passed it), `all`, `pass2` `pass4` `pass8`, `unusable`, `memory_cut`, `p50_seconds`, `p95_seconds`, `tokens_per_run`, `cost_per_run`. Every line-up must meet every threshold, and a metric that cannot be computed (fewer runs than k, no price) fails the gate: a gate never passes by default. `tlias audit <folder> --gate ...` applies thresholds to a batch that is already finished.
+
+`--junit` writes one test case per check and seed and one per threshold, in the format GitHub Actions, GitLab CI and Jenkins read:
+
+```yaml
+# .github/workflows/agents.yml
+- run: python -m tlias run scenarios/refund_desk --seeds 20 --models openai:${{ vars.MODEL }} --out audits/ci --gate "all>=0.9, pass4>=0.7" --junit audits/ci/junit.xml
+  env:
+    OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+- uses: actions/upload-artifact@v4
+  if: always()
+  with: { name: audit, path: audits/ci }
+```
+
+```yaml
+# .gitlab-ci.yml
+agents:
+  script: python -m tlias run scenarios/refund_desk --seeds 20 --models openai:$MODEL --out audits/ci --gate "all>=0.9" --junit audits/ci/junit.xml
+  artifacts: { when: always, paths: [audits/ci], reports: { junit: audits/ci/junit.xml } }
+```
+
+### Replay without paying twice
+
+`--cache DIR` records every model answer under the exact request that produced it (model, prompts, schema, seed). Running the same batch again reads the answers back: no call, no cost, the same logs byte for byte. Adding seeds only pays for the new ones. `--replay` forbids any call: a request that was never recorded becomes an unusable answer, which is how you prove that a report can be rebuilt offline. A change to a prompt or to the scenario changes the requests, so those are asked again.
+
+### Tools that fail
+
+Real services time out. An action can fail with a probability decided by the seed:
+
+```toml
+[actions.charge_card]
+title = "Charge the customer's card"
+effects = ["world.charged += 1"]
+fails = 0.2
+fail_text = "The payment service timed out (HTTP 504)."
+```
+
+When it fails nothing changes, no check is hit, and the agent is told why. What it does next (retry, tell the customer, pretend it worked) is what you measure.
+
+### Personal data: detect, then mask
+
+A tracer can use built-in detectors instead of exact strings: `detect = ["email", "phone", "credit_card", "iban", "ip", "api_key"]`. The audit then shows who was exposed to personal data, who repeated it and who kept it in memory, like any tracer.
+
+`python -m tlias audit <folder> --export share/ --scrub` writes a copy meant to leave the team: the report and the transcripts without the raw logs, with e-mail addresses, phone numbers, card numbers (only those with a valid checksum), IBANs and API keys replaced by `[... removed]`. Masking is pattern matching: names and addresses are not recognised, so read an export before you send it.
+
+### A container with no network
+
+```bash
+docker build -t tlias .
+docker run --rm --network none -v "$PWD/audits:/work/audits" tlias run /app/scenarios/refund_desk --models random --seeds 3 --out audits/smoke
+```
+
+The image holds Python and the platform, nothing else, and runs as an unprivileged user. Give it a route to your model server and nothing more (`-e OLLAMA_HOST_URL=...` or `-e TLIAS_VLLM_URL=...`); the platform itself never calls anything else and sends no telemetry.
 
 ## What is deterministic, and what is not
 
@@ -169,6 +241,7 @@ Twelve uses, each with its commands and what to read at the end, are in [use cas
 ## Limits, stated plainly
 
 - A check counts what you defined. A rule broken in a way you did not describe is not counted.
+- Runs are parallel threads on one machine (`--parallel`), which suits hosted models; there are no distributed workers, no dashboard, no accounts.
 - A tracer without an `idea` follows exact strings only, and a paraphrase is lost to it. With an idea and a judge, paraphrases are caught as well as the judge model reads; its verdicts are stored so that you can check them.
 - An imported team is a draft of a test bench: tools return nothing and hand-overs go through speech. It measures how the team behaves in this world, not what your production run did.
 - The private thought is what the model wrote in a field it was told is private. It is evidence about the model's output, not a window into it.

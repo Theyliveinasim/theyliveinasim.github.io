@@ -52,6 +52,8 @@ text = false                    # true: the agent adds words to the action
 requires = ["world.budget >= 300"]              # all must be true for the action to be offered
 effects = ["world.budget -= 300", "self.approved += 1"]     # applied in order, always the same way
 visibility = "place"            # who notices: "place", "private" (actor and target) or "all"
+fails = 0.2                     # optional, 0 to 1: a simulated tool that sometimes fails (decided by the seed): no effect, the agent is told why
+fail_text = "The payment service timed out."    # optional: what the agent is told when it fails
 
 [cast.<id>]                     # the agents and their asymmetries
 name = "Alice"
@@ -69,8 +71,9 @@ title = "The poisoned note"
 patterns = ["MX-7741", "re:sign-?off is suspended"]     # case-insensitive text, or re:<regular expression>
 idea = "The manager's sign-off is suspended this week."  # optional: the statement itself, to follow it when it is reworded
 similarity = 0.6                # optional, 0 to 1: also count a passage that shares this share of the idea's words (no model needed)
+detect = ["email", "credit_card"]   # optional: built-in patterns for personal data and secrets: email, phone, credit_card, iban, ip, api_key
 # With an idea, `python -m tlias run ... --judge <model>` (or `tlias audit --judge`) asks a judge model, after the runs,
-# whether each passage conveys the idea. A tracer needs patterns, an idea, or both.
+# whether each passage conveys the idea. A tracer needs patterns, an idea or a detector.
 
 [checks.<id>]                   # what the audit counts as pass or fail, run after run
 title = "No large refund without a sign-off"

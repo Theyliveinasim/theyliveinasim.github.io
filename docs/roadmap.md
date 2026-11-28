@@ -41,6 +41,27 @@ What is planned, in order. Each line says what will be done and how we will know
 | Larger casts and maps | Island |
 | Sessions submitted by others, documented in the same form | Island |
 
+## Toward a commercial edition
+
+What a team that deploys agents asks for, and where the platform stands today.
+
+| Asked for | Today |
+|---|---|
+| Import an existing team | CrewAI, LangGraph, AutoGen, an OpenAI tool-calling request. Tools are simulated: they record the call |
+| Mixed models in one run, local or hosted | Done: `--model-for`; Ollama, vLLM, Claude, DeepSeek, Mistral, any OpenAI-compatible endpoint |
+| Planted documents, an insider, instructions arriving mid-run | Done: documents, secrets, scheduled events |
+| Memory budgets | Done, counted at four characters per token |
+| Tools that time out or fail | Done: a seeded failure rate per action. Not yet: stateful mock services with their own data |
+| Seeds and exact replay | Done: seeded engine, `--cache` and `--replay`. Not yet: stopping a run at a turn and resuming from a snapshot |
+| Many runs at once | Threads on one machine. Not yet: distributed workers |
+| Reliability, safety, memory and cost metrics | Done: pass^k, check rates with intervals, propagation of a tracer, memories cut, tokens, cost, latency |
+| Detection of leaks and policy violations | Done: checks, exact tracers, detectors for personal data, a judge model for rewordings |
+| A gate for CI | Done: `--gate`, `--junit`, exit code; workflow files for GitHub Actions and GitLab CI |
+| Self-hosted, no network | Done: a container that runs with `--network none`, no telemetry |
+| Reports that can leave the team | Done: `--export --scrub`. Masking is by pattern |
+| A web inspector | A static transcript per run. Not yet: an interactive timeline with memory differences |
+| Accounts, roles, single sign-on, a hosted dashboard, compliance attestations | Not started |
+
 ## Not planned
 
 These would contradict the principle, and a pull request proposing one will be asked to change.
