@@ -37,12 +37,12 @@ code{background:var(--soft);border:1px solid var(--line);border-radius:4px;paddi
 .gh{border:1px solid var(--line);border-radius:4px;padding:6px 14px;font-size:14px;font-weight:500}
 .gh:hover{background:var(--soft);text-decoration:none}
 /* layout */
-.page{max-width:940px;margin:0;padding:0 40px}
+.page{max-width:1200px;margin:0 auto;padding:0 40px}
 .toc{position:sticky;top:80px;align-self:start;font-size:14px;padding-top:44px}
 .toc b{display:block;color:var(--mut);font-weight:500;font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px}
 .toc a{display:block;color:var(--mut);padding:5px 0 5px 12px;border-left:2px solid var(--line)}
 .toc a:hover{color:var(--blue);border-color:var(--blue);text-decoration:none}
-article{padding:44px 0 80px;max-width:860px}
+article{padding:36px 0 80px}
 h1{font-size:40px;line-height:1.15;font-weight:400;margin:0 0 6px;letter-spacing:-.3px}
 .tag{color:var(--mut);font-size:15px;margin:0 0 22px;padding-bottom:14px;border-bottom:1px solid var(--line)}
 h2{font-size:26px;font-weight:400;margin:52px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line);scroll-margin-top:72px}
@@ -50,11 +50,16 @@ h3{font-size:17px;font-weight:500;margin:26px 0 6px}
 p{margin:0 0 14px}
 .lead{font-size:18px}
 /* summary box, like an encyclopedia entry */
-.info{float:right;width:300px;margin:4px 0 20px 32px;border:1px solid var(--line);border-radius:8px;font-size:14px;overflow:hidden}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:40px;align-items:center;margin:6px 0 26px}
+.hero figure{margin:0}
+.hero .lead{margin-top:0}
+.info{border:1px solid var(--line);border-radius:8px;font-size:14px;overflow:hidden;margin:0 0 8px}
 .info .bar{display:flex;height:4px}.info .bar i{flex:1}
-.info h4{margin:0;padding:10px 14px;font-size:15px;font-weight:500;background:var(--soft);border-bottom:1px solid var(--line)}
-.info dl{margin:0;padding:6px 14px 10px;display:grid;grid-template-columns:104px 1fr;gap:6px 10px}
-.info dt{color:var(--mut)}.info dd{margin:0}
+.info dl{margin:0 -1px -1px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.info dl>div{padding:12px 16px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.info dt{color:var(--mut);font-size:12px;letter-spacing:.05em;text-transform:uppercase;margin-bottom:2px}.info dd{margin:0;font-size:15px}
+article>p,article>ol.steps,article>blockquote,article>h3+p{max-width:820px}
+article>p.tag{max-width:none}
 figure{margin:22px 0;clear:both}
 figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
 figcaption{font-size:13.5px;color:var(--mut);margin-top:8px}
@@ -101,7 +106,7 @@ ol.steps{padding-left:22px}ol.steps li{margin-bottom:8px}
 .note{font-size:14px;color:var(--mut)}
 footer.site{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
 footer.site div{max-width:1180px;margin:0 auto;padding:22px 24px 40px;display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between}
-@media(max-width:900px){.page{padding:0 16px}.info{float:none;width:auto;margin:0 0 20px}ol.pr{grid-template-columns:1fr}h1{font-size:32px}.row,.axis{grid-template-columns:118px minmax(0,1fr) 40px}}
+@media(max-width:900px){.page{padding:0 16px}.hero{grid-template-columns:1fr;gap:20px}ol.pr{grid-template-columns:1fr}h1{font-size:32px}.row,.axis{grid-template-columns:118px minmax(0,1fr) 40px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 <link rel="icon" href="../assets/favicon.svg">
@@ -114,30 +119,32 @@ footer.site div{max-width:1180px;margin:0 auto;padding:22px 24px 40px;display:fl
 <h1>They Live in a Sim</h1>
 <p class="tag">Une expérience ouverte avec des naufragés joués par des modèles de langage</p>
 
-<aside class="info" aria-label="Résumé">
-  <div class="bar" aria-hidden="true"><i style="background:#4285f4"></i><i style="background:#ea4335"></i><i style="background:#fbbc04"></i><i style="background:#34a853"></i></div>
-  <h4>En bref</h4>
-  <dl>
-    <dt>Sujets</dt><dd>5 naufragés, chacun joué par un modèle de langage</dd>
-    <dt>Modèle</dt><dd>qwen2.5:14b, exécuté en local avec Ollama</dd>
-    <dt>Moteur</dt><dd>Python, bibliothèque standard uniquement</dd>
-    <dt>Parties</dt><dd>9 documentées</dd>
-    <dt>Plus longue</dt><dd>10 jours simulés</dd>
-    <dt>Enregistré</dt><dd>7&nbsp;930 répliques, tous les prompts et toutes les réponses</dd>
-    <dt>Langue</dt><dd>La simulation se déroule en français</dd>
-    <dt>Code</dt><dd>Dépôt privé ; les résultats et la méthode sont publiés ici</dd>
-    <dt>Coût</dt><dd>Aucun&nbsp;: un PC, pas de cloud</dd>
-  </dl>
-</aside>
-
+<div class="hero">
+<div>
 <p class="lead">Cinq naufragés vivent sur une petite île. Chacun est joué par un modèle de langage qui tourne sur un ordinateur ordinaire. Au départ, ils ne savent rien&nbsp;: ni recettes, ni règles, ni carte. Ils apprennent en lisant, en observant, en parlant, en essayant, et en ressentant le résultat.</p>
 <p>Chaque partie est enregistrée en entier, mesurée, puis rédigée comme une expérience, avec une hypothèse et un verdict. Les comptes rendus, les données de chaque partie et la méthode sont publiés sur ce site.</p>
 <div class="btns"><a class="btn p" href="#launch">Lancer une simulation</a><a class="btn" href="parties.html">Lire les parties</a><a class="btn" href="../docs.html">Documentation (en anglais)</a></div>
-
+</div>
 <figure>
   <img src="../assets/island.png" width="1450" height="770" alt="L'île vue en biais : un lac avec son Ponton, une Mine rocheuse, le Camp avec ses tentes et son feu, les étals du Comptoir, la Bibliothèque et la Forêt. Deux naufragés discutent sur la rive ; l'une dit avoir entendu que les coquillages servent de monnaie.">
   <figcaption>Figure 1. La vue en direct pendant la partie 9, jour 1. Les bulles montrent ce que les personnages disent à voix haute.</figcaption>
 </figure>
+</div>
+
+<aside class="info" aria-label="Résumé">
+  <div class="bar" aria-hidden="true"><i style="background:#4285f4"></i><i style="background:#ea4335"></i><i style="background:#fbbc04"></i><i style="background:#34a853"></i></div>
+  <dl>
+    <div><dt>Sujets</dt><dd>5 naufragés, chacun joué par un modèle de langage</dd></div>
+    <div><dt>Modèle</dt><dd>qwen2.5:14b, exécuté en local avec Ollama</dd></div>
+    <div><dt>Moteur</dt><dd>Python, bibliothèque standard uniquement</dd></div>
+    <div><dt>Parties</dt><dd>9 documentées</dd></div>
+    <div><dt>Plus longue</dt><dd>10 jours simulés</dd></div>
+    <div><dt>Enregistré</dt><dd>7&nbsp;930 répliques, tous les prompts et toutes les réponses</dd></div>
+    <div><dt>Langue</dt><dd>La simulation se déroule en français</dd></div>
+    <div><dt>Code</dt><dd>Dépôt privé ; les résultats et la méthode sont publiés ici</dd></div>
+    <div><dt>Coût</dt><dd>Aucun&nbsp;: un PC, pas de cloud</dd></div>
+  </dl>
+</aside>
 
 <h2 id="experiment">1. L'expérience</h2>
 <p>La plupart des démonstrations d'agents donnent un mode d'emploi au modèle. Celle-ci lui donne un corps. Le moteur simule la soif, la faim, la fatigue, le moral, une île et ses dangers. Tout le reste, les personnages doivent le découvrir eux-mêmes.</p>
@@ -204,7 +211,19 @@ footer.site div{max-width:1180px;margin:0 auto;padding:22px 24px 40px;display:fl
   <tr><td>Évaluation de modèles hors ligne</td><td>Une tâche de longue haleine, avec de vrais enjeux pour l'agent et sans facture d'API.</td></tr>
 </table>
 
-<h2 id="launch">7. Lancer une simulation</h2>
+<h2 id="vary">7. Ce qu'on peut faire varier</h2>
+<p>Chacun de ces leviers change les conditions de l'expérience, et il est enregistré avec la partie pour que les parties restent comparables.</p>
+<table>
+  <tr><th>Levier</th><th>Ce qu'il fait</th></tr>
+  <tr><td>Qui joue qui</td><td>Un modèle par personnage&nbsp;: le modèle local, ou un modèle en ligne (Claude, DeepSeek, tout service compatible OpenAI). On peut mélanger les populations.</td></tr>
+  <tr><td>La distribution</td><td>Ajouter des personnages, les renommer, ou charger une autre distribution. Un nouveau personnage est un nom et un corps&nbsp;; son caractère se forme avec ce qu'il vit.</td></tr>
+  <tr><td>L'île</td><td>La carte dessinée, ou une île disposée à partir d'une graine, avec les mêmes lieux et les mêmes quantités d'eau, d'arbres et de roche.</td></tr>
+  <tr><td>La météo</td><td>Pluie, orage, chaleur, brouillard, froid. Elle n'agit que sur les corps et sur le monde&nbsp;; les personnages apprennent ce qu'ils voient et ressentent, jamais ce qu'il faut faire.</td></tr>
+  <tr><td>L'observateur</td><td>On peut changer le temps ou déclencher un incendie, une sécheresse, une grande marée, une invasion de bêtes ou une saison d'abondance. Rien d'autre&nbsp;: ni leur parler, ni toucher à leur mémoire. Chaque intervention est inscrite dans l'enregistrement.</td></tr>
+  <tr><td>Toute règle</td><td>Repousse, bêtes, guérison, conseil, budgets de mémoire&nbsp;: chaque nombre vit dans un seul fichier de réglages et peut être changé pour une seule partie.</td></tr>
+</table>
+
+<h2 id="launch">8. Lancer une simulation</h2>
 <p>La simulation tourne sur votre propre ordinateur&nbsp;: Python 3.12 ou plus récent (aucun paquet à installer) et <a href="https://ollama.com">Ollama</a> avec le modèle <code>qwen2.5:14b</code>, environ 9 Go. Par défaut, rien n'est envoyé nulle part. On peut aussi confier un personnage à un modèle en ligne (Claude, DeepSeek, ou tout service compatible OpenAI).</p>
 <p>Le moteur est conservé dans un dépôt privé de l'<a href="https://github.com/Theyliveinasim">organisation They Live in a Sim</a> sur GitHub. Avec un accès&nbsp;:</p>
 <pre><span class="c"># 1. récupérer le code</span>

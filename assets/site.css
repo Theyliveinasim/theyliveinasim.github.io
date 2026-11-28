@@ -31,8 +31,8 @@ pre,code{font-family:"Roboto Mono",ui-monospace,Consolas,monospace}
 /* the pages of the local viewer bring their own menus: on the website there is only one */
 body.st #page{display:block !important;max-width:none !important;margin:0 !important}
 body.st #page>nav,body.st>header>nav,body.st .sv-top{display:none !important}
-body.st #page>main,body.st>main{max-width:1000px;margin:0;padding:8px 40px 90px}
-body.st>header{padding:22px 40px 6px;max-width:1000px;background:none;border:0;position:static}
+body.st #page>main,body.st>main{max-width:1160px !important;margin:0 auto !important;padding:8px 40px 90px}
+body.st>header{padding:22px 40px 6px;max-width:1160px;margin:0 auto;background:none;border:0;position:static}
 html.st-embed body{padding:0}
 
 @media (max-width:900px){

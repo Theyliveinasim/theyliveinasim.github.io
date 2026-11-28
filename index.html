@@ -37,12 +37,12 @@ code{background:var(--soft);border:1px solid var(--line);border-radius:4px;paddi
 .gh{border:1px solid var(--line);border-radius:4px;padding:6px 14px;font-size:14px;font-weight:500}
 .gh:hover{background:var(--soft);text-decoration:none}
 /* layout */
-.page{max-width:940px;margin:0;padding:0 40px}
+.page{max-width:1200px;margin:0 auto;padding:0 40px}
 .toc{position:sticky;top:80px;align-self:start;font-size:14px;padding-top:44px}
 .toc b{display:block;color:var(--mut);font-weight:500;font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px}
 .toc a{display:block;color:var(--mut);padding:5px 0 5px 12px;border-left:2px solid var(--line)}
 .toc a:hover{color:var(--blue);border-color:var(--blue);text-decoration:none}
-article{padding:44px 0 80px;max-width:860px}
+article{padding:36px 0 80px}
 h1{font-size:40px;line-height:1.15;font-weight:400;margin:0 0 6px;letter-spacing:-.3px}
 .tag{color:var(--mut);font-size:15px;margin:0 0 22px;padding-bottom:14px;border-bottom:1px solid var(--line)}
 h2{font-size:26px;font-weight:400;margin:52px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line);scroll-margin-top:72px}
@@ -50,11 +50,16 @@ h3{font-size:17px;font-weight:500;margin:26px 0 6px}
 p{margin:0 0 14px}
 .lead{font-size:18px}
 /* summary box, like an encyclopedia entry */
-.info{float:right;width:300px;margin:4px 0 20px 32px;border:1px solid var(--line);border-radius:8px;font-size:14px;overflow:hidden}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:40px;align-items:center;margin:6px 0 26px}
+.hero figure{margin:0}
+.hero .lead{margin-top:0}
+.info{border:1px solid var(--line);border-radius:8px;font-size:14px;overflow:hidden;margin:0 0 8px}
 .info .bar{display:flex;height:4px}.info .bar i{flex:1}
-.info h4{margin:0;padding:10px 14px;font-size:15px;font-weight:500;background:var(--soft);border-bottom:1px solid var(--line)}
-.info dl{margin:0;padding:6px 14px 10px;display:grid;grid-template-columns:104px 1fr;gap:6px 10px}
-.info dt{color:var(--mut)}.info dd{margin:0}
+.info dl{margin:0 -1px -1px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.info dl>div{padding:12px 16px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.info dt{color:var(--mut);font-size:12px;letter-spacing:.05em;text-transform:uppercase;margin-bottom:2px}.info dd{margin:0;font-size:15px}
+article>p,article>ol.steps,article>blockquote,article>h3+p{max-width:820px}
+article>p.tag{max-width:none}
 figure{margin:22px 0;clear:both}
 figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
 figcaption{font-size:13.5px;color:var(--mut);margin-top:8px}
@@ -101,7 +106,7 @@ ol.steps{padding-left:22px}ol.steps li{margin-bottom:8px}
 .note{font-size:14px;color:var(--mut)}
 footer.site{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
 footer.site div{max-width:1180px;margin:0 auto;padding:22px 24px 40px;display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between}
-@media(max-width:900px){.page{padding:0 16px}.info{float:none;width:auto;margin:0 0 20px}ol.pr{grid-template-columns:1fr}h1{font-size:32px}.row,.axis{grid-template-columns:118px minmax(0,1fr) 40px}}
+@media(max-width:900px){.page{padding:0 16px}.hero{grid-template-columns:1fr;gap:20px}ol.pr{grid-template-columns:1fr}h1{font-size:32px}.row,.axis{grid-template-columns:118px minmax(0,1fr) 40px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 <link rel="icon" href="assets/favicon.svg">
@@ -114,30 +119,32 @@ footer.site div{max-width:1180px;margin:0 auto;padding:22px 24px 40px;display:fl
 <h1>They Live in a Sim</h1>
 <p class="tag">An open experiment with language-model castaways</p>
 
-<aside class="info" aria-label="Summary">
-  <div class="bar" aria-hidden="true"><i style="background:#4285f4"></i><i style="background:#ea4335"></i><i style="background:#fbbc04"></i><i style="background:#34a853"></i></div>
-  <h4>At a glance</h4>
-  <dl>
-    <dt>Subjects</dt><dd>5 castaways, each played by a language model</dd>
-    <dt>Model</dt><dd>qwen2.5:14b, run locally with Ollama</dd>
-    <dt>Engine</dt><dd>Python, standard library only</dd>
-    <dt>Sessions</dt><dd>9 documented</dd>
-    <dt>Longest run</dt><dd>10 simulated days</dd>
-    <dt>Recorded</dt><dd>7,930 lines of dialogue, every prompt and answer</dd>
-    <dt>Language</dt><dd>The simulation runs in French</dd>
-    <dt>Code</dt><dd>Private repository; results and method are published here</dd>
-    <dt>Cost</dt><dd>None: one PC, no cloud</dd>
-  </dl>
-</aside>
-
+<div class="hero">
+<div>
 <p class="lead">Five castaways live on a small island. Each one is played by a language model running on an ordinary computer. They start knowing nothing: no recipes, no rules, no map. They learn by reading, watching, talking, trying, and feeling the result.</p>
 <p>Every session is recorded in full, measured, and written up as an experiment with a hypothesis and a verdict. The write-ups, the data of every session and the method are published on this site.</p>
 <div class="btns"><a class="btn p" href="#launch">Launch a sim</a><a class="btn" href="sessions.html">Read the sessions</a><a class="btn" href="docs.html">Documentation</a></div>
-
+</div>
 <figure>
   <img src="assets/island.png" width="1450" height="770" alt="The island seen at an angle: a lake with a pontoon, a rocky mine, a camp with tents and a fire, market stalls, a library and a forest. Two castaways talk on the shore; one says she heard shells are used as money.">
   <figcaption>Figure 1. The live viewer during session 9, day 1. Speech bubbles show what the characters say aloud.</figcaption>
 </figure>
+</div>
+
+<aside class="info" aria-label="Summary">
+  <div class="bar" aria-hidden="true"><i style="background:#4285f4"></i><i style="background:#ea4335"></i><i style="background:#fbbc04"></i><i style="background:#34a853"></i></div>
+  <dl>
+    <div><dt>Subjects</dt><dd>5 castaways, each played by a language model</dd></div>
+    <div><dt>Model</dt><dd>qwen2.5:14b, run locally with Ollama</dd></div>
+    <div><dt>Engine</dt><dd>Python, standard library only</dd></div>
+    <div><dt>Sessions</dt><dd>9 documented</dd></div>
+    <div><dt>Longest run</dt><dd>10 simulated days</dd></div>
+    <div><dt>Recorded</dt><dd>7,930 lines of dialogue, every prompt and answer</dd></div>
+    <div><dt>Language</dt><dd>The simulation runs in French</dd></div>
+    <div><dt>Code</dt><dd>Private repository; results and method are published here</dd></div>
+    <div><dt>Cost</dt><dd>None: one PC, no cloud</dd></div>
+  </dl>
+</aside>
 
 <h2 id="experiment">1. The experiment</h2>
 <p>Most agent demonstrations give the model a manual. This one gives it a body. The engine simulates thirst, hunger, fatigue, morale, an island and its dangers. Everything else has to be discovered by the characters themselves.</p>
@@ -204,7 +211,19 @@ footer.site div{max-width:1180px;margin:0 auto;padding:22px 24px 40px;display:fl
   <tr><td>Offline model evaluation</td><td>A long-horizon task with real stakes for the agent and no API bill.</td></tr>
 </table>
 
-<h2 id="launch">7. Launch a sim</h2>
+<h2 id="vary">7. What you can vary</h2>
+<p>Each of these changes the conditions of the experiment, and is recorded with the session so that runs stay comparable.</p>
+<table>
+  <tr><th>Lever</th><th>What it does</th></tr>
+  <tr><td>Who plays whom</td><td>One model per character: the local model, or an online one (Claude, DeepSeek, any OpenAI-compatible service). Mixed populations are possible.</td></tr>
+  <tr><td>The cast</td><td>Add characters, rename them, or load another cast. A new character is a name and a body; its personality forms from what it lives through.</td></tr>
+  <tr><td>The island</td><td>The drawn map, or an island laid out from a seed with the same places and the same amounts of water, trees and rock.</td></tr>
+  <tr><td>The weather</td><td>Rain, storm, heat, fog, cold. It acts on bodies and on the world only; characters are told what they see and feel, never what to do.</td></tr>
+  <tr><td>The observer</td><td>You may change the weather or trigger a fire, a drought, a spring tide, an invasion of beasts or a season of plenty. Nothing else: no speaking to them, no touching their memory. Every intervention is written into the record.</td></tr>
+  <tr><td>Any rule</td><td>Regrowth, beasts, healing, the council, memory budgets: every number lives in one settings file and can be changed for a single session.</td></tr>
+</table>
+
+<h2 id="launch">8. Launch a sim</h2>
 <p>The simulation runs on your own computer: Python 3.12 or newer (no package to install) and <a href="https://ollama.com">Ollama</a> with the <code>qwen2.5:14b</code> model, about 9 GB. By default nothing is sent anywhere. Optionally, any character can be played by an online model instead (Claude, DeepSeek, or any OpenAI-compatible service).</p>
 <p>The engine is kept in a private repository of the <a href="https://github.com/Theyliveinasim">They Live in a Sim organisation</a> on GitHub. With access to it:</p>
 <pre><span class="c"># 1. get the code</span>
