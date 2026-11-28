@@ -136,20 +136,18 @@ The setup page, or `--langue`, sets the language the characters think and speak 
 
 ## Publishing a session live
 
-`--publier`, or the checkbox on the setup page, broadcasts the running session on the [Live page](https://theyliveinasim.com/live.html) of the website, and on its home page.
+`--publier`, or the checkbox on the setup page, streams the running session to the [Live page](https://theyliveinasim.com/live.html) of the website and to its home page. Visitors see the same isometric island as the local page, a few seconds behind, with the events, every character's gauges, thoughts and memories, the milestones of the session and the gauges over time. They cannot pause, speed up or intervene: the Live page has no command at all.
 
-How it works: every two minutes, your computer writes the film of the last two minutes (positions, gauges, thoughts, speech, events: what the island page shows, nothing else) and pushes it with git to the `live` branch of the website repository. The Live page fetches that segment and replays it at the pace it happened, with the same isometric island as the local page. Viewers are therefore about two to four minutes behind the island.
+How it works: every three seconds your computer sends what the island page has just received to the relay (`https://live.theyliveinasim.com`, a Cloudflare Worker described in `cloud/relay/`), over an ordinary outgoing HTTPS request. The relay pushes it at once to every visitor over a WebSocket.
 
 What this means for the computer that runs the session:
 
-- it only makes outgoing requests; the website is static files and nothing can connect back to your computer;
-- the Live page has no pause, speed or intervention button, and there is no channel through which it could send one;
-- API keys, file paths and local settings are never part of a segment;
-- everything broadcast is public, in the language the characters speak.
+- it only makes outgoing requests; nothing can connect back to it, and the relay never listens to visitors;
+- publishing needs a personal key, given by the owner of the website and revocable. Put it in the `TLIAS_PUBLISH_KEY` environment variable or in the file `.theyliveinasim/publish_key` of your user folder; it is never written into the project;
+- API keys of language models, file paths and local settings are never part of the stream;
+- everything streamed is public, in the language the characters speak.
 
-The `live` branch holds a single commit, replaced at each push, so the website's history does not grow and the site is not rebuilt.
-
-This way of publishing needs push access to the website repository, so it is for the maintainers. For other people, the relay in `cloud/relay/` gives each publisher a personal, revocable key; it currently carries simple snapshots, not the film.
+Without a key nothing is published. If the relay cannot be reached the session simply continues, and the stream resumes by itself.
 
 ## The island page
 
