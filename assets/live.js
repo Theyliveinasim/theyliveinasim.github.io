@@ -55,7 +55,8 @@
       }).join("") + '</table><p class="mut">' + T.fr + " " + T.refresh + "</p>";
   }
   function charger() {
-    var u = B + "live/" + (id ? encodeURIComponent(id) + ".json" : "index.json") + "?t=" + Date.now();
+    var api = (window.TLIAS_LIVE_API || "").replace(/\/$/, "");
+    var u = api ? api + "/live" + (id ? "/" + encodeURIComponent(id) : "") : B + "live/" + (id ? encodeURIComponent(id) + ".json" : "index.json") + "?t=" + Date.now();
     fetch(u, { cache: "no-store" }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) { id ? une(d) : liste(d); }).catch(function () { if (!id) liste([]); else box.innerHTML = "<p>" + T.none + "</p>"; });
   }
   charger(); setInterval(charger, 60000);

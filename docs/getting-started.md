@@ -74,6 +74,7 @@ All flags belong to `src/main.py`. Flag names are French; they are listed here e
 | `--nouveau NAME[,SEX[,AGE]]` | Create one more character: `--nouveau "Zoé,femme,31"`. Its measurements are drawn from its name, so the same name always gives the same body. Repeatable |
 | `--langue fr\|en\|es\|de\|it\|pt\|nl` | The language the characters think, speak and write their memories in. The engine's own prompts and event sentences stay in French |
 | `--publier [SECONDS]` | Publish the state of the session to the Live page of the website every `SECONDS` seconds (180 by default). Needs the website repository checked out next to this one, and push access to it |
+| `--reseau` | Let other devices on the local network watch the session (read-only). Without it the island page is served to this computer only |
 | `--salon` | Open the session setup page first: characters, models, island, weather. See [Creating a session](#creating-a-session) |
 | `--taille SIZE` | Size of the island: `petite` (16×12), `normale` (20×15), `grande` (28×20), `immense` (36×26), or `WxH` such as `24x18`. An island of another size is always laid out from a seed |
 | `--carte aleatoire[:SEED]` | Draw the island from a seed instead of using the map of `config.toml`. Without a seed, the session seed is used |
@@ -134,6 +135,8 @@ The program was built and run end to end with the engine test mode (setup page, 
 The setup page, or `--langue`, sets the language the characters think and speak in: French, English, Spanish, German, Italian, Portuguese or Dutch. It adds one line to each character's fixed prompt. The engine itself still writes in French: the prompts the model reads, the event sentences of the journal and the island page are French, and the characters answer in the chosen language. A fully translated engine is on the [roadmap](roadmap.md). No real session has been played in another language yet, so how well a model keeps to the language is not known.
 
 ## Publishing a session live
+
+There are two ways to publish. The owner of the website can write directly to its repository. Everyone else publishes through the relay (`cloud/relay/`): the owner gives you a personal key, you put the relay's address in `[publication] url` of `config.toml` and the key in the `TLIAS_PUBLISH_KEY` environment variable. Either way, your computer only makes outgoing requests.
 
 `--publier`, or the checkbox on the setup page, sends a snapshot of the running session to the website every few minutes: game time, weather, where everyone is, gauges, last thought, the latest events and the options the session was started with. The [Live page](https://theyliveinasim.com/live.html) lists published sessions and shows the latest snapshot, a few minutes behind the island. It is public. Nothing is sent unless you ask for it, and API keys are never part of it.
 
@@ -220,16 +223,15 @@ On the live page: a cream bubble is speech, a cloud bubble is a thought that nob
 
 ## Watching from another device (LAN)
 
-In `config.toml`, `[serveur] hote` is `"0.0.0.0"` by default, which makes the viewer reachable from the other devices of your local network. The addresses to use are printed at startup. From a phone or another computer, open `http://<address of the machine>:8765`.
+By default the island page is served to this computer only. To let other devices on your local network watch:
 
-To restrict the viewer to the machine itself:
-
-```toml
-[serveur]
-hote = "127.0.0.1"
+```bash
+python src/main.py --reseau
 ```
 
-The viewer has no authentication. Read [SECURITY.md](../SECURITY.md) before running it on a network you do not control.
+The console prints the address to open, of the form `http://<address of this PC>:8765`. Those devices can look at everything, including the characters' thoughts, but they cannot pause, change the speed, intervene on the weather or create a session: commands are accepted only from this computer. If a device cannot connect, the Windows firewall is the usual cause: allow Python on private networks.
+
+To show a session to people outside your home, publish it instead: see [Publishing a session live](#publishing-a-session-live).
 
 ## Replay
 
