@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Survie IA — les parties</title>
+<style>
+  :root{--fond:#ffffff;--carte:#f8f9fa;--bord:#dadce0;--texte:#202124;--doux:#5f6368;--or:#1a73e8;--vert:#188038;--bleu:#1a73e8;--rouge:#d93025}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--fond);color:var(--texte);font:17px/1.65 "Segoe UI",system-ui,sans-serif}
+  #page{display:grid;grid-template-columns:260px minmax(0,1fr);max-width:1400px;margin:0 auto}
+  nav{position:sticky;top:0;align-self:start;height:100vh;overflow:auto;padding:18px 14px;border-right:1px solid var(--bord);background:#f8f9fa}
+  nav h1{font-size:20px;margin:0 0 4px;color:var(--or)}
+  nav p{margin:0 0 12px;font-size:13px;color:var(--doux)}
+  nav a{display:block;padding:4px 8px;border-radius:6px;color:var(--texte);text-decoration:none;font-size:14.5px}
+  nav a:hover{background:var(--carte)}
+  nav .haut{background:var(--carte);border:1px solid var(--bord);margin-bottom:6px;font-weight:600}
+  nav h2{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--doux);margin:14px 0 4px 8px}
+  main{padding:10px 34px 100px;min-width:0;max-width:980px}
+  article header{margin:26px 0 10px}
+  .date{color:var(--doux);font-size:14px}
+  article h1{font-size:32px;line-height:1.25;margin:6px 0 10px;color:var(--or)}
+  .chapo{font-size:19px;color:#3c4043}
+  h2{margin:46px 0 10px;font-size:24px;color:var(--or);border-bottom:1px solid var(--bord);padding-bottom:6px}
+  h3{margin:24px 0 6px;font-size:18px;color:var(--bleu)}
+  p{margin:9px 0} a{color:var(--bleu)}
+  table{border-collapse:collapse;width:100%;margin:12px 0;font-size:15px}
+  th,td{border:1px solid var(--bord);padding:6px 10px;text-align:left;vertical-align:top}
+  th{background:#e8f0fe;color:var(--or);font-weight:600}
+  td.n{text-align:right;font-variant-numeric:tabular-nums}
+  code{background:#f8f9fa;border:1px solid var(--bord);border-radius:4px;padding:1px 5px;font:13.5px Consolas,monospace;color:var(--vert)}
+  blockquote{margin:12px 0;padding:8px 16px;border-left:4px solid var(--bleu);background:var(--carte);border-radius:6px;font-style:italic}
+  blockquote cite{display:block;font-style:normal;color:var(--doux);font-size:14px;margin-top:4px}
+  .note{background:#e6f4ea;border-left:4px solid var(--vert);padding:10px 14px;border-radius:6px;margin:14px 0}
+  .garde{background:#fef7e0;border-left:4px solid var(--or);padding:10px 14px;border-radius:6px;margin:14px 0}
+  .alerte{background:#fce8e6;border-left:4px solid var(--rouge);padding:10px 14px;border-radius:6px;margin:14px 0}
+  .echange{background:var(--carte);border:1px solid var(--bord);border-radius:10px;padding:12px 16px;margin:12px 0}
+  .echange .q{color:var(--or);font-weight:600}
+  .echange .r{margin-top:6px}
+  .fil{list-style:none;padding:0;margin:10px 0;border-left:2px solid var(--bord)}
+  .fil li{position:relative;padding:3px 0 3px 18px}
+  .fil li::before{content:"";position:absolute;left:-6px;top:12px;width:10px;height:10px;border-radius:50%;background:var(--bleu)}
+  .fil li.fort::before{background:var(--or)}
+  .fil b.h{display:inline-block;min-width:54px;color:var(--doux);font-weight:600;font-variant-numeric:tabular-nums}
+  .tag{display:inline-block;font-size:12.5px;padding:1px 8px;border-radius:10px;background:#e8f0fe;color:var(--doux);margin-right:4px}
+  @media (max-width:820px){#page{grid-template-columns:1fr}nav{position:static;height:auto;border-right:0;border-bottom:1px solid var(--bord)}main{padding:10px 16px 60px}}
+
+<style>
+  .cartes{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin:14px 0}
+  .carte{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--texte);display:block}
+  .carte:hover{border-color:var(--or)}
+  .carte h3{margin:4px 0 6px;color:var(--or);font-size:18px}
+  .carte p{margin:6px 0;font-size:15px;color:#3c4043}
+  .carte .meta{font-size:13px;color:var(--doux)}
+  .en-cours{color:var(--vert);font-weight:600}
+  .filtres{margin:10px 0;display:flex;gap:8px;flex-wrap:wrap}
+  .filtres button{background:var(--carte);color:var(--texte);border:1px solid var(--bord);border-radius:8px;padding:5px 12px;cursor:pointer;font:inherit;font-size:14px}
+  .filtres button.on{border-color:var(--or);color:var(--or)}
+  tr.lien{cursor:pointer} tr.lien:hover td{background:#f1f3f4}
+  .mort{color:var(--rouge)}
+  .voy{display:grid;grid-template-columns:minmax(150px,300px) 1fr 104px;gap:6px 12px;align-items:center;margin:14px 0 6px}
+  .voy a{color:var(--texte);text-decoration:none;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .voy a:hover{color:var(--or)} .voy a small{color:var(--doux)}
+  .piste{position:relative;height:18px;background:#f8f9fa;border-radius:4px}
+  .piste i{position:absolute;left:0;top:0;bottom:0;background:#1a73e8;border-radius:0 4px 4px 0}
+  .piste i.stop{background:repeating-linear-gradient(135deg,#5f6368 0 6px,#dadce0 6px 12px)}
+  .piste i.vif{background:#188038}
+  .piste b{position:absolute;top:-3px;bottom:-3px;width:2px;background:#d93025;box-shadow:0 0 0 1px var(--fond)}
+  .voy .val{font-size:14px;color:var(--doux);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .legende{font-size:13px;color:var(--doux);display:flex;gap:16px;flex-wrap:wrap;margin:4px 0 18px}
+  .legende i{display:inline-block;width:22px;height:10px;border-radius:2px;vertical-align:middle;margin-right:6px}
+  .carte .vie{height:6px;border-radius:3px;background:#e8eaed;margin:10px 0 6px;overflow:hidden}
+  .carte .vie i{display:block;height:100%;background:#1a73e8}
+  @media (max-width:700px){.voy{grid-template-columns:1fr 70px}.voy a{grid-column:1/-1}}
+</style>
+<link rel="icon" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<div id="page">
+<nav>
+  <h1>🏝️ Survie IA</h1>
+  <p>Cinq naufragés joués par un modèle local. Chaque partie est une expérience : ce qu'on a changé, ce qui s'est passé, ce qu'on en a appris.</p>
+  <a class="haut" href="index.html">▶ La partie en direct</a>
+  <a class="haut" href="parties.html">🎬 Toutes les parties</a>
+  <a class="haut" href="journal.html">📰 Journal de bord</a>
+  <a class="haut" href="wiki.html">📖 Wiki du projet</a>
+  <a class="haut" href="cerveau.html">🧠 Comment ils pensent</a>
+  <a class="haut" href="stats.html">📊 Statistiques en direct</a>
+  <h2>Cette page</h2>
+  <a href="#fil">Le fil des expériences</a>
+  <a href="#toutes">Toutes les parties</a>
+</nav>
+<main>
+<header style="margin:26px 0 10px">
+  <h1 style="font-size:32px;color:var(--or);margin:6px 0">Le voyage, partie après partie</h1>
+  <p class="chapo">Chaque partie ci-dessous a sa page : l'hypothèse testée, ce qui avait changé dans le jeu, le récit comme un film (actes, scènes, voix off de la nuit), puis les faits, les personnages, les potins et toutes les statistiques.</p>
+</header>
+<h2 id="fil">Le fil des expériences</h2>
+<h3>Combien de temps ils ont tenu</h3>
+<p class="date">Une ligne par partie marquante, de la plus ancienne à la plus récente. La longueur est le temps simulé jusqu'à la mort du dernier (ou jusqu'à l'arrêt). Chaque trait rouge est une mort.</p>
+<div id="voyage" class="voy"></div>
+<div class="legende"><span><i style="background:#1a73e8"></i>tous morts</span><span><i style="background:repeating-linear-gradient(135deg,#5f6368 0 6px,#dadce0 6px 12px)"></i>arrêtée avant la fin</span><span><i style="background:#188038"></i>en cours</span><span><i style="width:2px;background:#d93025"></i>une mort</span></div>
+<h3>Les expériences</h3>
+<p class="date">De la plus récente à la plus ancienne. Celle en cours est en vert.</p>
+<div id="majeures" class="cartes"><p>Chargement…</p></div>
+<h2 id="toutes">Toutes les parties</h2>
+<div class="filtres"><button data-f="vraies" class="on">Avec le modèle</button><button data-f="longues">Au moins un jour</button><button data-f="factices">Tests (faux modèle)</button><button data-f="tout">Tout</button></div>
+<table id="table"><tr><th>Partie</th><th>Jours</th><th>Morts</th><th>Encore en vie</th><th class="n">Répliques</th><th class="n">Appels au modèle</th></tr></table>
+</main>
+</div>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let TOUT=[],filtre="vraies",MAXD=24;
+function statut(r){return r.en_cours?'<span class="en-cours">● en cours</span>':r.terminee?"terminée : plus personne en vie":r.jours>=1&&r.morts&&r.morts.length?"interrompue":"interrompue (essai)"}
+const heures=t=>{const m=/J(\d+)[ _](\d\d):?(\d\d)/.exec(t||"");return m?Math.max(0,(m[1]-1)*24+ +m[2]+m[3]/60-6.5):0};
+const duree=r=>Math.max(heures(r.dernier),...(r.morts||[]).map(m=>heures(m.t)));
+const enJours=h=>h>=24?(h/24).toFixed(1).replace(".",",")+" j":Math.round(h)+" h";
+function voyage(L){const M=Math.max(...L.map(duree),24);
+  $("#voyage").innerHTML=L.slice().reverse().map(r=>{const d=duree(r);return `<a href="partie.html?d=${encodeURIComponent(r.id)}" title="${esc(r.accroche||"")}">${esc(r.titre||r.date)} <small>${esc(r.date.slice(0,5))}</small></a>
+  <div class="piste" role="img" aria-label="${esc(enJours(d))}, ${(r.morts||[]).length} morts"><i class="${r.en_cours?"vif":r.terminee?"":"stop"}" style="width:${(100*d/M).toFixed(1)}%"></i>${(r.morts||[]).map(m=>`<b style="left:calc(${(100*heures(m.t)/M).toFixed(1)}% - 1px)" title="${esc(m.nom)} — ${esc(m.t)}"></b>`).join("")}</div>
+  <span class="val">${r.en_cours?"jour "+r.jours:r.jours+" jour"+(r.jours>1?"s":"")} · ${(r.morts||[]).length} ✝</span>`}).join("")}
+function carte(r){return `<a class="carte" href="partie.html?d=${encodeURIComponent(r.id)}"><div class="meta">${esc(r.date)} · ${statut(r)}</div><h3>${esc(r.titre||"Partie du "+r.date)}</h3><p>${esc(r.accroche||"")}</p>
+  <div class="vie"><i style="width:${Math.min(100,100*duree(r)/MAXD).toFixed(0)}%"></i></div><div class="meta">${r.jours} jour${r.jours>1?"s":""} · ${r.dialogues} répliques · ${(r.morts||[]).length} mort${(r.morts||[]).length>1?"s":""}${(r.morts||[]).length?" ("+r.morts.map(m=>esc(m.nom)).join(", ")+")":""}</div></a>`}
+function ligne(r){if(r.erreur)return `<tr><td>${esc(r.date)}</td><td colspan="5">illisible</td></tr>`;
+  return `<tr class="lien" onclick="location='partie.html?d=${encodeURIComponent(r.id)}'"><td>${esc(r.date)}${r.factice?' <span class="tag">test</span>':""}${r.titre?" · <b>"+esc(r.titre)+"</b>":""} ${r.en_cours?'<span class="en-cours">● en cours</span>':""}</td>
+  <td>${r.jours}</td><td class="mort">${(r.morts||[]).map(m=>esc(m.nom)+" <small>("+esc(m.t)+")</small>").join(", ")}</td><td>${esc((r.vivants||[]).join(", "))}</td>
+  <td class="n">${r.dialogues??""}</td><td class="n">${r.llm&&r.llm.appels&&!r.factice?r.llm.appels.toLocaleString("fr"):""}</td></tr>`}
+function rendre(){const L=TOUT.filter(r=>filtre==="tout"||(filtre==="factices"?r.factice:!r.factice&&(filtre!=="longues"||r.jours>=2||r.en_cours)));
+  $("#table").innerHTML='<tr><th>Partie</th><th>Jours</th><th>Morts</th><th>Encore en vie</th><th class="n">Répliques</th><th class="n">Appels au modèle</th></tr>'+L.map(ligne).join("")}
+document.querySelectorAll(".filtres button").forEach(b=>b.onclick=()=>{filtre=b.dataset.f;document.querySelectorAll(".filtres button").forEach(x=>x.classList.toggle("on",x===b));rendre()});
+fetch("data/sessions.json",{cache:"no-store"}).then(r=>r.json()).then(L=>{TOUT=L;
+  const maj=L.filter(r=>!r.factice&&(r.majeure||r.en_cours));
+  MAXD=Math.max(...maj.map(duree),24);voyage(maj);
+  $("#majeures").innerHTML=maj.map(carte).join("")||"<p>Aucune partie encore.</p>";rendre()}).catch(e=>$("#majeures").textContent="Impossible de charger les parties : "+e);
+</script>
+</body>
+</html>

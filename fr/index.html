@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>They Live in a Sim — une expérience ouverte avec des naufragés joués par des modèles de langage</title>
+<meta name="description" content="Une expérience ouverte : cinq naufragés sur une île, chacun joué par un modèle de langage local. Au départ, ils ne savent rien. Chaque partie est enregistrée, mesurée et racontée comme une histoire.">
+<link rel="canonical" href="https://theyliveinasim.com/fr/">
+<link rel="alternate" hreflang="fr" href="https://theyliveinasim.com/fr/">
+<link rel="alternate" hreflang="en" href="https://theyliveinasim.com/">
+<meta property="og:title" content="They Live in a Sim">
+<meta property="og:description" content="Cinq naufragés, un modèle de langage local, rien de connu d'avance. Une expérience ouverte à lancer sur son propre ordinateur.">
+<meta property="og:image" content="https://theyliveinasim.com/assets/island.png">
+<meta property="og:url" content="https://theyliveinasim.com/fr/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,700;1,400&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#1a73e8;--gblue:#4285f4;--red:#ea4335;--yellow:#fbbc04;--green:#34a853;--ink:#202124;--mut:#5f6368;--line:#dadce0;--soft:#f8f9fa}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.65 Roboto,system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+code,pre{font-family:"Roboto Mono",ui-monospace,Consolas,monospace;font-size:.9em}
+code{background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:1px 5px}
+/* header */
+.top{border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:5}
+.top div{max-width:1180px;margin:0 auto;padding:0 24px;height:56px;display:flex;align-items:center;gap:24px}
+.logo{display:flex;align-items:center;gap:10px;color:var(--ink);font-weight:500;font-size:18px;margin-right:auto}
+.logo:hover{text-decoration:none}
+.dots{display:grid;grid-template-columns:8px 8px;gap:3px}.dots i{width:8px;height:8px;border-radius:50%}
+.top nav{display:flex;gap:22px;font-size:14px}.top nav a{color:var(--mut)}.top nav a:hover{color:var(--ink);text-decoration:none}
+.gh{border:1px solid var(--line);border-radius:4px;padding:6px 14px;font-size:14px;font-weight:500}
+.gh:hover{background:var(--soft);text-decoration:none}
+/* layout */
+.page{max-width:940px;margin:0;padding:0 40px}
+.toc{position:sticky;top:80px;align-self:start;font-size:14px;padding-top:44px}
+.toc b{display:block;color:var(--mut);font-weight:500;font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px}
+.toc a{display:block;color:var(--mut);padding:5px 0 5px 12px;border-left:2px solid var(--line)}
+.toc a:hover{color:var(--blue);border-color:var(--blue);text-decoration:none}
+article{padding:44px 0 80px;max-width:860px}
+h1{font-size:40px;line-height:1.15;font-weight:400;margin:0 0 6px;letter-spacing:-.3px}
+.tag{color:var(--mut);font-size:15px;margin:0 0 22px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+h2{font-size:26px;font-weight:400;margin:52px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line);scroll-margin-top:72px}
+h3{font-size:17px;font-weight:500;margin:26px 0 6px}
+p{margin:0 0 14px}
+.lead{font-size:18px}
+/* summary box, like an encyclopedia entry */
+.info{float:right;width:300px;margin:4px 0 20px 32px;border:1px solid var(--line);border-radius:8px;font-size:14px;overflow:hidden}
+.info .bar{display:flex;height:4px}.info .bar i{flex:1}
+.info h4{margin:0;padding:10px 14px;font-size:15px;font-weight:500;background:var(--soft);border-bottom:1px solid var(--line)}
+.info dl{margin:0;padding:6px 14px 10px;display:grid;grid-template-columns:104px 1fr;gap:6px 10px}
+.info dt{color:var(--mut)}.info dd{margin:0}
+figure{margin:22px 0;clear:both}
+figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+figcaption{font-size:13.5px;color:var(--mut);margin-top:8px}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0 6px}
+.btn{display:inline-block;padding:9px 20px;border-radius:4px;font-weight:500;font-size:15px;border:1px solid var(--line);color:var(--blue);background:#fff}
+.btn:hover{background:var(--soft);text-decoration:none}
+.btn.p{background:var(--blue);border-color:var(--blue);color:#fff}.btn.p:hover{background:#1765cc}
+/* principles */
+ol.pr{padding:0;margin:18px 0;list-style:none;counter-reset:p;display:grid;grid-template-columns:1fr 1fr;gap:0 32px}
+ol.pr li{counter-increment:p;padding:14px 0 14px 40px;border-top:1px solid var(--line);position:relative}
+ol.pr li::before{content:counter(p);position:absolute;left:0;top:14px;width:26px;height:26px;border-radius:50%;color:#fff;font-size:14px;font-weight:500;display:grid;place-items:center}
+ol.pr li:nth-child(1)::before{background:var(--gblue)}ol.pr li:nth-child(2)::before{background:var(--red)}ol.pr li:nth-child(3)::before{background:#e8a800}ol.pr li:nth-child(4)::before{background:var(--green)}
+ol.pr b{display:block;font-weight:500}
+ol.pr span{color:var(--mut);font-size:15px}
+/* chart */
+.chart{border:1px solid var(--line);border-radius:8px;padding:18px 20px 14px;margin:18px 0}
+.chart h3{margin:0 0 2px}.chart .cap{color:var(--mut);font-size:14px;margin:0 0 14px}
+.row,.axis{display:grid;grid-template-columns:300px minmax(0,1fr) 44px;gap:12px;align-items:center}
+.row{padding:5px 0}
+.row .t{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .t small{color:var(--mut);margin-right:6px;font-variant-numeric:tabular-nums}
+.track{position:relative;height:20px;border-left:1px solid #9aa0a6}
+.bar{position:absolute;left:0;top:3px;height:14px;border-radius:0 3px 3px 0;background:var(--gblue)}
+.bar.limit{background:repeating-linear-gradient(135deg,#bdc1c6 0 5px,#e8eaed 5px 10px)}
+.tick{position:absolute;top:0;width:2px;height:20px;background:var(--red);box-shadow:0 0 0 1px #fff}
+.tick::after{content:"";position:absolute;inset:-4px -6px}
+.row .v{font-size:14px;text-align:right;font-variant-numeric:tabular-nums}
+.axis{color:var(--mut);font-size:12px;margin-top:4px}.axis div:nth-child(2){display:flex;justify-content:space-between}
+.legend{display:flex;gap:18px;flex-wrap:wrap;color:var(--mut);font-size:13px;margin-top:12px}
+.legend i{display:inline-block;vertical-align:-1px;margin-right:6px}
+.legend .a{width:20px;height:10px;background:var(--gblue)}.legend .c{width:20px;height:10px;background:repeating-linear-gradient(135deg,#bdc1c6 0 4px,#e8eaed 4px 8px)}.legend .d{width:2px;height:12px;background:var(--red)}
+#tip{position:fixed;display:none;z-index:40;pointer-events:none;background:var(--ink);color:#fff;border-radius:4px;padding:5px 9px;font-size:13px;max-width:260px}
+/* tables */
+table{border-collapse:collapse;width:100%;font-size:15px;margin:14px 0}
+th,td{border:1px solid var(--line);padding:8px 12px;text-align:left;vertical-align:top}
+th{background:var(--soft);font-weight:500}
+td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
+blockquote{margin:16px 0;padding:2px 0 2px 18px;border-left:3px solid var(--line);color:var(--ink)}
+blockquote p{margin:0 0 2px;font-style:italic}
+blockquote footer{color:var(--mut);font-size:14px}
+pre{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:16px 18px;overflow-x:auto;line-height:1.7;margin:14px 0}
+pre .c{color:#80868b}
+ol.steps{padding-left:22px}ol.steps li{margin-bottom:8px}
+.note{font-size:14px;color:var(--mut)}
+footer.site{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+footer.site div{max-width:1180px;margin:0 auto;padding:22px 24px 40px;display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between}
+@media(max-width:900px){.page{padding:0 16px}.info{float:none;width:auto;margin:0 0 20px}ol.pr{grid-template-columns:1fr}h1{font-size:32px}.row,.axis{grid-template-columns:118px minmax(0,1fr) 40px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<link rel="icon" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<div class="page" id="top">
+<article>
+<h1>They Live in a Sim</h1>
+<p class="tag">Une expérience ouverte avec des naufragés joués par des modèles de langage</p>
+
+<aside class="info" aria-label="Résumé">
+  <div class="bar" aria-hidden="true"><i style="background:#4285f4"></i><i style="background:#ea4335"></i><i style="background:#fbbc04"></i><i style="background:#34a853"></i></div>
+  <h4>En bref</h4>
+  <dl>
+    <dt>Sujets</dt><dd>5 naufragés, chacun joué par un modèle de langage</dd>
+    <dt>Modèle</dt><dd>qwen2.5:14b, exécuté en local avec Ollama</dd>
+    <dt>Moteur</dt><dd>Python, bibliothèque standard uniquement</dd>
+    <dt>Parties</dt><dd>9 documentées</dd>
+    <dt>Plus longue</dt><dd>10 jours simulés</dd>
+    <dt>Enregistré</dt><dd>7&nbsp;930 répliques, tous les prompts et toutes les réponses</dd>
+    <dt>Langue</dt><dd>La simulation se déroule en français</dd>
+    <dt>Code</dt><dd>Dépôt privé ; les résultats et la méthode sont publiés ici</dd>
+    <dt>Coût</dt><dd>Aucun&nbsp;: un PC, pas de cloud</dd>
+  </dl>
+</aside>
+
+<p class="lead">Cinq naufragés vivent sur une petite île. Chacun est joué par un modèle de langage qui tourne sur un ordinateur ordinaire. Au départ, ils ne savent rien&nbsp;: ni recettes, ni règles, ni carte. Ils apprennent en lisant, en observant, en parlant, en essayant, et en ressentant le résultat.</p>
+<p>Chaque partie est enregistrée en entier, mesurée, puis rédigée comme une expérience, avec une hypothèse et un verdict. Les comptes rendus, les données de chaque partie et la méthode sont publiés sur ce site.</p>
+<div class="btns"><a class="btn p" href="#launch">Lancer une simulation</a><a class="btn" href="parties.html">Lire les parties</a><a class="btn" href="../docs.html">Documentation (en anglais)</a></div>
+
+<figure>
+  <img src="../assets/island.png" width="1450" height="770" alt="L'île vue en biais : un lac avec son Ponton, une Mine rocheuse, le Camp avec ses tentes et son feu, les étals du Comptoir, la Bibliothèque et la Forêt. Deux naufragés discutent sur la rive ; l'une dit avoir entendu que les coquillages servent de monnaie.">
+  <figcaption>Figure 1. La vue en direct pendant la partie 9, jour 1. Les bulles montrent ce que les personnages disent à voix haute.</figcaption>
+</figure>
+
+<h2 id="experiment">1. L'expérience</h2>
+<p>La plupart des démonstrations d'agents donnent un mode d'emploi au modèle. Celle-ci lui donne un corps. Le moteur simule la soif, la faim, la fatigue, le moral, une île et ses dangers. Tout le reste, les personnages doivent le découvrir eux-mêmes.</p>
+<p>La question est simple&nbsp;: <b>que font des agents pilotés par un modèle de langage quand personne ne leur dit comment vivre&nbsp;?</b> Trouvent-ils à manger, partagent-ils ce qu'ils apprennent, tiennent-ils leurs promesses, s'organisent-ils, se souviennent-ils de ce qui compte&nbsp;?</p>
+
+<h2 id="principles">2. Principes</h2>
+<ol class="pr">
+  <li><b>Rien n'est connu d'avance</b><span>Une canne à pêche n'existe que pour celui qui a lu le livre de pêche, acheté le plan, ou trouvé la recette en essayant. Se l'entendre expliquer laisse des mots en mémoire, pas un savoir-faire.</span></li>
+  <li><b>Seule la parole transmet le savoir</b><span>Ce qu'un naufragé apprend reste dans sa tête tant que ce n'est pas dit à voix haute. Ceux qui sont à côté entendent. Un prénom reste inconnu tant que personne ne l'a prononcé.</span></li>
+  <li><b>La mémoire a un budget</b><span>Chaque nuit, chaque naufragé décide de ce qu'il garde, dans un nombre fixe de tokens. Ce qui n'est pas noté a disparu au matin.</span></li>
+  <li><b>On corrige les faits, jamais les comportements</b><span>Quand une partie tourne mal, on n'ajoute ni règle ni indice. On donne une information brute plus vraie, venue des yeux, du corps et de l'expérience, ou on ouvre une nouvelle possibilité, puis on relance.</span></li>
+</ol>
+
+<h2 id="sessions">3. Les parties jusqu'ici</h2>
+<p>Une partie est une expérience&nbsp;: une hypothèse, un changement, un déroulement enregistré et un verdict. Une partie ne se termine que lorsque tout le monde est mort.</p>
+<div class="chart" aria-labelledby="ch-t">
+  <h3 id="ch-t">Figure 2. Jours de survie par partie</h3>
+  <p class="cap">De la plus ancienne à la plus récente. Chaque trait rouge est une mort&nbsp;; le survoler ou le toucher affiche le prénom.</p>
+  <div id="rows"></div>
+  <div class="axis"><div></div><div><span>0</span><span>2</span><span>4</span><span>6</span><span>8</span><span>10 jours</span></div><div></div></div>
+  <div class="legend"><span><i class="a"></i>jouée jusqu'à la dernière mort</span><span><i class="c"></i>arrêtée par une limite de jours (premières versions)</span><span><i class="d"></i>une mort</span></div>
+</div>
+
+<table>
+  <tr><th>#</th><th>Partie</th><th>Jours</th><th>Ce qui s'est passé</th></tr>
+  <tr><td class="n">4</td><td>Cinq jours, un meurtre, une famine</td><td class="n">5</td><td>Léo attaque Ysolde quelques minutes après qu'elle lui a donné du bois, et meurt dans le combat. Les autres meurent de faim ou sous les crocs des bêtes, au bord d'un lac plein de poissons qu'aucun d'eux ne sait attraper.</td></tr>
+  <tr><td class="n">6</td><td>La mémoire de la nuit, entière</td><td class="n">4</td><td>Le tri de la nuit reçoit enfin son prompt complet. La Forêt les tue tous les cinq&nbsp;: 30 attaques de bêtes en moins de quatre jours.</td></tr>
+  <tr><td class="n">7</td><td>Une Forêt moins cruelle</td><td class="n">10</td><td>Dès le premier matin, deux d'entre eux lisent «&nbsp;Secrets de pêche&nbsp;». Le soir même&nbsp;: une canne, une prise énorme, un poisson grillé. Suivent cinq cannes, un abri et une citerne. Puis l'un d'eux vole six fois en une nuit.</td></tr>
+  <tr><td class="n">8</td><td>L'île sans pêcheurs</td><td class="n">9</td><td>Même île, même graine aléatoire. Personne n'ouvre le livre de pêche&nbsp;; 64 poissons restent dans le lac. Ils s'échangent des pierres, puis se les volent&nbsp;: 13 vols en deux nuits.</td></tr>
+  <tr><td class="n">9</td><td>Des prompts entiers</td><td class="n">10</td><td>La partie la plus généreuse&nbsp;: 46 dons, 22 échanges, 3 vols, deux abris et deux tables communes construits. Toujours pas de pêche. La Forêt en emporte trois.</td></tr>
+</table>
+<p>Chaque partie a sa page&nbsp;: l'hypothèse, ce qui a changé, le récit acte par acte, les faits, les personnages, les potins et les statistiques. À lire&nbsp;: <a href="parties.html">toutes les parties</a>, le <a href="journal.html">journal</a> de la première, ou la <a href="histoire.html">chronique</a> de la partie du meurtre.</p>
+
+<h2 id="findings">4. Observations</h2>
+<h3>Le savoir décide de tout</h3>
+<p>Les parties 7 et 8 se sont jouées sur la même île, avec la même graine aléatoire. Dans l'une, un livre ouvert le premier jour a donné naissance à une économie de cannes et de poissons grillés. Dans l'autre, le livre est resté fermé et le lac est resté plein pendant qu'on mourait de faim à côté.</p>
+<h3>Les comportements sociaux apparaissent d'eux-mêmes</h3>
+<p>Dons, troc, contre-propositions, promesses, vols, votes, sanctions et un meurtre&nbsp;: tout cela s'est produit. Attaquer est une action possible&nbsp;; rien dans les prompts ne suggère de s'en servir.</p>
+<blockquote><p>«&nbsp;J'ai peu, mieux vaut économiser.&nbsp;»</p><footer>Soren à Bastien, qui demandait à manger depuis plus d'une heure. Bastien est mort de faim quatre-vingt-dix minutes plus tard, neuf bûches sur lui.</footer></blockquote>
+<blockquote><p>«&nbsp;Qui reçoit de l'aide doit aider à son tour.&nbsp;»</p><footer>Une règle proposée par Léo et votée à trois contre un au conseil du soir. Un jour plus tard&nbsp;: treize vols en deux nuits.</footer></blockquote>
+<h3>Un retour faux produit des boucles</h3>
+<p>Dans la partie 8, la dernière survivante a bu 53 fois en une journée sans avoir soif. Le moteur répondait «&nbsp;Tu as bu&nbsp;» comme si cela avait servi à quelque chose. Désormais, le corps signale que boire sans soif ne change rien. Aucune règle n'a été ajoutée.</p>
+<p class="note">Les citations sont les mots mêmes des personnages. Les prénoms, les chiffres et les événements viennent des journaux des parties.</p>
+
+<h2 id="how">5. Comment ça marche</h2>
+<ol class="steps">
+  <li><b>Le monde avance.</b> Un tick vaut une minute simulée. Les besoins baissent, les baies repoussent, les bêtes rôdent, le Comptoir se réapprovisionne, le conseil se réunit à 19&nbsp;h.</li>
+  <li><b>Le naufragé perçoit.</b> Un prompt est construit à partir de ce que cette personne voit, ressent et se rappelle à cet instant. Les inconnus apparaissent sous forme de description, pas de prénom.</li>
+  <li><b>Le modèle décide.</b> La réponse est un JSON contraint par un schéma qui ne liste que les actions possibles à cet instant.</li>
+  <li><b>Le corps répond.</b> Le moteur applique l'action et renvoie des résultats bruts&nbsp;: ce qui a été gagné, ce qui a été ressenti, ce que cela a coûté.</li>
+  <li><b>La nuit trie.</b> Chaque naufragé réécrit sa carte, ses notes sur les autres et ses leçons dans un budget de tokens, et prépare le lendemain.</li>
+  <li><b>Tout est conservé.</b> Chaque événement, chaque prompt et chaque réponse est écrit sur le disque. Toute partie peut être rejouée.</li>
+</ol>
+<p>Le moteur fait environ six mille lignes de Python, sans autre dépendance que la bibliothèque standard. À voir&nbsp;: <a href="../docs.html?p=how-it-works">le fonctionnement détaillé</a> dans la documentation (en anglais), les <a href="wiki.html">règles du monde</a> générées à partir des vrais réglages, et <a href="cerveau.html">comment ils pensent</a>, avec de vrais prompts.</p>
+
+<h2 id="uses">6. Cas d'usage</h2>
+<table>
+  <tr><th>Objectif</th><th>Ce que le projet apporte</th></tr>
+  <tr><td>Comportements sociaux émergents</td><td>Échanges, vols, votes et violences à compter et à comparer selon les modèles, les graines aléatoires et les personnalités.</td></tr>
+  <tr><td>Mémoire sous budget</td><td>Ce qu'un agent choisit de retenir quand il ne peut pas tout garder, et ce que cela lui coûte quelques jours plus tard.</td></tr>
+  <tr><td>Ingénierie des prompts et du contexte</td><td>Chaque prompt est enregistré avec son nombre de tokens. On change un bloc et on relance avec la même graine.</td></tr>
+  <tr><td>Enseignement</td><td>Une démonstration concrète de la perception, de la sortie contrainte et de la mémoire chez des agents pilotés par un modèle de langage.</td></tr>
+  <tr><td>Récit</td><td>Chaque partie donne une histoire, des personnages et une chronologie, présentés en actes et en scènes.</td></tr>
+  <tr><td>Évaluation de modèles hors ligne</td><td>Une tâche de longue haleine, avec de vrais enjeux pour l'agent et sans facture d'API.</td></tr>
+</table>
+
+<h2 id="launch">7. Lancer une simulation</h2>
+<p>La simulation tourne sur votre propre ordinateur&nbsp;: Python 3.12 ou plus récent (aucun paquet à installer) et <a href="https://ollama.com">Ollama</a> avec le modèle <code>qwen2.5:14b</code>, environ 9 Go. Par défaut, rien n'est envoyé nulle part. On peut aussi confier un personnage à un modèle en ligne (Claude, DeepSeek, ou tout service compatible OpenAI).</p>
+<p>Le moteur est conservé dans un dépôt privé de l'<a href="https://github.com/Theyliveinasim">organisation They Live in a Sim</a> sur GitHub. Avec un accès&nbsp;:</p>
+<pre><span class="c"># 1. récupérer le code</span>
+git clone https://github.com/Theyliveinasim/theyliveinasim
+cd theyliveinasim
+
+<span class="c"># 2. récupérer le modèle</span>
+ollama pull qwen2.5:14b
+
+<span class="c"># 3. démarrer l'île, puis ouvrir http://127.0.0.1:8765</span>
+python src/main.py</pre>
+<p>Le <a href="../docs.html?p=getting-started">guide de démarrage</a> (en anglais) détaille toutes les options, la relecture d'une partie enregistrée et l'affichage depuis un autre appareil de la maison.</p>
+</article>
+</div>
+
+<footer class="site"><div>
+  <span>They Live in a Sim · une expérience ouverte</span>
+  <span><a href="https://github.com/Theyliveinasim">GitHub</a> · <a href="../docs.html">Documentation (en anglais)</a> · <a href="../docs.html?p=roadmap">Feuille de route (en anglais)</a></span>
+</div></footer>
+<div id="tip" role="status"></div>
+
+<script>
+// Jours de survie et morts par partie (position en jours depuis le début). Source : les journaux des parties enregistrées.
+const S=[
+ {t:"La première île en coordonnées",d:2,limit:1,x:[]},
+ {t:"Le faux puits",d:3,limit:1,x:[]},
+ {t:"Coquillages et gourde volée",d:3,limit:1,x:[]},
+ {t:"Cinq jours, un meurtre, une famine",d:5,x:[[1.8,"Léo, tué dans un combat qu'il a lui-même déclenché"],[3.41,"Soren"],[3.7,"Maëlle"],[4.61,"Ysolde"],[4.88,"Bastien"]]},
+ {t:"Ce que les yeux voient, ce que la mémoire garde",d:6,x:[[2.91,"Léo"],[3.86,"Maëlle"],[4.32,"Soren"],[4.75,"Bastien"],[5.4,"Ysolde"]]},
+ {t:"La mémoire de la nuit, entière",d:4,x:[[2.35,"Bastien, les bêtes"],[2.43,"Ysolde, les bêtes"],[2.78,"Léo, les bêtes"],[3.38,"Soren, les bêtes"],[3.71,"Maëlle, les bêtes"]]},
+ {t:"Une Forêt moins cruelle",d:10,x:[[5.87,"Maëlle, la faim, une canne neuve dans son sac"],[6.29,"Bastien, les bêtes"],[6.73,"Léo, les bêtes"],[8.83,"Soren, les bêtes"],[9.31,"Ysolde, les bêtes"]]},
+ {t:"L'île sans pêcheurs",d:9,x:[[3.08,"Léo, un sanglier, endormi dehors"],[3.64,"Bastien, la faim"],[4.87,"Soren, tué par Maëlle après l'avoir attaquée"],[5.41,"Maëlle, un loup"],[8.66,"Ysolde, un sanglier"]]},
+ {t:"Des prompts entiers",d:10,x:[[2.34,"Soren, la faim"],[5.8,"Léo, un loup"],[6.91,"Maëlle, un loup"],[8.4,"Bastien, un loup"],[9.91,"Ysolde, un serpent"]]}];
+const R=document.getElementById("rows"),tip=document.getElementById("tip"),M=10;
+R.innerHTML=S.map((s,i)=>`<div class="row"><div class="t"><small>${i+1}</small>${s.t}</div><div class="track"><div class="bar${s.limit?" limit":""}" style="width:${s.d/M*100}%"></div>${s.x.map(([p,w])=>`<span class="tick" tabindex="0" style="left:calc(${Math.min(p,s.d)/M*100}% - 1px)" data-w="Jour ${Math.floor(p)+1} : ${w}" aria-label="Jour ${Math.floor(p)+1} : ${w}"></span>`).join("")}</div><div class="v">${s.d}</div></div>`).join("");
+const show=e=>{const k=e.target.closest(".tick");if(!k){tip.style.display="none";return}tip.textContent=k.dataset.w;tip.style.display="block";const r=k.getBoundingClientRect();tip.style.left=Math.max(8,Math.min(innerWidth-270,r.left-20))+"px";tip.style.top=(r.top-36)+"px"};
+R.addEventListener("mouseover",show);R.addEventListener("focusin",show);R.addEventListener("mouseout",()=>tip.style.display="none");R.addEventListener("focusout",()=>tip.style.display="none");
+</script>
+</body>
+</html>

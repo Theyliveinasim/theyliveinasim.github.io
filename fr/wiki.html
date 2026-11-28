@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Survie IA — wiki</title>
+<style>
+  :root{--fond:#ffffff;--carte:#f8f9fa;--bord:#dadce0;--texte:#202124;--doux:#5f6368;--or:#1a73e8;--vert:#188038;--bleu:#1a73e8}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--fond);color:var(--texte);font:16px/1.6 "Segoe UI",system-ui,sans-serif}
+  #page{display:grid;grid-template-columns:270px minmax(0,1fr);max-width:1500px;margin:0 auto}
+  nav{position:sticky;top:0;align-self:start;height:100vh;overflow:auto;padding:18px 14px;border-right:1px solid var(--bord);background:#f8f9fa}
+  nav h1{font-size:20px;margin:0 0 4px;color:var(--or)}
+  nav p{margin:0 0 12px;font-size:13px;color:var(--doux)}
+  nav a{display:block;padding:4px 8px;border-radius:6px;color:var(--texte);text-decoration:none;font-size:14.5px}
+  nav a:hover{background:var(--carte)}
+  nav .haut{background:var(--carte);border:1px solid var(--bord);margin-bottom:6px;font-weight:600}
+  nav h2{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--doux);margin:14px 0 4px 8px;border:0;padding:0}
+  main{padding:10px 30px 100px;min-width:0}
+  h2{margin:46px 0 10px;font-size:24px;color:var(--or);border-bottom:1px solid var(--bord);padding-bottom:6px}
+  h3{margin:22px 0 6px;font-size:17px;color:var(--bleu)}
+  p{margin:8px 0} a{color:var(--bleu)}
+  table{border-collapse:collapse;width:100%;margin:12px 0;font-size:15px}
+  th,td{border:1px solid var(--bord);padding:6px 10px;text-align:left;vertical-align:top}
+  th{background:#e8f0fe;color:var(--or);font-weight:600}
+  code{background:#f8f9fa;border:1px solid var(--bord);border-radius:4px;padding:1px 5px;font:13px Consolas,monospace;color:var(--vert)}
+  pre{background:#f8f9fa;border:1px solid var(--bord);border-radius:8px;padding:12px;font:13.5px/1.5 Consolas,monospace;overflow:auto;color:var(--vert)}
+  .sch{background:var(--carte);border:1px solid var(--bord);border-radius:10px;padding:12px;margin:12px 0;overflow-x:auto;text-align:center}
+  .sch pre.mermaid{background:none;border:0;color:inherit;white-space:pre;padding:0}
+  .note{background:#e6f4ea;border-left:4px solid var(--vert);padding:10px 14px;border-radius:6px;margin:12px 0}
+  .garde{background:#fef7e0;border-left:4px solid var(--or);padding:10px 14px;border-radius:6px;margin:12px 0}
+  .vif{color:var(--doux);font-size:13px}
+  .vif::before{content:"● ";color:var(--vert)}
+  #minicarte{display:inline-block;background:#2f66b0;padding:10px 14px;border-radius:10px;line-height:0}
+  #minicarte div{white-space:nowrap}
+  #minicarte i{display:inline-block;width:22px;height:22px;margin:1px;border-radius:6px;font:14px/22px "Segoe UI Emoji",sans-serif;text-align:center;font-style:normal}
+  #minicarte div:nth-child(odd):not(:first-child){margin-left:12px}
+  #minicarte b{display:inline-block;width:22px;height:22px;margin:1px;font:11px/22px Consolas,monospace;color:#202124;text-align:center}
+  details{margin:6px 0} summary{cursor:pointer;color:var(--bleu)}
+  @media(max-width:860px){#page{grid-template-columns:1fr}nav{position:static;height:auto;border-right:0;border-bottom:1px solid var(--bord)}main{padding:10px 16px 80px}}
+</style>
+<link rel="icon" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<div id="page">
+<nav>
+  <h1>📖 Wiki Survie IA</h1>
+  <p>Tout le projet, avec les réglages réels de la partie en cours.</p>
+  <a class="haut" href="index.html">▶ La partie en direct</a>
+  <a class="haut" href="cerveau.html">🧠 Comment ils pensent (schémas, prompts)</a>
+  <a class="haut" href="parties.html">🎬 Toutes les parties</a>
+  <a class="haut" href="journal.html">📰 Journal de bord</a>
+  <a class="haut" href="histoire.html">🏝️ Chronique de la dernière partie</a>
+  <a class="haut" href="stats.html">📊 Statistiques de la partie</a>
+  <h2>Le projet</h2>
+  <a href="#projet">Le projet en bref</a><a href="#demarrer">Démarrer et options</a><a href="#ecran">Lire l'écran</a>
+  <h2>Le monde</h2>
+  <a href="#ile">L'île et ses terrains</a><a href="#corps">Le corps et la mort</a><a href="#actions">Toutes les actions</a><a href="#objets">Nourriture et objets</a>
+  <a href="#outils">Outils et fabrication</a><a href="#comptoir">Le Comptoir</a><a href="#livres">Livres et savoirs</a><a href="#caches">Objets cachés</a>
+  <a href="#apprendre">Ce qu'ils savent</a><a href="#arbre">L'arbre de progression</a><a href="#betes">Bêtes dangereuses</a><a href="#renforts">Ce qui renforce</a><a href="#cultiver">Cultiver et bâtir</a><a href="#groupe">Travaux à plusieurs</a>
+  <h2>Les autres</h2>
+  <a href="#parler">Parler, échanger, promettre</a><a href="#vol">Voler et se battre</a><a href="#conseil">Le conseil du soir</a>
+  <h2>Les IA</h2>
+  <a href="#persos">Les personnages</a><a href="#tete">Leur tête et leur nuit</a><a href="#modele">Le modèle de langage</a><a href="#garde">Garde-fous</a>
+  <h2>Technique</h2>
+  <a href="#fichiers">Fichiers du projet</a><a href="#parties">Parties enregistrées, rejeu</a><a href="#reglages">Tous les réglages</a><a href="#ameliorer">Améliorer leur comportement</a>
+</nav>
+<main>
+
+<h2 id="projet">Le projet en bref</h2>
+<p>Cinq naufragés vivent sur une île. Chacun est joué par un modèle de langage qui tourne sur ce PC (Ollama). Personne ne leur dicte quoi faire : le programme leur dit ce qui est vrai (leur état, ce qu'ils voient, ce qui est possible), ils décident. Leur seul but : survivre le plus longtemps possible.</p>
+<ul>
+  <li>Ils doivent boire et manger, sinon ils meurent pour de bon.</li>
+  <li>Ils n'ont pas de caractère écrit d'avance : un nom et des mesures. Leur personnalité se forme avec ce qu'ils vivent.</li>
+  <li>Ils ne savent rien des règles : elles sont dans des livres payants, ou s'apprennent en essayant et en demandant.</li>
+  <li>Ils peuvent parler, échanger, donner, promettre, enseigner, mentir, voler, se battre, travailler à plusieurs, cultiver, bâtir.</li>
+  <li>Chaque soir, un conseil vote une ration pour l'un et une sanction pour un autre.</li>
+  <li>Chaque nuit, ils trient eux-mêmes leur mémoire dans un budget limité.</li>
+</ul>
+<div class="note">Les tableaux marqués <span class="vif">réglage réel</span> sont lus dans le <code>config.toml</code> de la partie qui tourne : ils sont toujours à jour.</div>
+
+<h2 id="demarrer">Démarrer et options</h2>
+<pre>cd theyliveinasim
+python src/main.py</pre>
+<p>Il faut Ollama lancé, avec le modèle indiqué dans <code>[llm.jour] modele</code>. La page s'ouvre sur <code>http://127.0.0.1:8765</code> ; les autres appareils de la maison utilisent l'adresse du PC, par exemple <code>http://192.168.1.20:8765</code>.</p>
+<table>
+  <tr><th>Option</th><th>Effet</th></tr>
+  <tr><td><code>--rapide</code></td><td>modèle plus petit et plus rapide le jour (<code>[llm.rapide]</code>)</td></tr>
+  <tr><td><code>--modele NOM</code></td><td>force un modèle Ollama pour le jour et la nuit</td></tr>
+  <tr><td><code>--jours N</code> · <code>--seed N</code></td><td>arrêt après N jours (sans cela, la partie dure jusqu'à la mort du dernier) · tirage du hasard (même seed et même modèle : même monde de départ)</td></tr>
+  <tr><td><code>--vitesse 1|4|16</code></td><td>vitesse de départ (modifiable à l'écran)</td></tr>
+  <tr><td><code>--rejouer DOSSIER</code></td><td>rejoue une partie enregistrée dans <code>runs/</code></td></tr>
+  <tr><td><code>--port N</code> · <code>--config FICHIER</code></td><td>autre port · autre fichier de réglages</td></tr>
+  <tr><td><code>--sans-navigateur</code> · <code>--quitter-a-la-fin</code></td><td>n'ouvre pas la page · s'arrête seul à la fin</td></tr>
+</table>
+<p>Si un autre appareil n'arrive pas à ouvrir la page, c'est le pare-feu de Windows. Dans PowerShell lancé en administrateur : <code>Set-NetFirewallRule -DisplayName "Python" -Action Allow -Profile Private</code></p>
+
+<h2 id="ecran">Lire l'écran</h2>
+<table>
+  <tr><th>Zone</th><th>Ce qu'on y voit</th></tr>
+  <tr><td>Carte</td><td>L'île entière. Survole une case pour savoir ce qu'elle est et ce qu'elle permet. Clique un personnage pour le suivre. Les cases éclairées autour de lui sont sa portée : dorées au contact, claires à portée de voix, pâles à portée de vue.</td></tr>
+  <tr><td>Bulles</td><td>Crème : ce qu'il dit. Nuage : ce qu'il pense (les autres ne l'entendent pas ; bouton « Pensées »).</td></tr>
+  <tr><td>Sous les pieds</td><td>Barre bleue : soif. Barre verte : faim. Une tête de mort clignote quand la vie est basse.</td></tr>
+  <tr><td>Joueurs (à droite)</td><td>Tous les personnages d'un coup d'œil : ce qu'ils font, avec qui, soif, faim, vie, énergie, sac, pensée. Un clic ouvre une fenêtre avec tout le détail : cerveau principal, mémoires rangées, carnet, emploi du temps, avis sur les autres. Échap pour fermer.</td></tr>
+  <tr><td>✨ Cachettes</td><td>Montre au spectateur où sont les objets cachés. Les personnages, eux, ne le savent pas.</td></tr>
+  <tr><td>Fil d'événements</td><td>Tout ce qui se passe. ★ = temps fort. Filtres « Dialogues » et « Temps forts ».</td></tr>
+  <tr><td>Comptoir, conseil, panneau</td><td>Articles du jour, dernier vote, travaux de groupe, cultures, réserves de l'île, statistiques du modèle.</td></tr>
+</table>
+
+<h2 id="ile">L'île et ses terrains</h2>
+<p>Une seule carte d'hexagones, sans routes. Au sud-ouest, le <b>village</b> : le Camp (abris, feu, établi, jardin, puits), la Bibliothèque et le Comptoir se touchent, et le village peut s'améliorer (four, fumoir, cabanes, atelier, grenier). Elle se dessine dans <code>config.toml</code>, section <code>[carte]</code> : un caractère par case. Les lieux (Camp, Forêt…) ne sont que les noms des régions de cette carte. <span class="vif">réglage réel</span></p>
+<div id="minicarte"></div>
+<table id="t-terrains"></table>
+<table id="t-grille"></table>
+<h3>Coordonnées</h3>
+<p>Chaque case a des coordonnées <code>(x,y)</code> : <b>x</b> va de l'ouest (0) vers l'est, <b>y</b> du nord (0) vers le sud. Elles sont écrites en bordure de la carte de la partie et de la carte ci-dessus. Le personnage sait toujours où il est : son prompt dit « Tu es en (3,11), au Camp (le lieu couvre x 0 à 9, y 10 à 14) ». Tout ce qu'il voit est donné avec sa case (« de l'eau en (4,3), nord-ouest, 2 cases »), les gens aussi, et sa mémoire CARTE garde les coordonnées de ce qu'il a vu : il peut y revenir avec <code>aller_case</code>, ou les dire à quelqu'un.</p>
+<table id="t-regions"></table>
+<p>Se déplacer : <code>aller_zone</code> marche tout droit vers un lieu ; <code>aller_case</code> marche tout droit vers une case précise ; <code>se_deplacer</code> avance de 1 à 6 cases dans une des six directions et s'arrête devant l'eau. Marcher ne fatigue presque pas. On peut choisir l'allure <code>course</code> : on arrive plus vite, mais chaque case courue coûte de la soif et de la faim en plus (<span id="course"></span>). Un personnage ne voit les autres qu'à portée de vue : pour voir plus loin, il doit <code>observer</code>.</p>
+
+<h2 id="corps">Le corps et la mort</h2>
+<p>Six jauges. La soif et la faim baissent toutes seules, à une vitesse propre à chacun. À zéro, la vie fond ; à zéro de vie, le personnage est mort pour toute la partie et son sac reste sur sa case. <span class="vif">réglage réel</span></p>
+<ul>
+  <li><b>Guérir</b> : la vie remonte de 3 par heure quand la faim et la soif sont au-dessus de 40, et d'1 par heure seulement quand elles restent au-dessus de 15. En dessous, on ne guérit plus. <code>[jauges.vie]</code></li>
+  <li><b>Le moral</b> : au plus bas (moins de 10), la vie s'use aussi. La solitude le fait baisser ; parler, donner, faire quelque chose ensemble le remonte.</li>
+  <li><b>La cause de la mort</b> est notée telle qu'elle est : de soif, de faim, « à bout de forces, le moral brisé », de ses blessures, sous les crocs d'une bête ou sous les coups de quelqu'un.</li>
+</ul>
+<table id="t-jauges"></table>
+<table id="t-energie"></table>
+
+<h2 id="actions">Toutes les actions</h2>
+<p>À chaque décision, le personnage reçoit seulement les actions possibles à cet instant, d'après le terrain, son sac, son énergie et les gens en vue. <span class="vif">durées et coûts réels</span></p>
+<table id="t-actions"></table>
+
+<h2 id="objets">Nourriture et objets</h2>
+<table id="t-nutrition"></table>
+<table>
+  <tr><th>Objet</th><th>À quoi il sert</th></tr>
+  <tr><td>or</td><td>acheter au Comptoir, payer les livres</td></tr>
+  <tr><td>eau, gourde</td><td>la gourde transporte de l'eau loin du lac (<span id="gourde"></span>)</td></tr>
+  <tr><td>bois</td><td>fabriquer des outils, cuire, bâtir un abri ou un feu ; se vend</td></tr>
+  <tr><td>pierre, fer</td><td>fabriquer des outils, bâtir un feu ; le fer se vend cher</td></tr>
+  <tr><td>graines</td><td>se plantent dans l'herbe ou le sable</td></tr>
+</table>
+
+<h3>Porter et stocker</h3>
+<p>Le sac a une limite : ce qui dépasse tombe par terre, sur la case. L'or et l'eau ne comptent pas. Trois façons de garder plus : le <b>sac à dos</b> (acheté au Comptoir ou tressé à l'établi) pour porter plus ; le <b>coffre</b> (à bâtir) pour stocker sans limite, mais ouvert à quiconque se tient devant ; la <b>cachette</b>, secrète tant que personne ne fouille la case. <span class="vif">réglage réel</span></p>
+<table id="t-sac"></table>
+
+<h2 id="outils">Outils et fabrication</h2>
+<p><b>Sans outil, on ne pêche pas, on ne mine pas, on ne coupe pas de bois, on ne chasse pas.</b> À mains nues, on ramasse du bois mort au pied des arbres et des pierres sur la roche, lentement (environ un essai sur deux). C'est le premier barreau : avec du bois et des pierres, on fabrique les outils à l'établi, à condition de savoir comment (livre, explication, observation ou expérience). Le Comptoir n'en vend pas, et <b>un seul exemplaire de chaque outil</b> est caché sur l'île. Un outil s'use et finit par casser ; certains servent d'arme. <span class="vif">réglage réel</span></p>
+<table>
+  <tr><th>Outil</th><th>Effet</th></tr>
+  <tr><td>canne à pêche</td><td>pêcher bien mieux</td></tr><tr><td>hache</td><td>couper plus de bois ; arme</td></tr><tr><td>pioche</td><td>fer et or à la Mine ; arme</td></tr>
+  <tr><td>houe</td><td>récolter plus</td></tr><tr><td>lance</td><td>chasser bien mieux ; arme</td></tr>
+</table>
+<table id="t-qualites"></table>
+<table id="t-recettes"></table>
+
+<h2 id="comptoir">Le Comptoir</h2>
+<p>Il vend contre de l'or des vivres, de l'eau, des graines, et surtout des <b>plans</b> : acheter un plan apprend comment fabriquer un outil, une gourde ou une construction ; l'objet reste à faire soi-même. Il ne vend <b>jamais</b> d'objet fabriqué. Il rachète ce qu'on lui apporte. Chaque matin à l'ouverture, un nouvel arrivage : quelques articles tirés au hasard, en stock limité, avec des prix et des qualités qui changent. Chaque achat fait monter le prix des articles restants du même type. <span class="vif">réglage réel</span></p>
+<table id="t-boutique"></table>
+<table id="t-prix"></table>
+<table id="t-plans"></table>
+<table id="t-rachat"></table>
+<p>Le panneau du Comptoir : n'importe qui peut y écrire un message signé, lu par tous. Rien ne garantit qu'il soit vrai.</p>
+
+<h2 id="livres">Livres et savoirs</h2>
+<p>Les règles du jeu ne sont pas données aux personnages. Chaque livre se paie en or, se lit en une heure, et son texte entier (écrit par le moteur avec les vrais chiffres de la partie) est ajouté pour toujours aux prompts du lecteur. Lui seul le sait, tant qu'il ne le dit pas. Il peut aussi l'<code>enseigner</code> de vive voix. <span class="vif">réglage réel</span></p>
+<table id="t-livres"></table>
+
+<h2 id="caches">Objets cachés</h2>
+<p>Des objets sont cachés au départ dans chaque lieu, sur des cases tirées au hasard. <code>fouiller</code> explore la case visée et ses voisines. Quelques objets réapparaissent chaque nuit. Un personnage peut aussi <code>cacher</code> ses affaires : ce qui n'est pas dans son sac ne peut être ni volé, ni arraché, ni saisi par le conseil, mais un fouilleur peut tomber dessus. <span class="vif">réglage réel</span></p>
+<table id="t-caches"></table>
+
+<h2 id="apprendre">Ce qu'ils savent, et comment ils l'apprennent</h2>
+<h3>La main, le corps, l'envie de nouveau</h3>
+<ul>
+  <li><b>Savoir-faire</b> : chaque geste (pêcher, ramasser, fouiller, cuisiner, fabriquer, bâtir…) s'améliore avec la pratique, et un peu en regardant quelqu'un réussir. Une main sûre rate moins, va plus vite et fatigue moins. Le personnage le sent (« tu prends le coup », « tu as la main ») ; les autres le voient travailler « maladroitement » ou « avec des gestes sûrs ». Aucun chiffre ne lui est donné. <code>[maitrise]</code></li>
+  <li><b>Ressenti</b> : chaque repas a un goût et un effet sur le moral. Le cru nourrit, mais retourne parfois le ventre (énergie et moral en baisse) ; un plat chaud rend presque heureux. Après un travail : la fierté d'une première réussite, l'agacement quand rien ne vient, les bras lourds quand on est fourbu. L'odeur d'une cuisson porte à 3 cases. <code>[ressenti]</code></li>
+  <li><b>Envie de nouveau</b> : une jauge qui monte avec la routine, comme la faim. Au-delà de 70, la routine pèse sur le moral. Chaque chose nouvelle (un lieu, un goût, un geste, une recette, une combinaison jamais essayée, un indice, une trouvaille, un progrès) l'apaise, remonte le moral et rapporte des <b>points de découverte</b>. <code>[curiosite]</code></li>
+  <li><b>Indices</b> : en fouillant là où il n'y a plus rien à prendre, on remarque parfois une trace vraie laissée par d'autres (une gravure, des arêtes près d'un feu, un piège abandonné). Ce n'est pas une recette : c'est une piste à essayer. <code>[indices]</code></li>
+  <li><b>Essais gradués</b> : une combinaison ratée dit s'il ne manque qu'une seule chose, plusieurs, ou si l'une est en trop. L'action « experimenter » rappelle les objets du sac jamais essayés.</li>
+</ul>
+<p>Au départ, un personnage ne sait que son nom, ses jauges, qu'elles baissent, et la liste de ce qu'il peut tenter. Il ne sait <b>pas</b> ce que rend une baie, ce que coûte une pêche, ce qui se cuisine ou se bâtit, ni à quoi sert une pierre. Tout s'apprend :</p>
+<table>
+  <tr><th>Comment</th><th>Ce qu'il apprend</th></tr>
+  <tr><td>En vivant</td><td>Manger lui montre « ta faim est passée de 45 à 55 (+10) » ; travailler lui apprend ce que ça coûte en énergie et ce que ça rapporte, d'après ses propres essais. C'est noté tout seul dans sa mémoire OBJETS.</td></tr>
+  <tr><td>En expérimentant</td><td>L'action <code>experimenter</code> combine 1 à 4 objets de son sac, là où il se tient. Si c'est une recette et que l'endroit convient (près d'un feu, d'un établi, sur de la terre nue…), il la découvre. Sinon il apprend que « ça semble aller ensemble mais il manque quelque chose ici », qu'« il manque peut-être un ingrédient », ou que rien ne se passe. Rien n'est perdu.</td></tr>
+  <tr><td>En regardant</td><td>Voir quelqu'un cuisiner, fabriquer ou bâtir laisse une perception (« j'ai vu Bastien griller un poisson avec 1 poisson et 1 bois, près d'un feu »). Rien n'est appris d'office : il faut le retenir, puis essayer soi-même.</td></tr>
+  <tr><td>En écoutant</td><td>En conversation, <code>expliquer</code> permet une longue explication (100 mots) : un livre, une recette, un chemin, dit avec ses mots. L'autre n'en garde que ce qu'il choisit de retenir, et ne sait le faire qu'après l'avoir essayé.</td></tr>
+  <tr><td>En lisant</td><td>Chaque livre enseigne des recettes précises (tableau des livres) ; « Règles de l'île » donne en plus les chiffres exacts.</td></tr>
+</table>
+<div class="note"><b>Aucun transfert automatique entre personnages.</b> Seule la parole passe d'une tête à l'autre : ni texte de livre copié, ni recette transmise d'office, ni promesse ou règle affichée à leur place. Celui qui écoute décide de ce qu'il retient (« retenir ») et où il le range (carte, gens, objets, savoir). Ce qu'on vit soi-même (manger, travailler, essayer) est mesuré par ses propres sens.</div>
+<p>Ce qu'il sait faire forme son <b>savoir-faire</b>, gardé pour toute la partie. Le bloc « ce que tu peux atteindre » et le choix d'un projet ne portent que sur ce savoir-faire.</p>
+
+<h2 id="arbre">L'arbre de progression</h2>
+<p>Tout se construit pas à pas, et presque rien ne s'obtient seul. Du bois et de la pierre font un feu ; au feu on grille et on fait des soupes. Un savoir (un livre, ou quelqu'un qui l'enseigne) et des pierres changent le feu en four : ragoûts et tourtes, les plats les plus nourrissants. Un autre savoir permet le fumoir : des vivres qui se gardent cinq jours. Chaque personnage voit dans son prompt un bloc <b>« CE QUE TU PEUX ATTEINDRE »</b> : les prochaines marches, ce qu'elles donnent, et pour chacune ce qui lui manque (objets, savoir, lieu) et où le trouver, s'il le sait. Il apprend ce que coûte une chose en la faisant, ou en regardant quelqu'un la faire. <span class="vif">réglage réel</span></p>
+<div class="sch" id="arbre-sch"></div>
+<h3>Recettes de cuisine</h3>
+<table id="t-cuisine"></table>
+<h3>Ce qui pourrit</h3>
+<p>Chaque heure, chaque aliment a une chance de pourrir, dans le sac comme dans une cachette ou un coffre. La durée indiquée est la moyenne. Rien ne pourrit dans un grenier.</p>
+<table id="t-conservation"></table>
+
+<h2 id="betes">Bêtes dangereuses</h2>
+<p>Elles rôdent dans leur lieu et sont visibles sur la carte (entourées de rouge). Une bête n'attaque que qui est <b>seul</b> à côté d'elle ; dès que deux personnes sont proches, elle s'écarte. Après une morsure, elle se tient à l'écart un moment. La nuit, elle peut s'en prendre à qui dort dehors, sans abri. On peut l'<b>affronter</b> : la force compte l'énergie, la vie, une arme (lance, hache, pioche), le savoir du bestiaire et surtout ceux qui épaulent. Abattue, elle laisse viande et peau. <span class="vif">réglage réel</span></p>
+<p><b>Le jour et la nuit.</b> De 08:00 à 17:00, une bête n'attaque qu'avec 30 % de sa hargne (<code>[betes_regles] jour</code>). Du crépuscule au matin, elle est à pleine force, et le loup traque qui est seul. Une <b>torche</b> tenue en main la fait reculer, puis finit par se consumer.</p>
+<table id="t-betes"></table>
+
+<h2 id="renforts">Ce qui renforce : soins, moral, énergie, vitesse</h2>
+<p>Certains objets font plus que nourrir. <span class="vif">réglage réel</span></p>
+<table id="t-renforts"></table>
+
+<h2 id="cultiver">Cultiver et bâtir</h2>
+<p>On plante une graine sur l'herbe ou le sable, là où l'on se tient (la case devient de la terre de jardin), on arrose, on récolte le lendemain. N'importe qui peut récolter la parcelle d'un autre, et ça se voit. On bâtit sur l'herbe ou le sable. <span class="vif">réglage réel</span></p>
+<table id="t-potager"></table>
+<table id="t-construire"></table>
+
+<h2 id="groupe">Travaux à plusieurs</h2>
+<p>Quelqu'un lance l'appel, les autres le rejoignent au même endroit. Le gain va à celui qui a lancé : à lui de partager, ou non. Si quelqu'un lâche le groupe, tout échoue. <span class="vif">réglage réel</span></p>
+<table id="t-taches"></table>
+
+<h2 id="parler">Parler, échanger, promettre</h2>
+<table>
+  <tr><th>Dans une conversation</th><th>Ce que ça fait</th></tr>
+  <tr><td><code>parler</code></td><td>une réplique. Chaque mot coûte de la parole.</td></tr>
+  <tr><td><code>proposer_echange</code></td><td>des objets contre des objets, des deux côtés. L'autre accepte, refuse ou fait une contre-offre. L'échange se fait de la main à la main.</td></tr>
+  <tr><td><code>proposer_rdv</code></td><td>une heure et un lieu ; si c'est accepté, les deux emplois du temps le notent, et le jeu dit qui est venu.</td></tr>
+  <tr><td><code>proposer_ensemble</code></td><td>faire quelque chose à deux, tout de suite : un lieu et un but. Si l'autre accepte, la conversation s'arrête et ils partent côte à côte. C'est ce qui transforme un accord en acte.</td></tr>
+  <tr><td><code>expliquer</code></td><td>une longue explication dite avec ses mots (100 mots) : un livre, une recette, un chemin. L'autre n'en garde que ce qu'il retient.</td></tr>
+  <tr><td><code>promettre</code></td><td>une parole donnée. Personne ne la note à leur place : chacun la retient s'il veut. Si c'est un vote, le conseil montre devant tous si elle a été tenue ou trahie.</td></tr>
+  <tr><td><code>conclure</code></td><td>mettre fin à la conversation.</td></tr>
+</table>
+<p>Ceux qui sont à portée de voix entendent tout. Tant qu'un personnage ne connaît pas un nom, il voit « l'homme en rouge » ou « la femme en violet ». On ne voit d'un sac que ce qui se porte à la main : outils et gourde. On peut travailler en parlant.</p>
+
+<h2 id="vol">Voler et se battre</h2>
+<p>On peut voler quelqu'un d'endormi ou d'occupé : on prend un objet au hasard dans son sac. La victime et les témoins peuvent s'en apercevoir. On peut se battre : le plus fort (endurance, énergie, santé, arme, chance) blesse l'autre et lui arrache un objet ; les deux sont blessés et on peut en mourir. <span class="vif">réglage réel</span></p>
+<table id="t-vol"></table>
+
+<h2 id="conseil">Le conseil du soir</h2>
+<p>Chaque soir, ceux qui sont au Camp votent à voix haute : <b>pour</b> un présent, qui reçoit la ration, et <b>contre</b> n'importe qui, qui doit donner un objet à l'élu. S'il n'y a pas au moins deux personnes au Camp, tout le monde perd de l'énergie. <span class="vif">réglage réel</span></p>
+<table id="t-vote"></table>
+<h3>Les règles de vie</h3>
+<p>En votant, chacun peut proposer une règle pour le groupe, avec ses propres mots (partage, vol, travail, sommeil, vote…). Les présents la votent aussitôt, oui ou non. Une règle adoptée est rappelée dans le prompt de tous, avec le nom de son auteur et de ceux qui l'ont votée. Le jeu ne la fait pas respecter : c'est aux personnages de voir qui la suit, et de décider quoi faire de ceux qui la bafouent. Elles s'affichent dans le panneau « Comptoir, conseil et panneau ».</p>
+
+<h2 id="persos">Les personnages</h2>
+<p>Un nom et des mesures, rien d'autre. Fichiers : <code>personnages/*.json</code>. <span class="vif">réglage réel</span></p>
+<table id="t-persos"></table>
+
+<h2 id="tete">Leur tête et leur nuit</h2>
+<p>Pour économiser leur attention, une partie des informations est <b>repliée</b> : chacun choisit, en réfléchissant ou la nuit, les 4 blocs qu'il garde sous les yeux (consommation et réserves, ce qu'il peut atteindre, ses objets, le Comptoir…). Il peut aussi se fixer un <b>projet</b> : le jeu calcule alors ce qui manque, d'où ça vient et le temps que ses propres essais laissent prévoir.</p>
+<p>La page <a href="cerveau.html">🧠 Comment ils pensent</a> l'explique avec des schémas et montre le dernier prompt réel de chacun. En résumé :</p>
+<ul>
+  <li><b>Cerveau principal</b> : le seul texte de mémoire toujours dans leur prompt. Ils l'écrivent eux-mêmes.</li>
+  <li><b>Sa consommation</b> : chaque prompt lui dit ce qu'il perd par heure et dans combien de temps sa soif et sa faim seront à zéro.</li>
+  <li><b>Sa position</b> : il sait toujours sur quelle case il est, et tout ce qu'il voit lui est donné avec ses coordonnées.</li>
+  <li><b>Quatre mémoires rangées</b> : carte (les lieux, avec les coordonnées de ce qu'il y a vu), gens (les personnes), objets (ce qu'il a découvert de chaque chose en s'en servant : faim rendue, prix vus, fabrication, réussites avec ou sans outil), savoir (règles, affaires, projets, leçons, questions). Ils n'en voient que ce qui concerne l'endroit où ils sont et les gens en vue ; <code>consulter</code> en rouvre une.</li>
+  <li><b>Le jour</b> : ce qu'ils voient s'efface, sauf ce qu'ils décident de noter et de ranger.</li>
+  <li><b>La nuit</b> : ils réécrivent toutes leurs mémoires dans un budget en tokens, disent ce qu'ils ont choisi de garder, et fixent leur emploi du temps du lendemain. Chacun fait ce tri dès qu'il s'endort, pendant que les autres jouent encore.</li>
+</ul>
+<h3>Ce que les yeux et le corps enregistrent</h3>
+<p>Le jeu ne conseille pas et ne calcule rien à leur place. Il leur rend des <b>constats bruts</b>, comme en aurait un humain. À eux de décider ce qu'ils en gardent : tout s'efface au réveil, sauf ce qu'ils ont noté ou rangé.</p>
+<ul>
+  <li><b>Les yeux</b> : pour chaque lieu, ce qu'ils y ont vu la dernière fois, en estimations (« Ponton, vu à 10:02 : des poissons nagent ; sur la rive de sable, une vingtaine de coquillages »). Pour le Comptoir : l'étal et ce qu'il rachète.</li>
+  <li><b>Le corps</b> : la journée en données. Ce qu'on a mangé et la faim gagnée, la faim au réveil et maintenant, combien de fois on a bu, le temps passé dans chaque lieu, le nombre de trajets et le temps de marche, les objets obtenus, les morsures (où, quand, combien de vie).</li>
+  <li><b>La jauge de la tête</b> : « carnet 9/10 notes, souvenirs récents 10/10 (4 déjà sortis de la tête), mémoire rangée 540/700 tokens ». Quand le carnet est plein, la plus vieille note s'efface, et le jeu le dit.</li>
+  <li><b>Trier en journée</b> : <code>reflechir</code> (champ <code>classer</code>) peut ranger tout de suite 0 à 4 choses dans les mémoires carte, gens ou savoir, comme la nuit.</li>
+  <li><b>La nuit reçoit tout</b> : les données de la journée, les relevés des yeux, et les 12 souvenirs les plus marquants parmi ceux qui étaient sortis de la tête.</li>
+  <li><b>Ses propres échecs</b> : un travail de groupe annulé est rappelé à celui qui l'a lancé, avec la raison (« 5 annulés, il manquait une hache »).</li>
+</ul>
+<h3>La taille des prompts</h3>
+<p>Le modèle lit au plus 10 240 tokens. Au-delà, il coupe le <i>début</i> du prompt sans prévenir : les règles et la mémoire. Trois protections : avant chaque appel, de jour comme de nuit, la taille est estimée et les blocs facultatifs sont repliés ; les nouvelles répétées sont dites une seule fois (« × 40 ») ; et si le modèle lit quand même beaucoup moins que prévu, une ligne <code>[contexte] ATTENTION</code> apparaît dans le journal de la console.</p>
+<p>La taille est estimée sur le texte seul (0,34 token par caractère, mesuré). Le schéma JSON ne compte pas : il contraint la réponse, le modèle ne le lit pas. Jusqu'au 26/11, il était compté à tort, et des blocs étaient repliés sans nécessité (349 fois dans la partie « L'île sans pêcheurs »).</p>
+<p>Le corps dit aussi quand un geste n'a servi à rien : boire sans soif renvoie « ça ne t'a rien apporté ». Et la jauge de moral du dernier vivant dit qu'il n'y a plus personne, au lieu de réclamer une compagnie impossible.</p>
+<table id="t-memoire"></table>
+
+<h2 id="modele">Le modèle de langage</h2>
+<p>Un appel par décision, par réplique, par vote, et un par personnage chaque nuit. La réponse est un objet JSON contraint par un schéma : une variante par action possible à cet instant. <span class="vif">réglage réel</span></p>
+<table id="t-llm"></table>
+
+<h2 id="garde">Garde-fous</h2>
+<p>Ce qui limite les boucles et les abus sans dicter de conduite. <span class="vif">réglage réel</span></p>
+<table id="t-garde"></table>
+
+<h2 id="fichiers">Fichiers du projet</h2>
+<table>
+  <tr><th>Fichier</th><th>Rôle</th></tr>
+  <tr><td><code>config.toml</code></td><td>tous les réglages : carte, jauges, prix, chances, durées, modèle, garde-fous</td></tr>
+  <tr><td><code>personnages/*.json</code></td><td>les cinq fiches : nom, âge, endurance, soif et faim par heure, tailles de mémoire, sac de départ</td></tr>
+  <tr><td><code>src/main.py</code></td><td>lancement : lit les options, démarre le serveur et la simulation</td></tr>
+  <tr><td><code>src/moteur.py</code></td><td>le moteur : temps, jauges, actions, conversations, conseil, nuit</td></tr>
+  <tr><td><code>src/carte.py</code></td><td>la carte : terrains, régions, distances, ce que chaque terrain permet</td></tr>
+  <tr><td><code>src/contexte.py</code></td><td>tout ce que le modèle lit : règles de base, prompts de jour, de conversation, de nuit, de vote, textes des livres, schémas de réponse</td></tr>
+  <tr><td><code>src/llm.py</code></td><td>l'appel à Ollama, et le faux modèle de test</td></tr>
+  <tr><td><code>src/serveur.py</code></td><td>le serveur web local et la diffusion en direct</td></tr>
+  <tr><td><code>src/journal.py</code> · <code>src/raconter.py</code></td><td>enregistrement de la partie · récit en texte</td></tr>
+  <tr><td><code>viewer/index.html</code></td><td>l'écran de la partie</td></tr>
+  <tr><td><code>viewer/wiki.html</code> · <code>viewer/cerveau.html</code></td><td>cette page · la page sur leur cerveau</td></tr>
+  <tr><td><code>src/sessions.py</code></td><td>reconstitue chaque partie depuis son dossier : résumé, personnages, jour par jour, potins, et le « film » (actes, scènes, voix off)</td></tr>
+  <tr><td><code>src/stats.py</code> · <code>viewer/stats.html</code></td><td>les statistiques d'une partie (celle en cours, ou une autre avec <code>stats.html?d=&lt;dossier&gt;</code>)</td></tr>
+  <tr><td><code>viewer/parties.html</code> · <code>viewer/partie.html</code></td><td>la liste des parties · la page d'une partie (<code>partie.html?d=&lt;dossier&gt;</code>)</td></tr>
+  <tr><td><code>viewer/sessions.json</code></td><td>les notes écrites à la main pour chaque partie marquante : titre, question posée, changements, verdict, problèmes et solutions</td></tr>
+  <tr><td><code>viewer/journal.html</code> · <code>viewer/histoire.html</code></td><td>les articles du journal de bord</td></tr>
+  <tr><td><code>rapports/*.md</code></td><td>les rapports d'analyse, affichés dans la page de leur partie</td></tr>
+</table>
+
+<h2 id="parties">Parties enregistrées, rejeu</h2>
+<p>Chaque partie crée un dossier <code>runs/&lt;date&gt;_seed&lt;N&gt;/</code> :</p>
+<table>
+  <tr><th>Fichier</th><th>Contenu</th></tr>
+  <tr><td><code>flux.jsonl</code></td><td>tout ce qui a été affiché : sert à rejouer la partie à l'identique</td></tr>
+  <tr><td><code>llm/J1.jsonl</code>…</td><td>chaque appel au modèle : prompt complet, réponse, durée, tokens</td></tr>
+  <tr><td><code>journal/</code></td><td>les événements, jour par jour</td></tr>
+  <tr><td><code>etats/</code></td><td>l'état complet du monde toutes les 30 minutes simulées</td></tr>
+  <tr><td><code>config.toml</code></td><td>les réglages utilisés pour cette partie</td></tr>
+</table>
+<pre>python src/main.py --rejouer runs/&lt;dossier&gt;</pre>
+<h3>Une page par partie</h3>
+<p>La page <a href="parties.html">🎬 Parties</a> liste toutes les parties et montre combien de temps les naufragés ont tenu à chaque fois. Chaque partie a sa page, construite depuis ses fichiers :</p>
+<ul>
+  <li><b>L'expérience</b> : la question posée, ce qui avait changé dans le jeu, les faits, ce qu'on en a appris, les problèmes trouvés et leurs solutions.</li>
+  <li><b>Le film</b> : un acte par jour, les scènes les plus fortes avec les vraies répliques et ce qu'ils pensaient, la voix off du tri de la nuit, les derniers mots de chacun.</li>
+  <li><b>Les données</b> : jour par jour, une fiche par personnage, qui parle de qui, et toutes les statistiques.</li>
+</ul>
+<p>Une partie devient « marquante » dès qu'elle a une entrée dans <code>viewer/sessions.json</code>. Une partie dure jusqu'à la mort du dernier naufragé.</p>
+
+<h2 id="reglages">Tous les réglages</h2>
+<p>Le contenu complet du <code>config.toml</code> de la partie en cours, section par section. <span class="vif">réglage réel</span></p>
+<div id="tout"></div>
+
+<h2 id="ameliorer">Améliorer leur comportement</h2>
+<p>Le tableau « ce qu'on observe → où agir » est sur la page <a href="cerveau.html#leviers">🧠 Comment ils pensent, section 8</a>, avec leur prompt en direct en section 9. La règle du projet : corriger d'abord ce qu'ils savent et voient, ensuite ce qui est possible, et ne retirer des choix qu'en dernier recours.</p>
+
+</main>
+<script src="../vendor/mermaid.min.js"></script>
+<script>if(window.mermaid)mermaid.initialize({startOnLoad:false,theme:"neutral",flowchart:{htmlLabels:true,curve:"basis"}});</script>
+</div>
+<script>
+const $=q=>document.querySelector(q);
+const esc=s=>String(s??"").replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const N={collier:"collier de coquillages",pansement:"pansement",panier:"panier",coquillages:"coquillages",racines:"racines",fibres:"fibres",corde:"corde",nasse:"nasse",collet:"collet",torche:"torche",infusion:"infusion",galette:"galette de route",onguent:"onguent",peau:"peau",bottes:"bottes",flute:"flûte",soupe:"soupe",ragout:"ragoût",tourte:"tourte",poisson_fume:"poisson fumé",viande_sechee:"viande séchée",baies_sechees:"baies séchées",or:"or",petit_poisson:"petit poisson",poisson:"poisson",gros_poisson:"gros poisson",viande:"viande",plat:"plat chaud",legumes:"légumes",graines:"graines",baies:"baies",eau:"eau",bois:"bois",pierre:"pierre",fer:"fer",canne:"canne à pêche",hache:"hache",pioche:"pioche",houe:"houe",lance:"lance",gourde:"gourde",sac:"sac à dos"};
+const Z={ponton:"Ponton",foret:"Forêt",camp:"Camp",comptoir:"Comptoir",mine:"Mine",biblio:"Bibliothèque"};
+const lot=o=>Object.entries(o||{}).map(([k,v])=>`${v} ${N[k]||k}`).join(", ")||"rien";
+const pct=x=>Math.round(100*x)+" %";
+const table=(id,tete,lignes)=>{const el=$(id);if(el)el.innerHTML="<tr>"+tete.map(t=>`<th>${t}</th>`).join("")+"</tr>"+lignes.map(l=>"<tr>"+l.map(c=>`<td>${c}</td>`).join("")+"</tr>").join("")};
+const TER={"~":["eau","#3e7fd4","","On ne marche pas dessus. Depuis la rive : boire, remplir sa gourde, pêcher s'il n'y a pas de ponton"],".":["herbe","#6dbb52","","planter, bâtir, cacher, fouiller"],",":["sable","#e3cf95","","planter, bâtir, cacher, fouiller"],
+  "#":["roche","#8d8376","","miner"],"T":["arbres","#3f8a3a","🌳","couper ou ramasser du bois"],"b":["buisson à baies","#6dbb52","🫐","cueillir, tant qu'il reste des baies"],"g":["fourré à gibier","#5aa544","🐇","chasser"],
+  "=":["ponton","#9b6a38","","pêcher"],"C":["étal du Comptoir","#c8423b","🛒","acheter, vendre"],"P":["panneau","#7a5a34","📌","écrire un message lu par tous"],"L":["étagères de livres","#6b421f","📚","payer et lire un livre"],
+  "A":["abri","#b8622c","⛺","dormir à l'abri"],"F":["feu","#c9a56c","🔥","cuire, se reposer autour"],"E":["établi","#7a4a22","🔨","fabriquer un outil"],"j":["terre de jardin","#6f4a26","🌱","planter, arroser, récolter"],"o":["emplacement du puits","#8a8f98","🕳","rien à boire tant que le puits n'est pas creusé (à trois, avec une pioche et une hache)"],"U":["puits","#4f7fae","⛲","boire et remplir sa gourde au Camp"],"K":["coffre","#8a5a2e","📦","ranger ou prendre des objets ; ouvert à tous"],"R":["citerne","#5f7f9a","🛢️","boire ou puiser l'eau de pluie recueillie"],"X":["palissade","#8b6a3e","🪵","protège les dormeurs du lieu"],"Q":["table commune","#9a6a3a","🍽️","manger ensemble remonte le moral"],"O":["four","#b5553a","♨️","cuisiner, même les ragoûts et tourtes"],
+  "M":["fumoir","#6d5a4a","💨","fumer et sécher des vivres qui se gardent"],"H":["cabane","#a0522d","🛖","dormir en consommant moins"],"W":["atelier","#7a4a22","🛠️","fabriquer des outils de meilleure qualité"],
+  "G":["grenier","#a07a3c","🌾","ranger des vivres qui ne pourrissent plus"]};
+function valeur(v){if(v===null||v===undefined)return"";if(Array.isArray(v))return v.every(x=>typeof x!=="object")?esc(v.join(", ")):v.map(valeur).join(" · ");
+  if(typeof v==="object")return Object.entries(v).map(([k,x])=>`${esc(k)} : ${valeur(x)}`).join(" ; ");return esc(v)}
+function tout(c){let h="";const feuille=o=>Object.values(o).every(v=>typeof v!=="object"||Array.isArray(v)||v===null||Object.values(v).every(x=>typeof x!=="object"));
+  const bloc=(nom,o)=>{if(nom==="carte"){h+=`<details><summary><code>[carte]</code></summary><pre>${esc((o.lignes||[]).join("\n"))}</pre></details>`;bloc("carte.regions",o.regions||{});return}
+    if(feuille(o)){h+=`<details><summary><code>[${esc(nom)}]</code></summary><table>${Object.entries(o).map(([k,v])=>`<tr><td><code>${esc(k)}</code></td><td>${valeur(v)}</td></tr>`).join("")}</table></details>`}
+    else{const simples=Object.fromEntries(Object.entries(o).filter(([,v])=>typeof v!=="object"||Array.isArray(v)));if(Object.keys(simples).length)bloc(nom+" ",simples);
+      Object.entries(o).filter(([,v])=>typeof v==="object"&&!Array.isArray(v)&&v!==null).forEach(([k,v])=>bloc(nom.trim()+"."+k,v))}};
+  Object.entries(c).forEach(([k,v])=>typeof v==="object"&&bloc(k,v));$("#tout").innerHTML=h}
+function remplir(d){const c=d.config,P=d.personnages||[],j=c.jauges,g=c.grille,du=c.durees,ec=j.energie.cout,ch=c.chances;
+  /* île */
+  $("#minicarte").innerHTML="<div><b></b>"+[...(c.carte.lignes[0]||"")].map((_,x)=>`<b>${x}</b>`).join("")+"</div>"+(c.carte.lignes||[]).map((l,y)=>"<div><b>"+y+"</b>"+[...l].map(t=>`<i title="${esc((TER[t]||[t])[0])}" style="background:${(TER[t]||[0,"#555"])[1]}">${(TER[t]||[0,0,""])[2]}</i>`).join("")+"</div>").join("");
+  const compte={};(c.carte.lignes||[]).join("").split("").forEach(t=>compte[t]=(compte[t]||0)+1);
+  table("#t-terrains",["Case","Terrain","Nombre","Ce qu'il permet"],Object.keys(TER).filter(t=>compte[t]).map(t=>[`<code>${t}</code> ${TER[t][2]}`,TER[t][0],compte[t],TER[t][3]]));
+  table("#t-regions",["Lieu","Cases"],Object.entries(c.carte.regions).map(([z,r])=>[Z[z]||z,`x ${r[0]} à ${r[2]-1}, y ${r[1]} à ${r[3]-1}`]));
+  table("#t-grille",["Portée","Cases"],[["Vue normale",g.vue],["Vue après « observer »",`${g.vue_observer} pendant ${g.duree_regard_min} min`],["Coup d'œil en arrivant dans un lieu",`${g.vue_observer} pendant ${g.coup_d_oeil_arrivee_min} min`],["Voix (parler, entendre)",g.parole],["Contact (donner, échanger, voler, se battre)",g.contact],["Marche",`${g.minutes_par_case} min par case`]]);
+  /* corps */
+  table("#t-jauges",["Jauge","Ce qui la vide","Ce qui la remplit","Seuils","À zéro"],[
+    ["Soif","le temps, de "+Math.min(...P.map(p=>p.soif_par_heure))+" à "+Math.max(...P.map(p=>p.soif_par_heure))+" par heure selon la personne","boire à la rive (remise à 100), ou une portion de gourde (+"+c.gourde.soif_par_portion+")",`alerte sous ${j.soif.seuil_alerte}, urgence sous ${j.soif.seuil_urgence}`,`la vie baisse de ${j.vie.perte_soif_zero_h} par heure`],
+    ["Faim","le temps, de "+Math.min(...P.map(p=>p.faim_par_heure))+" à "+Math.max(...P.map(p=>p.faim_par_heure))+" par heure","manger",`alerte sous ${j.faim.seuil_alerte}, urgence sous ${j.faim.seuil_urgence}`,`la vie baisse de ${j.vie.perte_faim_zero_h} par heure`],
+    ["Vie","soif ou faim à zéro, les coups","remonte de "+j.vie.regen_h+" par heure si soif et faim dépassent 40","","mort définitive"],
+    ["Énergie","travailler, marcher, se battre",`se reposer (+${j.energie.repos}), manger (+${j.energie.repas}), dormir`,`alerte sous ${j.energie.seuil_alerte}`,"plus aucun travail possible"],
+    ["Moral",j.moral?`la solitude (${j.moral.seul_par_heure} par heure sans personne à 6 cases), les vols, les coups, les trahisons, un mort (${j.moral.deuil})`:"",j.moral?`la compagnie (+${j.moral.compagnie_par_heure} par heure), et chaque interaction : `+Object.entries(j.moral.evenements).filter(([,x])=>x[0]>0||x[1]>0).map(([k,x])=>`${k} +${x[0]}/+${x[1]}`).join(", "):"",j.moral?`bas sous ${j.moral.seuil_bas} : le repos et la voix reviennent moins bien`:"",j.moral?`sous ${j.moral.seuil_detresse} : la vie baisse de ${j.moral.perte_vie_h} par heure`:""],
+    ["Parole",`1 point pour ${j.parole.cout_mots_par_point} mots dits`,`+${j.parole.recharge_par_heure} par heure, et le sommeil`,`${j.parole.mots_max_replique} mots au plus par réplique`,"il ne peut plus que faire des gestes"],
+    ["Lucidité",`${j.lucidite.cout_decision} par décision, ${j.lucidite.cout_conversation} par réplique, plus la longueur de la réponse`,"le sommeil","","il agit par réflexes, sans le modèle"]]);
+  table("#t-energie",["Travail","Énergie par essai"],Object.entries(ec).map(([k,v])=>[`<code>${esc(k)}</code>`,v]));
+  /* actions */
+  const D=k=>du[k]!==undefined?du[k]+" min":"",E=k=>ec[k]!==undefined?ec[k]:"";
+  const A=[["boire","au bord de l'eau, ou avec de l'eau dans le sac","soif remise à 100 à la rive"],["puiser","au bord de l'eau, avec une gourde","remplit la gourde"],["manger","de la nourriture dans le sac","rend de la faim"],
+    ["pecher","sur le ponton, avec une canne",`un poisson avec ${pct(ch.peche.base+ch.peche.canne)} de chances environ ; taille au hasard`],["cueillir","dans une région où un buisson porte encore des baies","1 ou 2 baies, au buisson le plus proche qui en porte"],
+    ["couper_bois","près des arbres, avec une hache","2 ou 3 bois"],["ramasser_bois","près des arbres, à mains nues","1 bois un essai sur deux environ"],["ramasser_pierres","sur la roche, à mains nues","1 pierre un essai sur deux environ"],["ramasser_coquillages","sur la rive de sable du Ponton, à mains nues","1 ou 2 coquillages un essai sur deux ; la marée en rapporte 8 chaque nuit"],["ramasser_fibres","dans les fourrés et les buissons, à mains nues","1 ou 2 fibres un essai sur deux"],["creuser_racines","au pied des arbres, avec une houe","1 racine (parfois 2) un essai sur deux environ"],["chasser","près d'un fourré à gibier, avec une lance","1 viande, parfois 2"],["miner","sur la roche, avec une pioche",`1 pierre, et parfois du fer (${pct(ch.mine.fer)}) ou de l'or (${pct(ch.mine.or)})`],
+    ["fouiller","partout","explore la case visée et ses voisines"],["cacher","partout, avec des objets","pose des objets sur la case"],["recuperer","là où l'on a caché","reprend sa cachette"],
+    ["planter","sur l'herbe ou le sable, avec des graines","crée une parcelle"],["arroser","près d'une parcelle, avec de l'eau","arrose les parcelles du lieu"],["recolter","une parcelle mûre","des légumes et une graine"],
+    ["construire","sur l'herbe ou le sable, avec les matériaux","un abri ou un feu"],["crafter","dans la région de l'établi, avec les matériaux","un outil de fortune"],["cuisiner","près d'un feu, d'un four ou d'un fumoir, avec les ingrédients (et le savoir, pour certaines recettes)","un plat : grillade, soupe, ragoût, tourte, poisson fumé…"],
+    ["acheter","au Comptoir, avec assez d'or","un article du jour"],["vendre","au Comptoir","de l'or contre des objets"],["ecrire_panneau","au Comptoir","un message lu par tous"],["lire_livre","à la Bibliothèque, avec assez d'or","le texte du livre, pour toujours"],
+    ["aller_zone","partout","marche tout droit vers un lieu"],["aller_case","partout","marche tout droit vers une case (x,y) ; on s'arrête au plus près si c'est de l'eau"],
+    ["affronter","une bête dangereuse à 2 cases ou moins","combat ; gagné, la bête laisse viande et peau"],["utiliser","un onguent dans le sac","soigne"],["jouer_musique","une flûte dans le sac, une fois par heure","moral, pour soi et ceux qui entendent"],
+    ["deposer","devant un coffre","range des objets dans le coffre"],["prendre","devant un coffre qui contient quelque chose","prend des objets dans le coffre"],["se_deplacer","partout","1 à 6 cases dans une direction"],["observer","partout",`voit à ${g.vue_observer} cases pendant ${g.duree_regard_min} min`],
+    ["parler","quelqu'un à portée de vue","ouvre une conversation"],["proposer_echange","quelqu'un en vue, un sac non vide","propose objets contre objets"],["proposer_rdv","quelqu'un en vue","propose une heure et un lieu"],["donner","quelqu'un en vue","don sans contrepartie"],
+    ["voler","quelqu'un d'endormi ou d'occupé","prend un objet au hasard"],["attaquer","quelqu'un en vue","combat"],["lancer_tache","dans le lieu du travail","appelle les autres pour un travail à plusieurs"],["rejoindre","un appel en cours ici","rejoint le groupe"],
+    ["consulter","une mémoire rangée non vide",`la rouvre pendant ${c.memoire.consultation_decisions} décisions`],["reflechir","partout","réécrit son carnet, son plan, son cerveau principal"],["se_reposer","énergie sous 75",`+${j.energie.repos} d'énergie`],["attendre","partout","ne rien faire"],["dormir","à partir de "+c.simulation.heure_dormir_possible,"dort jusqu'au matin ; sans abri, on perd de la vie"]];
+  table("#t-actions",["Action","Quand elle est proposée","Durée","Énergie","Effet"],A.map(([k,q,e])=>[`<code>${k}</code>`,q,D(k)||(k==="fouiller"?c.decouvertes.duree+" min":""),E(k),e]));
+  /* objets */
+  table("#t-nutrition",["Nourriture","Faim rendue","D'où elle vient"],Object.entries(c.nutrition).sort((a,b)=>a[1]-b[1]).map(([k,v])=>[N[k]||k,"+"+v,{baies:"cueillette, fouille, Comptoir",petit_poisson:"pêche",poisson:"pêche, ration du conseil",gros_poisson:"pêche (chance)",viande:"chasse, battue",legumes:"culture",plat:"poisson ou viande grillé au feu avec 1 bois"}[k]||Object.values(c.cuisine||{}).filter(r=>r.produit[k]).map(r=>r.nom).join(", ")]));
+  const dp=c.deplacement||{};$("#course").textContent=`${dp.vitesse_course||2} fois plus vite ; par case : ${dp.soif_par_case_course||0} de soif, ${dp.faim_par_case_course||0} de faim, ${dp.energie_par_case_course||0} d'énergie`;
+  $("#gourde").textContent=`${c.gourde.portions} portions, +${c.gourde.soif_par_portion} de soif chacune`;
+  const sc=c.sac||{};table("#t-sac",["Réglage","Valeur"],[["Objets portés sans rien",sc.capacite],["Avec un sac à dos","+"+sc.bonus_sac],["Ne comptent pas",(sc.hors_compte||[]).map(k=>N[k]||k).join(", ")],["Sac à dos au Comptoir",(c.boutique.prix_base.sac||"?")+" or de base"],["Sac à dos à l'établi",c.recettes.sac?lot(c.recettes.sac.entrees):""],["Coffre",c.construire.coffre?lot(c.construire.coffre.entrees)+", "+c.construire.coffre.duree+" min":""]]);
+  table("#t-qualites",["Qualité","Utilisations avant de casser","Efficacité","Prix"],Object.values(c.outils.qualites).map(q=>[q.nom,q.usures,"× "+q.bonus,"× "+q.prix]));
+  table("#t-recettes",["Outil fabriqué à l'établi","Matériaux","Durée"],Object.entries(c.recettes).map(([k,r])=>[N[k]||k,lot(r.entrees),r.duree+" min"]));
+  /* comptoir */
+  table("#t-boutique",["Réglage","Valeur"],[["Ouverture",c.monde.ouverture_comptoir],["Articles par jour",c.boutique.articles_par_jour],["Variation des prix chaque matin","× "+c.boutique.variation_prix.join(" à × ")],["Hausse après chaque achat du même type","+"+c.boutique.hausse_par_achat+" or"]]);
+  table("#t-prix",["Article vendu","Prix de base (or)"],Object.entries(c.boutique.prix_base).map(([k,v])=>[N[k]||k,v]));
+  table("#t-plans",["Plan vendu (une recette)","Prix de base (or)"],Object.entries(c.boutique.plans||{}).map(([k,v])=>[esc(((c.construire||{})[k]||{}).nom||N[k]||k),v]));
+  table("#t-rachat",["Le Comptoir rachète","Quantité à apporter","Or reçu"],Object.entries(c.boutique.rachat).map(([k,v])=>[N[k]||k,v[0],v[1]]));
+  table("#t-livres",["Livre","Prix","Savoir","Recettes qu'il enseigne"],Object.values(c.livres).map(l=>[esc(l.titre),l.prix+" or",esc(c.savoirs[l.savoir]||l.savoir),
+    (l.recettes||[]).map(r=>esc(((c.cuisine||{})[r]||{}).nom||((c.construire||{})[r]||{}).nom||N[r]||r)).join(", ")||"—"]));
+  const dc=c.decouvertes;
+  table("#t-caches",["Lieu","Cachés au départ"],Object.keys(Z).filter(z=>dc[z]).map(z=>[Z[z],dc[z].map(lot).join(" · ")]).concat([["Chance de trouver, s'il y a quelque chose",pct(dc.chance)],["Réapparition chaque nuit, par lieu",pct(dc.reapparition.chance)+" : "+dc.reapparition.objets.map(lot).join(" · ")],["Réserves de l'île au départ",lot({poisson:c.monde.stocks_initiaux.poisson,baies:c.monde.stocks_initiaux.baies})],["Renouvellement chaque nuit",lot({poisson:c.monde.renouvellement_nuit.poisson,baies:c.monde.renouvellement_nuit.baies})+" (les baies repoussent sur des buissons tirés au hasard, "+((c.monde.buissons||{}).max_par_buisson||6)+" au plus par buisson)"]]));
+  table("#t-potager",["Culture","Valeur"],[["Parcelles au plus sur l'île",c.potager.parcelles],["Pousse",c.potager.croissance_h+" h si la parcelle est arrosée"],["Un arrosage tient",c.potager.eau_valide_h+" h"],["Récolte",c.potager.recolte.join(" à ")+" légumes et 1 graine"]]);
+  /* l'arbre, dessiné depuis les réglages */
+  const L2=k=>(N[k]||k).replace(/"/g,"'"),id=s=>s.replace(/[^a-z0-9]/gi,"_");
+  const ga=["flowchart LR"],vus=new Set(),noeud=(k,t,forme)=>{if(!vus.has(k)){vus.add(k);ga.push(`  ${id(k)}${forme[0]}"${t}"${forme[1]}`)}};
+  const bruts=new Set();Object.values(c.cuisine||{}).forEach(r=>Object.keys(r.entrees).forEach(k=>bruts.add(k)));Object.values(c.construire||{}).forEach(r=>Object.keys(r.entrees).forEach(k=>bruts.add(k)));
+  bruts.forEach(k=>noeud("o_"+k,L2(k),["(",")"]));
+  const utiles=new Set([...Object.values(c.cuisine||{}),...Object.values(c.construire||{})].map(r=>r.savoir).filter(Boolean));
+  Object.entries(c.livres).filter(([,l])=>utiles.has(l.savoir)).forEach(([k,l])=>noeud("s_"+l.savoir,"📖 "+l.titre.replace(/"/g,"'"),["{{","}}"]));
+  noeud("b_E","🔨 établi",["[","]"]);
+  const lieux={feu:"F",four:"O",fumoir:"M"};
+  Object.entries(c.construire||{}).forEach(([k,r])=>{noeud("b_"+r.terrain,"🏗 "+r.nom.replace(/^un |^une /,""),["[","]"]);
+    Object.keys(r.entrees).forEach(i=>ga.push(`  ${id("o_"+i)} --> ${id("b_"+r.terrain)}`));
+    if(r.sur)ga.push(`  ${id("b_"+r.sur)} ==> ${id("b_"+r.terrain)}`);if(r.savoir)ga.push(`  ${id("s_"+r.savoir)} -.-> ${id("b_"+r.terrain)}`)});
+  Object.entries(c.cuisine||{}).forEach(([k,r])=>{const p=Object.keys(r.produit)[0];noeud("p_"+p,"🍽 "+L2(p)+" +"+(c.nutrition[p]||0),["([","])"]);
+    ga.push(`  ${id("b_"+lieux[r.lieu])} --> ${id("p_"+p)}`);Object.keys(r.entrees).filter(i=>i!=="bois").forEach(i=>ga.push(`  ${id("o_"+i)} --> ${id("p_"+p)}`));if(r.savoir)ga.push(`  ${id("s_"+r.savoir)} -.-> ${id("p_"+p)}`)});
+  const uniques=[ga[0],...new Set(ga.slice(1))];
+  $("#arbre-sch").innerHTML=`<pre class="mermaid">${uniques.join("\n")}</pre>`;
+  if(window.mermaid)mermaid.run({nodes:document.querySelectorAll("#arbre-sch .mermaid")});
+  const LIEUX={feu:"un feu",four:"un four",fumoir:"un fumoir"},cons=c.conservation||{},sf=c.nutrition_soif||{};
+  const zl={foret:"Forêt",mine:"Mine",ponton:"Ponton",camp:"Camp",biblio:"Bibliothèque",comptoir:"Comptoir"};
+  table("#t-betes",["Bête","Où","Combien","Morsure","Attaque (toutes les 5 min, si seul à côté)","Force","Laisse"],Object.values(c.betes||{}).map(b=>[esc(b.nom),zl[b.zone]||b.zone,b.nombre,b.degats.join(" à ")+" de vie",Math.round(b.attaque*100)+" %",b.force,lot(b.butin)]));
+  const eff=c.effets||{},rec=c.recettes||{};
+  table("#t-renforts",["Objet","Effet","Comment l'obtenir"],[
+    ...Object.entries(eff).map(([k,e])=>[N[k]||k,Object.entries(e).map(([j,v])=>`+${v} ${j}`).join(", ")+(c.nutrition[k]?`, +${c.nutrition[k]} faim`:"")+((c.nutrition_soif||{})[k]?`, +${c.nutrition_soif[k]} soif`:""),
+      Object.values(c.cuisine||{}).filter(r=>r.produit[k]).map(r=>`${esc(r.nom)} (${lot(r.entrees)}, près d'un ${r.lieu}${r.savoir?", savoir « "+esc(c.savoirs[r.savoir]||r.savoir)+" »":""})`).join(" ; ")]),
+    ["bottes",`trajets ${Math.round((1-((c.deplacement||{}).bottes||0.6))*100)} % plus courts`,rec.bottes?"à l'établi : "+lot(rec.bottes.entrees):""],
+    ["flûte","jouer : le moral remonte pour soi et pour tous ceux qui l'entendent (3 cases)",rec.flute?"à l'établi : "+lot(rec.flute.entrees):""]]);
+  table("#t-cuisine",["Recette","Ingrédients","Près de","Savoir","Donne","Chacun rend","Se garde"],Object.values(c.cuisine||{}).map(r=>{const p=Object.keys(r.produit)[0];
+    return[esc(r.nom),lot(r.entrees),LIEUX[r.lieu],r.savoir?esc(c.savoirs[r.savoir]||r.savoir):"aucun",lot(r.produit),`+${c.nutrition[p]||0} faim`+(sf[p]?`, +${sf[p]} soif`:""),cons[p]?`~${cons[p]} h`:"—"]}));
+  table("#t-conservation",["Aliment","Se garde en moyenne"],Object.entries(cons).sort((a,b)=>a[1]-b[1]).map(([k,h])=>[N[k]||k,h+" h"]));
+  table("#t-construire",["Construction","Matériaux","En transformant","Savoir","Durée","Effet"],Object.values(c.construire||{}).map(r=>[esc(r.nom),lot(r.entrees),r.sur?esc((TER[r.sur]||[r.sur])[0]):"—",r.savoir?esc(c.savoirs[r.savoir]||r.savoir):"aucun",r.duree+" min",esc(r.effet)]));
+  table("#t-taches",["Travail","Lieu","Personnes","Outils exigés","Durée","Réussite","Gain"],Object.values(c.taches).map(t=>[esc(t.nom),Z[t.zone]||t.zone,t.participants,(t.outils||[]).map(o=>N[o]||o).join(" et ")||"aucun",t.duree+" min",pct(t.chance),t.effet==="puits"?"de l'eau au Camp pour tous":lot(t.gain)]));
+  table("#t-vol",["Réglage","Valeur"],[["Vol : la victime s'en aperçoit",pct(ch.vol.vu_par_victime)],["Vol : un témoin le voit",pct(ch.vol.vu_par_temoin)],["Combat : vie perdue par le perdant",ch.combat.degats_perdant.join(" à ")],["Combat : vie perdue par le gagnant",ch.combat.degats_gagnant.join(" à ")],["Combat : énergie dépensée",ch.combat.energie],["Avantage d'une arme","+"+pct(ch.combat.bonus_arme)]]);
+  table("#t-vote",["Réglage","Valeur"],[["Heure",c.vote.heure],["Rappel envoyé à tous",c.vote.rappel_min+" min avant"],["Ration de l'élu",lot(c.vote.ration)],["Conseil manqué","tout le monde perd "+c.vote.penalite_energie+" d'énergie"],["Qui donne un objet",c.vote.donneurs==="tous"?"chaque présent non élu":"seulement le plus désigné"]]);
+  table("#t-persos",["Nom","Âge","Endurance","Soif / h","Faim / h","Parole","Lucidité","Notes par jour","Mémoire (tokens)","Sac de départ"],P.map(p=>[`<b>${esc(p.nom)}</b>`,p.age,p.endurance??100,p.soif_par_heure,p.faim_par_heure,p.parole_max,p.lucidite_max,p.memoire_du_jour,p.memoire_tokens??600,lot(p.inventaire_initial)]));
+  table("#t-memoire",["Réglage","Valeur"],[["Cerveau principal",c.memoire.cerveau_mots+" mots au plus"],["Une mémoire rouverte reste",c.memoire.consultation_decisions+" décisions"],["Entrées d'emploi du temps par nuit",c.memoire.max_edt],["Réveil","entre 05:30 et 07:00, choisi par lui"],["On s'effondre de fatigue à",c.simulation.heure_endormissement_force]]);
+  const l=c.llm;
+  table("#t-llm",["Réglage","Valeur"],[["Modèle de jour",esc(l.jour.modele)],["Modèle de nuit",esc(l.nuit.modele)],["Modèle rapide (--rapide)",esc((l.rapide||{}).modele||"")],["Fenêtre de contexte",l.num_ctx+" tokens"],["Appels en parallèle",l.concurrence],["Réponse maximale",`${l.jour.max_tokens} tokens le jour, ${l.nuit.max_tokens} la nuit`],["Température",`${l.jour.temperature} le jour, ${l.nuit.temperature} la nuit`],["Délai maximal par appel",l.timeout_s+" s"],["Rythme",`${c.simulation.ms_par_minute} ms réelles par minute simulée, à vitesse ×1`]]);
+  table("#t-garde",["Réglage","Valeur"],Object.entries(c.garde_fous).map(([k,v])=>[`<code>${esc(k)}</code>`,v===true?"oui":v===false?"non":esc(v)]));
+  tout(c)}
+fetch("data/config.json",{cache:"no-store"}).then(r=>r.json()).then(d=>{if(d&&d.config)remplir(d);else throw 0}).catch(()=>{document.querySelectorAll("table[id]").forEach(t=>t.outerHTML='<p class="garde">Tableau disponible quand une partie tourne (il lit ses réglages réels).</p>')});
+</script>
+</body>
+</html>

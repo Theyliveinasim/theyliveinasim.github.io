@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Survie IA — journal de bord</title>
+<style>
+  :root{--fond:#ffffff;--carte:#f8f9fa;--bord:#dadce0;--texte:#202124;--doux:#5f6368;--or:#1a73e8;--vert:#188038;--bleu:#1a73e8;--rouge:#d93025}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--fond);color:var(--texte);font:17px/1.65 "Segoe UI",system-ui,sans-serif}
+  #page{display:grid;grid-template-columns:260px minmax(0,1fr);max-width:1400px;margin:0 auto}
+  nav{position:sticky;top:0;align-self:start;height:100vh;overflow:auto;padding:18px 14px;border-right:1px solid var(--bord);background:#f8f9fa}
+  nav h1{font-size:20px;margin:0 0 4px;color:var(--or)}
+  nav p{margin:0 0 12px;font-size:13px;color:var(--doux)}
+  nav a{display:block;padding:4px 8px;border-radius:6px;color:var(--texte);text-decoration:none;font-size:14.5px}
+  nav a:hover{background:var(--carte)}
+  nav .haut{background:var(--carte);border:1px solid var(--bord);margin-bottom:6px;font-weight:600}
+  nav h2{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--doux);margin:14px 0 4px 8px}
+  main{padding:10px 34px 100px;min-width:0;max-width:980px}
+  article header{margin:26px 0 10px}
+  .date{color:var(--doux);font-size:14px}
+  article h1{font-size:32px;line-height:1.25;margin:6px 0 10px;color:var(--or)}
+  .chapo{font-size:19px;color:#3c4043}
+  h2{margin:46px 0 10px;font-size:24px;color:var(--or);border-bottom:1px solid var(--bord);padding-bottom:6px}
+  h3{margin:24px 0 6px;font-size:18px;color:var(--bleu)}
+  p{margin:9px 0} a{color:var(--bleu)}
+  table{border-collapse:collapse;width:100%;margin:12px 0;font-size:15px}
+  th,td{border:1px solid var(--bord);padding:6px 10px;text-align:left;vertical-align:top}
+  th{background:#e8f0fe;color:var(--or);font-weight:600}
+  td.n{text-align:right;font-variant-numeric:tabular-nums}
+  code{background:#f8f9fa;border:1px solid var(--bord);border-radius:4px;padding:1px 5px;font:13.5px Consolas,monospace;color:var(--vert)}
+  blockquote{margin:12px 0;padding:8px 16px;border-left:4px solid var(--bleu);background:var(--carte);border-radius:6px;font-style:italic}
+  blockquote cite{display:block;font-style:normal;color:var(--doux);font-size:14px;margin-top:4px}
+  .note{background:#e6f4ea;border-left:4px solid var(--vert);padding:10px 14px;border-radius:6px;margin:14px 0}
+  .garde{background:#fef7e0;border-left:4px solid var(--or);padding:10px 14px;border-radius:6px;margin:14px 0}
+  .alerte{background:#fce8e6;border-left:4px solid var(--rouge);padding:10px 14px;border-radius:6px;margin:14px 0}
+  .echange{background:var(--carte);border:1px solid var(--bord);border-radius:10px;padding:12px 16px;margin:12px 0}
+  .echange .q{color:var(--or);font-weight:600}
+  .echange .r{margin-top:6px}
+  .fil{list-style:none;padding:0;margin:10px 0;border-left:2px solid var(--bord)}
+  .fil li{position:relative;padding:3px 0 3px 18px}
+  .fil li::before{content:"";position:absolute;left:-6px;top:12px;width:10px;height:10px;border-radius:50%;background:var(--bleu)}
+  .fil li.fort::before{background:var(--or)}
+  .fil b.h{display:inline-block;min-width:54px;color:var(--doux);font-weight:600;font-variant-numeric:tabular-nums}
+  .tag{display:inline-block;font-size:12.5px;padding:1px 8px;border-radius:10px;background:#e8f0fe;color:var(--doux);margin-right:4px}
+  @media (max-width:820px){#page{grid-template-columns:1fr}nav{position:static;height:auto;border-right:0;border-bottom:1px solid var(--bord)}main{padding:10px 16px 60px}}
+</style>
+<link rel="icon" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<div id="page">
+<nav>
+  <h1>📰 Journal de bord</h1>
+  <p>Ce qui se passe sur l'île, et ce qu'on change dans le jeu.</p>
+  <a class="haut" href="index.html">▶ La partie en direct</a>
+  <a class="haut" href="parties.html">🎬 Toutes les parties</a>
+  <a class="haut" href="wiki.html">📖 Wiki du projet</a>
+  <a class="haut" href="cerveau.html">🧠 Comment ils pensent</a>
+  <a class="haut" href="stats.html">📊 Statistiques</a>
+  <a class="haut" href="histoire.html">🏝️ Chronique : cinq jours, un meurtre</a>
+  <h2>Cet article</h2>
+  <a href="#session">1. La séance, échange par échange</a>
+  <a href="#midi">2. Ce que disait la partie de midi</a>
+  <a href="#ajouts">3. Ce qu'on a ajouté</a>
+  <a href="#histoire">4. Trois jours sur l'île</a>
+  <a href="#persos">5. Les cinq naufragés</a>
+  <a href="#chiffres">6. Les chiffres</a>
+  <a href="#constats">7. Ce que révèlent les journaux</a>
+  <a href="#nuit">8. « Bloqué la nuit ? »</a>
+  <a href="#suite">9. Et maintenant</a>
+</nav>
+<main>
+<article>
+<header>
+  <div class="date">25 novembre 2026 · partie <code>2026-11-25_14h3914_seed42</code> · modèle local qwen2.5:14b</div>
+  <h1>Coquillages, gourde volée et nuits trop longues : trois jours sur l'île, et ce qu'ils nous ont appris</h1>
+  <p class="chapo">En une séance, on a lu tous les journaux d'une partie, corrigé neuf défauts, ajouté de nouveaux gestes, objets et fabrications, puis relancé l'île. Cinq naufragés y ont tenu trois jours : 724 répliques, 5 vols, 19 morsures de bêtes et pas un seul plat cuisiné. Puis l'écran s'est figé sur la nuit. Ce n'était pas une panne.</p>
+</header>
+
+<h2 id="session">1. La séance, échange par échange</h2>
+<p>Le projet avance par conversations courtes : une demande, un diagnostic tiré des journaux, une correction, une nouvelle partie. Voici celles de la séance, dans l'ordre.</p>
+
+<div class="echange"><div class="q">« Sans arrêter le jeu, fais une analyse complète de tous les journaux. »</div>
+<div class="r">La partie lancée à 12h17 a été lue sans être arrêtée : récit, événements, état toutes les 30 minutes de jeu, et les 989 appels au modèle avec leurs prompts. Il en est sorti <a href="#midi">un rapport</a> de neuf problèmes classés du plus grave au moins grave, avec pour chacun une correction proposée.</div></div>
+
+<div class="echange"><div class="q">« Ok, rajoute aussi des items, des actions, des crafts possibles… »</div>
+<div class="r">Les neuf corrections ont été appliquées, avec trois gestes, sept objets, quatre fabrications, deux pièges et trois recettes de plus (<a href="#ajouts">détail</a>). Avant de relancer la vraie partie, deux vérifications : un test direct de chaque nouveauté, puis une partie de trois jours avec un faux modèle, sans erreur. La nouvelle partie démarre à 14h39.</div></div>
+
+<div class="echange"><div class="q">« Fais une analyse complète de tous les journaux de la dernière histoire. Elle semble aussi bloquée la nuit ; la nuit devrait passer vite, sauf si c'est un bug. »</div>
+<div class="r">Ce n'était pas un blocage : la partie était <b>terminée</b>, car le réglage <code>jours = 3</code> l'arrête après trois nuits. La nuit avait pourtant un vrai défaut de lenteur, mesuré et corrigé (<a href="#nuit">section 8</a>).</div></div>
+
+<div class="echange"><div class="q">« Fais un article sur cette séance sur le site, avec toutes les interactions, les constats, les histoires… »</div>
+<div class="r">C'est cette page, la première du journal de bord.</div></div>
+
+<div class="echange"><div class="q">« Une partie devrait s'arrêter uniquement quand tout le monde meurt. »</div>
+<div class="r">C'est fait : <code>jours = 0</code> par défaut. L'île tourne jusqu'à la mort du dernier naufragé, et <code>--jours N</code> ne sert plus qu'aux tests.</div></div>
+
+<h2 id="midi">2. Ce que disait la partie de midi</h2>
+<p>La partie de 12h17 (deux jours) se portait bien sur le plan technique : 0 erreur, 989 appels. Ses personnages apprenaient en essayant : Ysolde a trouvé seule la houe, la hache, la lance et le four en combinant du bois et de la pierre. Mais les journaux montraient neuf défauts. Presque tous venaient d'une <b>information fausse ou absente</b>, pas d'une IA « bête » :</p>
+<ul>
+  <li><b>Le faux puits.</b> La case du puits à creuser s'appelait « puits ». Bastien a fait 17 allers-retours pour y boire, et le mot « puits » revenait 40 fois dans les réponses du modèle.</li>
+  <li><b>Le projet jamais clos.</b> Ysolde fabrique sa canne à 18:30. À 18:31, son prompt lui dit encore qu'il lui manque 2 bois pour la faire.</li>
+  <li><b>« L'eau : tu ne sais pas où en trouver »</b>, dit à quelqu'un qui buvait au lac depuis le matin.</li>
+  <li><b>Les rumeurs qui ne se démentent pas</b> : un « ruisseau » que personne n'avait vu, et que personne n'allait vérifier.</li>
+  <li>Aussi : l'épuisement mal anticipé, des conversations qui reproposent les mêmes offres refusées, des prompts proches de la limite du modèle, et de petits défauts (prénom en double, rendez-vous pris deux fois, phrase de sanction bancale).</li>
+</ul>
+<div class="note">La règle du projet ne change pas : on ne contraint jamais les personnages. On les corrige par une information vraie, ou on leur ouvre de nouvelles possibilités. Le puits sec est donc décrit comme sec, sans qu'on interdise d'y aller. Et un projet atteint est annoncé comme atteint, sans qu'on en impose un autre.</div>
+
+<h2 id="ajouts">3. Ce qu'on a ajouté</h2>
+<table>
+<tr><th>Nouveauté</th><th>Comment l'obtenir</th><th>À quoi ça sert</th></tr>
+<tr><td>🐚 Coquillages</td><td>À mains nues, sur la rive du Ponton. La marée en rapporte 8 par nuit.</td><td>De la petite nourriture. Grillés, ils deviennent un vrai plat.</td></tr>
+<tr><td>🌿 Fibres</td><td>À mains nues, dans les fourrés et les buissons</td><td>La matière de la corde</td></tr>
+<tr><td>🥔 Racines</td><td>Avec une houe, au pied des arbres</td><td>Elles se gardent trois jours. On peut les griller ou en faire une soupe.</td></tr>
+<tr><td>🪢 Corde</td><td>3 fibres, à l'établi</td><td>La base des pièges</td></tr>
+<tr><td>🧺 Nasse · 🪤 Collet</td><td>Bois + corde</td><td>Des pièges posés au bord de l'eau ou dans les fourrés. Ils prennent du poisson ou du gibier tout seuls, heure après heure. N'importe qui peut relever le piège d'un autre, et les témoins s'en souviennent.</td></tr>
+<tr><td>🔥 Torche</td><td>Bois + fibres</td><td>Elle fait reculer une bête qui attaque, puis finit par se consumer.</td></tr>
+<tr><td>🍲 Trois recettes</td><td>Au feu</td><td>Coquillages grillés, racines grillées, soupe de racines</td></tr>
+</table>
+<p>Rien de tout cela n'est connu au départ. Comme le reste, on l'apprend dans un livre, avec un plan acheté au Comptoir, en essayant (des fibres seules à l'établi font découvrir la corde) ou parce que quelqu'un l'explique de vive voix.</p>
+
+<h2 id="histoire">4. Trois jours sur l'île</h2>
+<p>Cinq naufragés : <b>Soren</b> (34 ans), <b>Léo</b> (29 ans), <b>Maëlle</b> (41 ans), <b>Bastien</b> (47 ans) et <b>Ysolde</b> (58 ans). Au départ, aucun ne connaît le nom des autres ni les règles de l'île.</p>
+
+<h3>Jour 1 — Ceux qui lisent, ceux qui pêchent</h3>
+<ul class="fil">
+  <li><b class="h">06:48</b> Léo se présente. Bastien a déjà entendu parler d'un livre de règles à la Bibliothèque.</li>
+  <li class="fort"><b class="h">07:13</b> Ils y vont ensemble et paient chacun 2 or pour lire « Règles de l'île ». À 08:14, ils savent bâtir un abri et un feu, et griller du poisson, des coquillages et des racines.</li>
+  <li><b class="h">09:27</b> Léo lance une « pêche au grand filet », qui demande deux personnes. Il la relancera <b>dix fois</b> dans la journée. Le groupe ne sera complet qu'à 20:01 : Soren le rejoint, et ils rapportent 3 poissons et 2 petits poissons.</li>
+  <li><b class="h">10:50</b> Ysolde, qui fouille le Camp, trouve une houe. À 13:34, elle trouve une lance à la Bibliothèque. Elle donnera les deux, sans rien demander : la houe à Maëlle, la lance à Bastien.</li>
+  <li class="fort"><b class="h">17:11</b> Bastien donne un coquillage à Ysolde. Six minutes plus tard, il lui en vole un. Personne n'a rien vu.</li>
+  <li><b class="h">19:00</b> Le conseil du soir n'a pas lieu : il faut deux présents au Camp, et ils ne sont pas réunis. Tous perdent 30 d'énergie.</li>
+  <li class="fort"><b class="h">19:45</b> Bastien, seul en Forêt au crépuscule, est attaqué par un loup, puis par un sanglier, puis de nouveau par un loup. En une heure, il perd 57 de vie.</li>
+  <li><b class="h">21:06</b> Soren et Léo échangent leur premier geste d'amitié : une baie contre un poisson, chacun sans rien demander.</li>
+</ul>
+
+<h3>Jour 2 — Le puits, les légumes promis, le premier conseil</h3>
+<ul class="fil">
+  <li><b class="h">09:27</b> Bastien récolte la parcelle que Soren avait plantée, et repart avec 3 légumes.</li>
+  <li><b class="h">10:03</b> Léo cache un coquillage à la Bibliothèque. Ysolde le voit et le note : « Léo cache des choses dans la bibliothèque. » Elle restera méfiante envers lui tout le reste de la partie.</li>
+  <li class="fort"><b class="h">12:26</b> Léo et Soren vont au Camp « creuser un puits avec une houe ». La correction a marché : ils savent désormais qu'il est sec et qu'il faut le creuser. Faute d'un troisième volontaire, le chantier ne se fera pas.</li>
+  <li><b class="h">16:54</b> Ysolde bâtit une table commune en Forêt. À 22:05, elle bâtit un coffre au Camp.</li>
+  <li class="fort"><b class="h">19:00</b> Premier vrai conseil : trois présents. Chacun vote pour un autre, et le conseil élit Soren avec une voix. Maëlle justifie son vote par « Je vote pour Jean, il a aidé ». Il n'y a pas de Jean sur l'île : le modèle a inventé un nom.</li>
+  <li><b class="h">20:49</b> Soren promet à Maëlle de revenir le lendemain avec des légumes, des légumes qu'Ysolde lui aurait promis. Ysolde, elle, refuse tous ses échanges.</li>
+  <li><b class="h">00:05</b> Soren, encore debout en Forêt après minuit, se fait mordre deux fois par le loup.</li>
+</ul>
+
+<h3>Jour 3 — La faim, les cachettes et la gourde qui passe de main en main</h3>
+<ul class="fil">
+  <li class="fort"><b class="h">06:31</b> Léo se réveille avec 0 de faim. À 08:31, sa soif tombe à 11.</li>
+  <li><b class="h">09:00</b> Ysolde donne deux coquillages à Bastien. À 09:23, elle lui en vole un, et cette fois Bastien la prend sur le fait. Il note : « la femme en turquoise est méfiante et voleuse ».</li>
+  <li><b class="h">09:35</b> Soren, en Forêt, est attaqué par un loup puis par un sanglier. Il perd 33 de vie en quinze minutes.</li>
+  <li><b class="h">13:10</b> L'après-midi tourne à l'enquête. Ysolde interroge tout le monde : « As-tu vu Maëlle aujourd'hui ? », « Soren, qu'as-tu appris avec Maëlle ? ».</li>
+  <li><b class="h">15:52</b> Bastien, qui a lu « Secrets de chasse », échange 2 viandes contre une graine avec Léo, qui était affamé.</li>
+  <li class="fort"><b class="h">19:00</b> Le conseil ne réunit que deux personnes. Soren vote une sanction contre Maëlle, « elle cache ses coquillages », alors qu'il cache lui-même du bois au Camp depuis une heure. Bastien vote à la fois la ration et la sanction pour Soren : « Il cache des choses, il mérite une leçon. »</li>
+  <li><b class="h">21:37</b> La nuit des cachettes. Soren cache du bois quatre fois et des graines une fois. Léo cache du bois trois fois. Le coffre d'Ysolde est épié : « le coffre contient 1 eau ».</li>
+  <li class="fort"><b class="h">22:31</b> Léo vole la gourde de Bastien. Soren le voit. À 23:12, Léo propose la gourde volée à Ysolde contre une graine. Elle refuse deux fois, alors il la lui donne. À 23:59, Ysolde la lui rend : <i>« Voici ma gourde, je vois que tu en as une autre. Peut-être as-tu de quoi me nourrir ? »</i></li>
+  <li class="fort"><b class="h">01:16</b> Soren donne un bois à Ysolde : « Prends ce bois, tu peux l'échanger contre de la nourriture ou de l'eau. » Dix minutes plus tard, il le lui vole. Personne n'a rien vu.</li>
+  <li><b class="h">02:00</b> Soren et Ysolde, encore debout, s'effondrent de fatigue loin de leur abri. La nuit du jour 3 commence, et la partie s'arrête là : elle était réglée sur trois jours.</li>
+</ul>
+
+<blockquote>J'oublie le temps passé à essayer de comprendre Ysolde, qui ne m'a pas encore révélé suffisamment d'informations pour justifier une mémoire coûteuse.<cite>— Léo, en triant sa mémoire la nuit du jour 3</cite></blockquote>
+<blockquote>Garder l'homme en bleu et Bastien dans ma mémoire car ils ont tous les deux des objectifs qui pourraient m'être utiles. Oublier la femme en violet car elle n'a pas fait preuve d'un grand intérêt pour moi.<cite>— Maëlle, même nuit</cite></blockquote>
+
+<h2 id="persos">5. Les cinq naufragés à la fin (J4, 02:00)</h2>
+<table>
+<tr><th></th><th>Vie / faim / soif</th><th>Ce qu'il porte</th><th>Recettes</th><th>En une phrase</th></tr>
+<tr><td><b>Soren</b></td><td class="n">37 / 14 / 87</td><td>1 bois (le reste est caché au Camp)</td><td class="n">5</td><td>Mordu 5 fois, il cache et il vole. Il sait cuisiner des ragoûts mais n'a jamais allumé de four.</td></tr>
+<tr><td><b>Léo</b></td><td class="n">73 / 33 / 57</td><td>1 bois, 1 gourde</td><td class="n">10</td><td>Le meneur du jour 1, celui du grand filet. Au jour 3, il a faim et vole la gourde de Bastien.</td></tr>
+<tr><td><b>Maëlle</b></td><td class="n">77 / 39 / 62</td><td>houe fabriquée, 2 bois, 1 pierre, 1 or</td><td class="n">2</td><td>La seule à avoir fabriqué un outil (une houe, à partir d'un plan). Elle a reçu 6 morsures et se méfie de tout le monde.</td></tr>
+<tr><td><b>Bastien</b></td><td class="n">73 / 62 / 66</td><td>lance, viande, poisson, racines, baies</td><td class="n">16</td><td>Le mieux nourri : il a lu deux livres, il chasse, et le conseil l'a élu au jour 3. Il s'est pourtant fait voler sa gourde.</td></tr>
+<tr><td><b>Ysolde</b></td><td class="n">57 / 0 / 62</td><td>7 bois</td><td class="n">11</td><td>Elle a trouvé, donné et bâti le plus (table, coffre). Elle est la plus bavarde, avec 176 répliques, et finit avec 0 de faim.</td></tr>
+</table>
+
+<h2 id="chiffres">6. Les chiffres</h2>
+<table>
+<tr><th></th><th>Jour 1</th><th>Jour 2</th><th>Jour 3</th></tr>
+<tr><td>Répliques de dialogue</td><td class="n">184</td><td class="n">287</td><td class="n">253</td></tr>
+<tr><td>Propositions / contre-offres / refus</td><td class="n">22 / 11 / 4</td><td class="n">26 / 13 / 12</td><td class="n">33 / 26 / 20</td></tr>
+<tr><td>Dons sans contrepartie</td><td class="n">5</td><td class="n">7</td><td class="n">13</td></tr>
+<tr><td>Attaques de bêtes</td><td class="n">5</td><td class="n">8</td><td class="n">6</td></tr>
+<tr><td>Présents au conseil</td><td class="n">moins de 2 (manqué)</td><td class="n">3</td><td class="n">2</td></tr>
+<tr><td>Durée réelle de la nuit (écran figé)</td><td class="n">3,6 min</td><td class="n">4,5 min</td><td class="n">fin de partie</td></tr>
+</table>
+<p>Les appels au modèle, sur toute la partie :</p>
+<ul>
+  <li><b>Volume</b> : 1 636 appels en 3 h 27 réelles, pour 11,3 millions de tokens lus et 160 000 écrits.</li>
+  <li><b>Fiabilité</b> : une seule réponse invalide, et 4 replis.</li>
+  <li><b>Latence</b> : 8,6 s en moyenne pour une décision de jour, 7,6 s pour une réplique, et <b>89 s</b> pour un tri de mémoire nocturne, qui écrit environ 1 260 tokens.</li>
+</ul>
+
+<h2 id="constats">7. Ce que révèlent les journaux</h2>
+<h3>Ce qui a marché</h3>
+<ul>
+  <li><b>Le faux puits est démenti.</b> Plus personne n'y va pour boire. Léo et Soren y vont pour le creuser, ce qui est exactement son usage.</li>
+  <li><b>Les nouveaux gestes sont adoptés.</b> 15 ramassages de coquillages, 4 récoltes de racines à la houe et une récolte de fibres. À la fin, la rive est vide : stock à 0.</li>
+  <li><b>Une vraie vie sociale.</b> 25 dons sans contrepartie, 5 vols et des témoins qui s'en souviennent, une gourde qui change trois fois de mains, des cachettes épiées, des votes motivés. Les personnages enquêtent aussi les uns sur les autres en posant des questions.</li>
+  <li><b>On apprend en essayant</b> : Ysolde découvre le sac à dos en essayant du bois seul à l'établi.</li>
+  <li><b>Les prompts restent sous la limite</b> : les blocs facultatifs ont été repliés à la demande, surtout pour Ysolde, dont la mémoire est la plus fournie. Le plus gros prompt réel fait 8 358 tokens, pour une limite de 10 240.</li>
+</ul>
+<h3>Ce qui coince</h3>
+<div class="alerte"><b>Personne n'a cuisiné en trois jours.</b> Le feu du Camp existe, quatre personnages savent griller du poisson, des coquillages ou des racines, et ils en ont parlé dès le premier soir (« on grille des poissons et on mange des coquillages ensemble demain à l'aube »). Mais aucun n'a grillé quoi que ce soit, et ils ont mangé cru. C'est la prochaine piste : leur dire, d'après leur propre expérience, combien un plat cuit nourrit de plus.</div>
+<ul>
+  <li><b>Aucun piège, aucune corde, aucune torche.</b> Bastien connaît la corde et le collet depuis 12:51 le premier jour. Il a cherché à les obtenir par l'échange, « 2 coquillages contre 1 pierre, 1 corde, 1 collet et 1 torche », jamais en les fabriquant. Une seule personne a ramassé des fibres.</li>
+  <li><b>Les bêtes frappent fort ceux qui sortent tard.</b> Sur 19 attaques, la plupart visent quelqu'un de seul en Forêt au crépuscule ou la nuit. Soren a été mordu à 00:05 et à 01:05 la nuit du jour 2. Personne n'a encore de torche pour se défendre.</li>
+  <li><b>Les veillées jusqu'à l'effondrement.</b> Chaque soir, un ou deux personnages restent debout jusqu'à 02:00 avec 0 d'énergie. Ils perdent alors 10 de vie en s'effondrant loin de leur abri.</li>
+  <li><b>Des boucles d'actions.</b> Léo s'est déplacé de case en case 11 fois de suite (20:20–21:26), Bastien a consulté ses notes 5 fois en 40 minutes, et « observer » revient sans rien noter.</li>
+  <li><b>Les conseils sont maigres</b> : 2 ou 3 présents, des sanctions contre des absents, un nom inventé (« Jean ») et un vote où la même personne reçoit la ration et la sanction.</li>
+  <li><b>Le puits n'a jamais été creusé</b> : il faut trois personnes en même temps, et le grand filet a montré que deux, c'était déjà difficile.</li>
+</ul>
+
+<h2 id="nuit">8. « Bloqué la nuit ? »</h2>
+<p>L'écran restait sur « Nuit du jour 3 » sans plus bouger. Deux choses se superposaient.</p>
+<h3>La partie était finie</h3>
+<p>Le réglage <code>jours = 3</code> arrêtait la simulation après la troisième nuit. Le serveur répondait encore, mais la boucle du jeu était terminée. La page n'affichait qu'une petite ligne « Partie terminée », sous le grand panneau de nuit resté ouvert.</p>
+<div class="note"><b>Corrigé.</b> Une partie ne s'arrête plus que lorsque tout le monde est mort (<code>jours = 0</code>). Quand la fin arrive, le panneau de nuit se ferme et la page le dit clairement.</div>
+<h3>La nuit était lente</h3>
+<p>Le passage de 02:00 à 06:30 était déjà instantané dans le moteur. Ce qui prenait du temps, c'était le <b>tri de mémoire</b> : chaque personnage réécrit sa mémoire, soit environ 1 260 tokens et 89 s de calcul, et le modèle n'en traite que deux à la fois. Ce travail commençait seulement à 02:00 pour les cinq personnages. D'où 3,6 à 4,5 minutes d'écran figé, sans indication.</p>
+<div class="note"><b>Corrigé.</b>
+<ul>
+  <li><b>Le tri commence à l'endormissement.</b> Chacun trie sa mémoire dès qu'il s'endort, en arrière-plan, pendant que les autres jouent encore. Celui qui se couche à 21:00 a fini bien avant 02:00, et la nuit n'attend plus que le dernier couché.</li>
+  <li><b>Rien ne se perd.</b> Ce qui arrive à un dormeur après son tri (un vol, une bête) reste dans sa tête au réveil.</li>
+  <li><b>Le panneau de nuit le dit</b> pendant que chacun réécrit sa mémoire.</li>
+</ul>
+</div>
+
+<h2 id="suite">9. Et maintenant</h2>
+<ul>
+  <li>Une nouvelle partie, cette fois <b>sans fin programmée</b>, pour voir jusqu'où ils tiennent.</li>
+  <li><b>La cuisine</b> : faire ressentir, par l'expérience, qu'un plat grillé nourrit bien plus qu'un coquillage cru.</li>
+  <li><b>Les pièges</b> : regarder si quelqu'un finit par rassembler des fibres, en faire une corde, puis poser une nasse. Et ce qui se passera la première fois qu'un autre la relèvera.</li>
+  <li><b>Les bêtes et les veillées</b> : voir si la torche change la vie de ceux qui sortent tard.</li>
+</ul>
+<p class="date">Sources : <code>runs/direct25.log</code>, <code>runs/2026-11-25_14h3914_seed42/</code> (récit, journal, états toutes les 30 min, 1 636 appels au modèle avec leurs prompts), <code>rapports/2026-11-25_partie-12h17_jours1-2.md</code>.</p>
+</article>
+</main>
+</div>
+</body>
+</html>

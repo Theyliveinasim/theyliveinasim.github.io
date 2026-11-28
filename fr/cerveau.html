@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Survie IA — comment ils pensent</title>
+<style>
+  :root{--fond:#ffffff;--carte:#f8f9fa;--bord:#dadce0;--texte:#202124;--doux:#5f6368;--or:#1a73e8;--vert:#188038;--bleu:#1a73e8;--rose:#d01884}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--fond);color:var(--texte);font:16px/1.6 "Segoe UI",system-ui,sans-serif}
+  header{padding:28px 20px 8px;max-width:1080px;margin:0 auto}
+  h1{margin:0 0 6px;font-size:30px;color:var(--or)}
+  h2{margin:44px 0 10px;font-size:22px;color:var(--or);border-bottom:1px solid var(--bord);padding-bottom:6px}
+  h3{margin:22px 0 6px;font-size:17px;color:var(--bleu)}
+  main{max-width:1080px;margin:0 auto;padding:0 20px 80px}
+  p{margin:8px 0}
+  a{color:var(--bleu)}
+  nav{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;position:sticky;top:0;z-index:10;background:var(--fond);padding:10px 0;border-bottom:1px solid var(--bord)}
+  nav a{background:var(--carte);border:1px solid var(--bord);border-radius:999px;padding:4px 12px;text-decoration:none;font-size:14px;color:var(--texte)}
+  .sch{background:var(--carte);border:1px solid var(--bord);border-radius:10px;padding:14px;margin:12px 0;overflow-x:auto;text-align:center}
+  table{border-collapse:collapse;width:100%;margin:12px 0;font-size:15px}
+  th,td{border:1px solid var(--bord);padding:7px 10px;text-align:left;vertical-align:top}
+  th{background:#e8f0fe;color:var(--or);font-weight:600}
+  td code,p code,li code{background:#f8f9fa;border:1px solid var(--bord);border-radius:4px;padding:1px 5px;font:13px Consolas,monospace;color:var(--vert)}
+  .note{background:#e6f4ea;border-left:4px solid var(--vert);padding:10px 14px;border-radius:6px;margin:12px 0}
+  .garde{background:#fef7e0;border-left:4px solid var(--or);padding:10px 14px;border-radius:6px;margin:12px 0}
+  #direct{background:var(--carte);border:1px solid var(--bord);border-radius:10px;padding:14px}
+  #qui{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+  #qui button{background:#e8f0fe;color:var(--texte);border:1px solid var(--bord);border-radius:8px;padding:6px 12px;cursor:pointer;font:inherit}
+  #qui button.on{background:var(--or);color:#1b1b1b;border-color:var(--or);font-weight:700}
+  pre{white-space:pre-wrap;word-break:break-word;background:#f8f9fa;border:1px solid var(--bord);border-radius:8px;padding:12px;font:13px/1.5 Consolas,monospace;margin:8px 0;max-height:640px;overflow:auto}
+  pre b{color:var(--or)} pre i{color:var(--rose);font-style:normal}
+  .sch pre.mermaid{background:none;border:0;max-height:none;white-space:pre;font:inherit;padding:0;margin:0;overflow:visible}
+  details summary{cursor:pointer;color:var(--bleu);margin:6px 0}
+  .mut{color:var(--doux)}
+  .cle{color:var(--doux);font-size:14px}
+</style>
+<link rel="icon" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<header>
+  <h1>🧠 Comment ils pensent</h1>
+  <p class="mut">Le fonctionnement complet de la simulation, pour pouvoir améliorer leur comportement ensuite. Chaque section dit où se trouve le réglage correspondant.</p>
+  <nav>
+    <a href="#boucle">1. La boucle</a><a href="#cerveau">2. Le cerveau</a><a href="#memoire">3. Jour et nuit</a><a href="#carte">4. La carte</a>
+    <a href="#survie">5. Survivre</a><a href="#parler">6. Se parler</a><a href="#conseil">7. Le conseil</a><a href="#leviers">8. Où agir</a><a href="#direct">9. Leur prompt en direct</a><a href="parties.html">🎬 Toutes les parties</a><a href="wiki.html">📖 Wiki du projet</a><a href="journal.html">📰 Journal de bord</a><a href="stats.html">📊 Statistiques</a><a href="index.html">← la partie</a>
+  </nav>
+</header>
+<main>
+
+<h2 id="boucle">1. La boucle : une minute à la fois</h2>
+<p>Le moteur avance d'une minute simulée par tour. Le modèle de langage n'est appelé que lorsqu'un personnage est libre et doit décider quelque chose. Tout le reste (jauges, temps de travail, chance, distances) est du code, sans modèle.</p>
+<div class="sch"><pre class="mermaid">
+flowchart TD
+  T["Une minute passe"] --> J["Le corps : soif, faim et énergie baissent"]
+  J --> M{"Vie à zéro ?"}
+  M -- oui --> X["Mort définitive. Le sac reste sur la case"]
+  M -- non --> L{"Libre ?<br/>ni marche, ni travail, ni conversation"}
+  L -- non --> A["L'action en cours avance"]
+  L -- oui --> AP["Le moteur liste les actions possibles<br/>ici et maintenant, d'après le terrain et le sac"]
+  AP --> I["Instinct : si soif ou faim critiques,<br/>il retire ce qui ne peut pas aider"]
+  I --> P["Prompt = cerveau + perceptions + corps + actions"]
+  P --> Q["Modèle local : Ollama, Qwen"]
+  Q --> V{"JSON valide<br/>et action dans la liste ?"}
+  V -- non --> R["Une relance avec l'erreur,<br/>sinon un réflexe sans modèle"]
+  V -- oui --> E["Le moteur applique :<br/>temps, chance, énergie"]
+  E --> N["Le résultat arrive dans le prochain prompt :<br/>« ce qui vient de se passer »"]
+  R --> N
+  A --> T
+  N --> T
+</pre></div>
+<div class="note"><b>Le principe qui évite de les contraindre :</b> le modèle ne reçoit pas des ordres, il reçoit ce qui est vrai (son état, ce qu'il voit, ce qui est faisable) et choisit dans la liste. Le schéma JSON envoyé à Ollama contient une variante par action possible à cet instant : une réponse impossible ne peut pas être produite.</div>
+<p class="cle">Code : <code>src/moteur.py</code> (<code>tick</code>, <code>actions_possibles</code>, <code>instinct</code>, <code>appliquer</code>, <code>resoudre</code>) · prompts : <code>src/contexte.py</code>.</p>
+
+<h2 id="cerveau">2. Le cerveau : un texte toujours là, quatre mémoires rangées</h2>
+<p>Tout n'est pas dans le prompt en permanence. Un seul texte y est toujours : le <b>cerveau principal</b>, que le personnage écrit lui-même. Les quatre autres mémoires sont <b>rangées</b> : il n'en voit que ce qui concerne l'endroit où il se trouve, les personnes devant lui, ce qu'il porte et les lieux de son plan, sauf s'il décide de les rouvrir. Il voit aussi les prochaines marches de l'<b>arbre de progression</b> (ce qu'il peut cuisiner, bâtir ou fabriquer, ce qui lui manque et ce que ça coûte). Il connaît aussi sa <b>consommation</b> : le prompt lui dit combien il perd par heure et dans combien de temps sa soif et sa faim seront à zéro.</p>
+<div class="sch"><pre class="mermaid">
+flowchart LR
+  subgraph TOUJOURS["Toujours là"]
+    CP["CERVEAU PRINCIPAL<br/>son nom + un texte qu'il écrit lui-même<br/>150 mots au plus"]
+  end
+  subgraph RANGE["Mémoires rangées"]
+    CA["CARTE<br/>une note par lieu<br/>+ ce qu'il y a vu de ses yeux"]
+    GE["GENS<br/>une fiche par personne<br/>+ confiance et affinité"]
+    OB["OBJETS<br/>ce qu'il a mesuré de chaque chose<br/>+ ses notes"]
+    SA["SAVOIR<br/>règles, affaires, projets,<br/>leçons, questions"]
+  end
+  subgraph JOUR["Mémoire du jour"]
+    VU["Vu et entendu<br/>les 8 dernières perceptions"]
+    CN["Carnet<br/>les notes qu'il a choisi d'écrire"]
+  end
+  PR(["PROMPT de la décision"])
+  CP ==> PR
+  VU ==> PR
+  CN ==> PR
+  CA -- "seulement le lieu où il est" --> PR
+  GE -- "seulement les gens en vue" --> PR
+  OB -- "seulement ce qu'il porte" --> PR
+  OB -. "consulter" .-> PR
+  CA -. "consulter" .-> PR
+  GE -. "consulter" .-> PR
+  SA -. "consulter" .-> PR
+</pre></div>
+<table>
+  <tr><th>Partie</th><th>Ce qu'elle contient</th><th>Qui l'écrit, et quand</th><th>Quand elle est dans le prompt</th><th>Réglage</th></tr>
+  <tr><td><b>Cerveau principal</b></td><td>« Je suis X. » puis un texte libre. Au départ : la soif et la faim tuent, je ne vois qu'à 2 cases, mes mémoires sont rangées.</td><td>Le personnage : le jour avec <code>reflechir</code> (champ <code>cerveau</code>), et chaque nuit (<code>cerveau_principal</code>).</td><td>Toujours.</td><td><code>[memoire] cerveau_mots</code> · texte de départ : <code>NOYAU</code> dans <code>contexte.py</code></td></tr>
+  <tr><td><b>Carte</b></td><td>Par lieu : sa note de la nuit, les terrains qu'il y a vus (eau, roche, abri…), l'état des ressources constaté (buissons nus, poissons).</td><td>La note : lui, la nuit. Ce qu'il a vu : le moteur, quand il regarde.</td><td>Le lieu où il est. Tout, pendant 3 décisions, après <code>consulter carte</code>.</td><td rowspan="3"><code>[memoire] consultation_decisions</code><br>budget total : <code>memoire_tokens</code> dans chaque fiche de <code>personnages/</code></td></tr>
+  <tr><td><b>Gens</b></td><td>Une fiche par personne (3 à 5 phrases), une étiquette, confiance et affinité de -10 à +10, les paroles données.</td><td>Lui, la nuit.</td><td>Les personnes en vue ou citées. Tout après <code>consulter gens</code>.</td></tr>
+  <tr><td><b>Objets</b></td><td>Par objet, ce qu'il a découvert en s'en servant : la faim rendue par un aliment (inconnue tant qu'il n'en a pas mangé), les prix vus au Comptoir, ce que le Comptoir rachète, comment ça se fabrique, ses réussites chiffrées avec un outil ou à mains nues. Plus sa note personnelle.</td><td>Les mesures : le moteur, au moment où il le vit. La note : lui, la nuit.</td><td>Les objets qu'il porte et ses gestes à mains nues. Tout après <code>consulter objets</code>.</td></tr>
+  <tr><td><b>Savoir</b></td><td>Cinq rubriques : règles comprises, mes affaires, projets, leçons, ce que je veux savoir.</td><td>Lui, la nuit.</td><td>Au réveil, pendant ses 3 premières décisions. Ensuite seulement après <code>consulter savoir</code>.</td></tr>
+  <tr><td><b>Mémoire du jour</b></td><td>Perceptions récentes (s'effacent) et carnet (les faits qu'il a choisi de garder, chacun rangé : carte, gens ou savoir).</td><td>Perceptions : le moteur. Carnet : lui, avec <code>retenir</code> et <code>ranger</code>.</td><td>Toujours. Effacée au réveil : seul le tri de la nuit survit.</td><td><code>memoire_du_jour</code> dans chaque fiche de <code>personnages/</code></td></tr>
+  <tr><td><b>Livres lus</b></td><td>Le texte entier de chaque livre payé ou appris d'un autre.</td><td>Le jeu, à la fin de la lecture ou de l'enseignement.</td><td>Toujours (dans la partie fixe du prompt).</td><td><code>[livres]</code> dans <code>config.toml</code></td></tr>
+</table>
+<p>Le personnage n'a pas de caractère écrit d'avance : un nom et des mesures (endurance, vitesse de la soif et de la faim, taille des mémoires). Ses traits et le résumé « ce que l'île a fait de toi » sont réécrits chaque nuit d'après ce qu'il a vécu.</p>
+
+<h3>Ce qu'il garde sous les yeux, et son projet</h3>
+<p>Pour ne pas noyer le modèle (et ne pas dépasser la taille du contexte), une partie des blocs est <b>repliée</b>. Le personnage choisit lui-même, en réfléchissant ou la nuit, les 4 blocs qu'il veut voir : sa consommation et ses réserves, ce qu'il peut atteindre, ce qu'il sait de ses objets, le Comptoir, à quoi servent ses objets, ce qu'il ignore, les lieux de son plan. La situation en déplie certains d'elle-même : la consommation quand ses jauges baissent ou le soir, le Comptoir quand il y est. Une ligne « REPLIÉ » lui rappelle ce qu'il ne voit pas.</p>
+<p>Il peut aussi se fixer un <b>projet</b> (un plat, une construction, un outil). Le jeu le découpe alors en étapes chiffrées : ce qui manque, d'où ça vient (s'il le sait), combien de temps ses propres essais laissent prévoir, et ce que ça ouvrira ensuite. Les calculs sont faits pour lui ; la décision reste la sienne.</p>
+<div class="sch"><pre class="mermaid">
+flowchart LR
+  R["reflechir, ou la nuit"] --> A["attention : 4 blocs choisis"]
+  R --> P["projet : four, ragoût, bottes…"]
+  A --> PR(["prompt plus court"])
+  S["la situation : jauges basses, lieu"] --> PR
+  P --> C["le jeu calcule : manque, source, temps estimé, ce que ça ouvre"]
+  C --> PR
+  X["ses essais passés : 3 essais de miner = 2 pierres"] --> C
+</pre></div>
+
+<h2 id="memoire">3. Jour et nuit : ce qui est gardé, ce qui est perdu</h2>
+<div class="sch"><pre class="mermaid">
+sequenceDiagram
+  participant M as Le monde
+  participant P as Le personnage
+  participant C as Carnet du jour
+  participant R as Carte, Gens, Savoir
+  participant N as Cerveau principal
+  M->>P: ce qu'il voit, entend, obtient
+  P->>C: retenir un fait et le ranger
+  P->>N: reflechir, il réécrit son cerveau principal
+  P->>R: consulter, une mémoire revient 3 décisions
+  Note over P,C: Ce qui n'est pas noté s'efface
+  M->>P: il s'endort
+  P->>R: il réécrit la carte, le savoir et les fiches dans son budget
+  P->>N: il réécrit le cerveau principal
+  P->>P: il dit ce qu'il a choisi de garder et d'oublier
+  Note over R,N: Ce qui dépasse le budget est rogné par la fin
+  M->>P: réveil avec l'emploi du temps qu'il s'est fixé
+</pre></div>
+<p>La nuit est un appel au modèle par personnage, comme on compacte une longue conversation : il reçoit son carnet, ce qu'il a encore en tête, ses mémoires actuelles, et rend le tout réécrit. Si la réponse est illisible (autre langue, rubrique réduite à son titre), elle est redemandée une fois, puis les morceaux illisibles sont jetés.</p>
+<p class="cle">Code : <code>prompt_nuit</code> et <code>schema_nuit</code> dans <code>contexte.py</code>, <code>appliquer_nuit</code> dans <code>moteur.py</code> · réglages : <code>[llm.nuit]</code>.</p>
+
+<h2 id="carte">4. La carte : une seule île, des terrains</h2>
+<p>Il n'y a plus de plateaux séparés ni de routes. L'île est une seule grille d'hexagones dessinée dans <code>config.toml</code> (<code>[carte] lignes</code>, un caractère par case). Les lieux ne sont que les noms des régions (<code>[carte.regions]</code>). Ce qu'on peut faire dépend du terrain de la région où l'on est, et de la case où l'on se tient.</p>
+<table>
+  <tr><th>Case</th><th>Terrain</th><th>Ce qu'il permet</th></tr>
+  <tr><td><code>~</code></td><td>eau</td><td>On ne marche pas dessus. Depuis la rive : <code>boire</code>, <code>puiser</code>, et <code>pecher</code> s'il n'y a pas de ponton.</td></tr>
+  <tr><td><code>=</code></td><td>ponton</td><td><code>pecher</code></td></tr>
+  <tr><td><code>.</code> <code>,</code></td><td>herbe, sable</td><td><code>planter</code> (la case devient terre de jardin) · <code>construire</code> un abri ou un feu · <code>cacher</code>, <code>fouiller</code></td></tr>
+  <tr><td><code>#</code></td><td>roche</td><td><code>miner</code></td></tr>
+  <tr><td><code>T</code> <code>b</code> <code>g</code></td><td>arbres, buisson à baies, fourré à gibier</td><td><code>couper_bois</code> · <code>cueillir</code> (tant qu'il reste des baies) · <code>chasser</code></td></tr>
+  <tr><td><code>A</code> <code>F</code> <code>E</code></td><td>abri, feu, établi</td><td><code>dormir</code> à l'abri · <code>cuire</code> et <code>se_reposer</code> autour du feu · <code>crafter</code></td></tr>
+  <tr><td><code>C</code> <code>P</code> <code>L</code></td><td>étal, panneau, livres</td><td><code>acheter</code>, <code>vendre</code> · <code>ecrire_panneau</code> · <code>lire_livre</code></td></tr>
+  <tr><td><code>j</code> <code>o</code></td><td>terre de jardin, puits</td><td><code>planter</code>, <code>arroser</code>, <code>recolter</code> · boire au Camp une fois le puits creusé à plusieurs</td></tr>
+</table>
+<div class="sch"><pre class="mermaid">
+flowchart LR
+  V2["Vue normale<br/>2 cases"] -->|"observer, 3 min"| V6["Vue large<br/>6 cases pendant 10 min"]
+  AR["Arriver dans un lieu"] -->|"coup d'œil de 3 min"| V6
+  V6 -->|"le temps passe"| V2
+  V6 --> S["Ce qu'il voit s'ajoute<br/>à sa mémoire CARTE"]
+  V2 --> D["Parler : 2 cases<br/>Donner, échanger, voler, se battre : au contact"]
+</pre></div>
+<p>Chaque case a des coordonnées (x,y), x d'ouest en est, y du nord au sud. Le personnage connaît toujours la sienne, voit les choses et les gens avec leurs coordonnées, et sa mémoire CARTE les garde. Chaque buisson porte ses propres baies.</p>
+<p>Se déplacer : <code>aller_case</code> marche vers une case précise, <code>aller_zone</code> marche tout droit vers un lieu (1 minute par case), <code>se_deplacer</code> avance de 1 à 6 cases dans une des six directions et s'arrête devant l'eau. Ce qu'un personnage voit des autres, il ne le voit qu'à portée de vue : quelqu'un à 4 cases n'existe pas pour lui tant qu'il n'a pas observé.</p>
+<p class="cle">Code : <code>src/carte.py</code> · réglages : <code>[grille]</code> (vue, vue_observer, parole, contact), <code>[carte]</code>, <code>[construire.*]</code>.</p>
+
+<h2 id="survie">5. Survivre : le corps</h2>
+<div class="sch"><pre class="mermaid">
+stateDiagram-v2
+  [*] --> Bien
+  Bien --> Alerte : soif ou faim sous 30
+  Alerte --> Urgence : sous 15
+  Urgence --> Agonie : jauge à 0, la vie fond
+  Agonie --> Mort : vie à 0
+  Alerte --> Bien : boire ou manger
+  Urgence --> Bien : boire ou manger
+  Agonie --> Bien : boire ou manger à temps
+  Mort --> [*]
+</pre></div>
+<table>
+  <tr><th>Jauge</th><th>Ce qui la vide</th><th>Ce qui la remplit</th><th>À zéro</th></tr>
+  <tr><td>Soif</td><td>le temps (propre à chacun)</td><td>boire à la rive, ou une portion de gourde</td><td>la vie baisse de 10 par heure</td></tr>
+  <tr><td>Faim</td><td>le temps (propre à chacun)</td><td>baies +10, petit poisson +14, poisson +25, viande +35, plat chaud +55</td><td>la vie baisse de 6 par heure</td></tr>
+  <tr><td>Énergie</td><td>travailler, marcher, se battre</td><td>se reposer, manger, dormir</td><td>plus aucun travail possible</td></tr>
+  <tr><td>Parole</td><td>chaque mot dit</td><td>le temps, le sommeil</td><td>il ne peut plus que faire des gestes</td></tr>
+  <tr><td>Lucidité</td><td>chaque appel au modèle</td><td>le sommeil</td><td>il agit par réflexes, sans modèle</td></tr>
+</table>
+<div class="garde">Deux garde-fous seulement retirent des choix. <b>Agir avant de repartir</b> : en arrivant quelque part, il doit y faire une chose avant de pouvoir repartir vers un autre lieu (<code>agir_avant_de_repartir</code>). <b>L'instinct de survie</b> : Soif critique : il ne reste que boire, ou marcher vers l'eau. Faim critique avec de la nourriture dans le sac : il ne reste que manger. Faim critique sans rien : tout reste ouvert (demander, échanger, voler, pêcher, dormir, aller au conseil), on retire seulement ce qui ne peut pas nourrir, et le prompt dit ce qui est vrai (le conseil donne une ration, quelqu'un ici a peut-être à manger, ton énergie est à zéro). Réglage : <code>[garde_fous] instinct_survie</code>.</div>
+
+<h2 id="parler">6. Se parler</h2>
+<div class="sch"><pre class="mermaid">
+sequenceDiagram
+  participant A as Celui qui ouvre
+  participant B as L'autre
+  A->>B: parler, il faut être à 2 cases
+  loop chacun son tour
+    B->>A: parler, proposer un échange ou un rendez-vous
+    A->>B: accepter, refuser, contre-offre
+    B->>A: expliquer avec ses mots, promettre
+  end
+  Note over A,B: Ceux qui sont à 2 cases entendent tout
+  A->>B: conclure
+  Note over A,B: Rien ne passe tout seul : chacun garde seulement ce qu'il note dans retenir
+</pre></div>
+<p><b>Aucun transfert automatique</b> : un livre, une recette, une promesse, une règle votée ne passent d'une tête à l'autre que par la parole ; celui qui écoute retient ce qu'il veut, où il veut. Une conversation est une suite d'appels au modèle, un par réplique. On peut travailler en parlant. Une promesse est enregistrée par le jeu : si elle porte sur un vote, le conseil dit si elle a été tenue ou trahie. Tant qu'il ne connaît pas un nom, le personnage voit « l'homme en rouge » dans son prompt.</p>
+<p class="cle">Code : <code>actions_conv</code> et <code>prompt_conv</code> dans <code>contexte.py</code>, <code>tour_conv</code> dans <code>moteur.py</code>.</p>
+
+<h2 id="conseil">7. Le conseil du soir</h2>
+<div class="sch"><pre class="mermaid">
+flowchart TD
+  H["19:00"] --> Q{"Au moins 2 personnes au Camp ?"}
+  Q -- non --> P["Conseil manqué : tout le monde perd 30 d'énergie"]
+  Q -- oui --> V["Chaque présent vote à voix haute :<br/>pour un présent, contre n'importe qui"]
+  V --> E["L'élu reçoit la ration : 2 poissons, 2 baies, 1 eau"]
+  V --> S["Le plus désigné doit donner un objet à l'élu"]
+  V --> PR["Promesses de vote vérifiées : tenue ou trahie"]
+</pre></div>
+
+<h2 id="leviers">8. Où agir pour changer leur comportement</h2>
+<p>Dans l'ordre où je conseille d'essayer : d'abord ce qu'ils savent et voient, ensuite ce qui est possible, les nombres en dernier.</p>
+<table>
+  <tr><th>Ce qu'on observe</th><th>Cause probable</th><th>Où agir</th></tr>
+  <tr><td>Ils refont la même action qui échoue</td><td>Le résultat de l'action ne dit pas pourquoi elle a échoué</td><td>Les phrases <code>p.nouvelles.append(...)</code> de <code>resoudre</code> dans <code>moteur.py</code> : dire le fait (« les buissons sont nus »), pas un conseil</td></tr>
+  <tr><td>Ils ignorent une possibilité (pêcher, bâtir, enseigner)</td><td>Sa description dans la liste d'actions est vague ou décourageante</td><td>Les textes de <code>actions_possibles</code> : donner les chances et les coûts en chiffres</td></tr>
+  <tr><td>Ils oublient d'un jour à l'autre</td><td>Le cerveau principal est mal rempli, ou ils ne consultent pas</td><td><code>prompt_nuit</code> (consigne du cerveau principal), <code>cerveau_mots</code>, <code>consultation_decisions</code></td></tr>
+  <tr><td>Ils ne se trouvent pas</td><td>Vue à 2 cases et personne n'observe</td><td><code>[grille] vue</code>, <code>vue_observer</code>, <code>coup_d_oeil_arrivee_min</code></td></tr>
+  <tr><td>Ils parlent creux ou inventent</td><td>Pas assez de faits vrais sous les yeux au moment de parler</td><td><code>prompt_conv</code>, bloc « ce que tu ignores encore » (<code>bloc_inconnu</code>)</td></tr>
+  <tr><td>Tout le monde meurt de faim</td><td>Trop peu de nourriture, ou outils hors de prix</td><td><code>[monde.stocks_initiaux]</code>, <code>[monde.renouvellement_nuit]</code>, <code>[chances]</code>, <code>[boutique.prix_base]</code></td></tr>
+  <tr><td>Ils marchent sans rien faire</td><td>Rien de tentant sur place, ou le plan n'est jamais révisé</td><td>Ce qu'ils voient en arrivant (<code>constater</code>, <code>regard</code>) ; garde-fou <code>agir_avant_de_repartir</code></td></tr>
+  <tr><td>Ils ne progressent pas (pas de four, de fumoir, de cabane)</td><td>Ils ne voient pas la prochaine marche, ou elle coûte trop</td><td>Le bloc « CE QUE TU PEUX ATTEINDRE » (<code>arbre</code> dans <code>moteur.py</code>), les sections <code>[cuisine.*]</code>, <code>[construire.*]</code>, <code>[conservation]</code>, le prix des livres</td></tr>
+  <tr><td>Le modèle répond mal formé ou lentement</td><td>Prompt trop long, sortie trop courte</td><td><code>[llm]</code> : <code>num_ctx</code>, <code>max_tokens</code>, <code>temperature</code> ; option <code>--rapide</code></td></tr>
+</table>
+<div class="note">Pour juger un changement, regarde un vrai prompt (section suivante) : si un humain qui ne lirait que ce texte ne saurait pas quoi faire, le modèle non plus. Les prompts et réponses de toute la partie sont aussi enregistrés dans <code>runs/&lt;partie&gt;/llm/J1.jsonl</code>.</div>
+
+<h2 id="direct">9. Leur prompt en direct</h2>
+<p>Le dernier texte réellement envoyé au modèle pour chaque personnage, et sa réponse. Mis à jour toutes les 5 secondes pendant qu'une partie tourne.</p>
+<div id="direct-zone"><div id="qui"></div><div id="contenu" class="mut">Aucune partie en cours, ou aucun appel encore.</div></div>
+
+</main>
+<script src="../vendor/mermaid.min.js"></script>
+<script>
+mermaid.initialize({startOnLoad:true,theme:"neutral",securityLevel:"loose",flowchart:{htmlLabels:true,curve:"basis"},themeVariables:{fontSize:"15px"}});
+const esc=s=>String(s??"").replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+let choisi=null,donnees={};
+const MODES={jour:"décision de jour",conv:"réplique de conversation",nuit:"tri de la nuit",vote:"vote au conseil",sanction:"sanction du conseil"};
+function colorer(t){return esc(t).replace(/^(\[[^\]\n]+\])/gm,"<b>$1</b>").replace(/(URGENCE[^·\n]*|Tu es en train de mourir[^\n]*)/g,"<i>$1</i>")}
+let vu="";
+function afficher(){const ids=Object.keys(donnees);if(!ids.length)return;if(!donnees[choisi])choisi=ids[0];
+  const cle=choisi+"|"+donnees[choisi].quand+"|"+donnees[choisi].mode+"|"+ids.join();if(cle===vu)return;vu=cle;     /* rien de neuf : on ne touche pas à la page */
+  const ouvert=document.querySelector("#contenu details")?.open,hauts=[...document.querySelectorAll("#contenu pre")].map(p=>p.scrollTop);
+  document.getElementById("qui").innerHTML=ids.map(i=>`<button data-id="${i}" class="${i===choisi?"on":""}">${esc(donnees[i].nom)}</button>`).join("");
+  const d=donnees[choisi],mots=t=>String(t||"").split(/\s+/).length;
+  document.getElementById("contenu").innerHTML=`<p><b>${esc(d.nom)}</b> · ${esc(MODES[d.mode]||d.mode)} · ${esc(d.quand)} · environ ${mots(d.systeme)+mots(d.utilisateur)} mots envoyés${d.budget?` · mémoire utilisée : ~${d.mem} / ${d.budget} tokens`:""}</p>
+    <h3>Sa réponse</h3><pre>${esc(JSON.stringify(d.sortie,null,1))}</pre>
+    <h3>Ce qu'il avait sous les yeux</h3><pre>${colorer(d.utilisateur)}</pre>
+    <details><summary>La partie fixe du prompt : règles du jeu, identité, livres lus</summary><pre>${colorer(d.systeme)}</pre></details>`;
+  if(ouvert)document.querySelector("#contenu details").open=true;document.querySelectorAll("#contenu pre").forEach((p,i)=>{if(hauts[i])p.scrollTop=hauts[i]})}
+document.getElementById("qui").addEventListener("click",e=>{const b=e.target.closest("button");if(b){choisi=b.dataset.id;vu="";afficher()}});
+async function charger(){try{const r=await fetch("data/prompts.json",{cache:"no-store"});if(r.ok){donnees=await r.json();afficher()}}catch(e){}}
+charger();setInterval(charger,5000);
+</script>
+</body>
+</html>

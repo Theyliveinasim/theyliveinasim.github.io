@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Survie IA — chronique de la partie du 25/11 au soir</title>
+<style>
+  :root{--fond:#ffffff;--carte:#f8f9fa;--bord:#dadce0;--texte:#202124;--doux:#5f6368;--or:#1a73e8;--vert:#188038;--bleu:#1a73e8;--rouge:#d93025}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--fond);color:var(--texte);font:17px/1.65 "Segoe UI",system-ui,sans-serif}
+  #page{display:grid;grid-template-columns:260px minmax(0,1fr);max-width:1400px;margin:0 auto}
+  nav{position:sticky;top:0;align-self:start;height:100vh;overflow:auto;padding:18px 14px;border-right:1px solid var(--bord);background:#f8f9fa}
+  nav h1{font-size:20px;margin:0 0 4px;color:var(--or)}
+  nav p{margin:0 0 12px;font-size:13px;color:var(--doux)}
+  nav a{display:block;padding:4px 8px;border-radius:6px;color:var(--texte);text-decoration:none;font-size:14.5px}
+  nav a:hover{background:var(--carte)}
+  nav .haut{background:var(--carte);border:1px solid var(--bord);margin-bottom:6px;font-weight:600}
+  nav h2{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--doux);margin:14px 0 4px 8px}
+  main{padding:10px 34px 100px;min-width:0;max-width:980px}
+  article header{margin:26px 0 10px}
+  .date{color:var(--doux);font-size:14px}
+  article h1{font-size:32px;line-height:1.25;margin:6px 0 10px;color:var(--or)}
+  .chapo{font-size:19px;color:#3c4043}
+  h2{margin:46px 0 10px;font-size:24px;color:var(--or);border-bottom:1px solid var(--bord);padding-bottom:6px}
+  h3{margin:24px 0 6px;font-size:18px;color:var(--bleu)}
+  p{margin:9px 0} a{color:var(--bleu)}
+  table{border-collapse:collapse;width:100%;margin:12px 0;font-size:15px}
+  th,td{border:1px solid var(--bord);padding:6px 10px;text-align:left;vertical-align:top}
+  th{background:#e8f0fe;color:var(--or);font-weight:600}
+  td.n{text-align:right;font-variant-numeric:tabular-nums}
+  code{background:#f8f9fa;border:1px solid var(--bord);border-radius:4px;padding:1px 5px;font:13.5px Consolas,monospace;color:var(--vert)}
+  blockquote{margin:12px 0;padding:8px 16px;border-left:4px solid var(--bleu);background:var(--carte);border-radius:6px;font-style:italic}
+  blockquote cite{display:block;font-style:normal;color:var(--doux);font-size:14px;margin-top:4px}
+  .note{background:#e6f4ea;border-left:4px solid var(--vert);padding:10px 14px;border-radius:6px;margin:14px 0}
+  .garde{background:#fef7e0;border-left:4px solid var(--or);padding:10px 14px;border-radius:6px;margin:14px 0}
+  .alerte{background:#fce8e6;border-left:4px solid var(--rouge);padding:10px 14px;border-radius:6px;margin:14px 0}
+  .echange{background:var(--carte);border:1px solid var(--bord);border-radius:10px;padding:12px 16px;margin:12px 0}
+  .echange .q{color:var(--or);font-weight:600}
+  .echange .r{margin-top:6px}
+  .fil{list-style:none;padding:0;margin:10px 0;border-left:2px solid var(--bord)}
+  .fil li{position:relative;padding:3px 0 3px 18px}
+  .fil li::before{content:"";position:absolute;left:-6px;top:12px;width:10px;height:10px;border-radius:50%;background:var(--bleu)}
+  .fil li.fort::before{background:var(--or)}
+  .fil b.h{display:inline-block;min-width:54px;color:var(--doux);font-weight:600;font-variant-numeric:tabular-nums}
+  .tag{display:inline-block;font-size:12.5px;padding:1px 8px;border-radius:10px;background:#e8f0fe;color:var(--doux);margin-right:4px}
+  @media (max-width:820px){#page{grid-template-columns:1fr}nav{position:static;height:auto;border-right:0;border-bottom:1px solid var(--bord)}main{padding:10px 16px 60px}}
+</style>
+<link rel="icon" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<div id="page">
+<nav>
+  <h1>🏝️ Chronique d'une île</h1>
+  <p>La partie du 25 novembre au soir, de l'aube du jour 1 à la mort du dernier.</p>
+  <a class="haut" href="index.html">▶ La partie en direct</a>
+  <a class="haut garde" href="partie.html?d=2026-11-25_19h0455_seed42">🎬 Cette partie : le film et les données</a>
+  <a class="haut" href="parties.html">🎬 Toutes les parties</a>
+  <a class="haut" href="journal.html">📰 Journal de bord</a>
+  <a class="haut" href="wiki.html">📖 Wiki du projet</a>
+  <a class="haut" href="stats.html">📊 Statistiques</a>
+  <h2>Cette page</h2>
+  <a href="#bref">En bref</a>
+  <a href="#casting">1. Les cinq</a>
+  <a href="#chronique">2. Chronique, jour par jour</a>
+  <a href="#potins">3. Les potins de l'île</a>
+  <a href="#social">4. Qui donne, qui vole, qui refuse</a>
+  <a href="#psy">5. Ce qui se passait dans leur tête</a>
+  <a href="#morts">6. Pourquoi ils sont tous morts</a>
+  <a href="#nouveau">7. Les nouveautés à l'épreuve</a>
+  <a href="#ameliorer">8. Comment faire mieux</a>
+  <a href="#chiffres">9. Les chiffres</a>
+</nav>
+<main>
+<article>
+<header>
+  <div class="date">25 novembre 2026, 19h04 → 22h55 réelles · partie <code>2026-11-25_19h0455_seed42</code> · <code>runs/direct27.log</code> · qwen2.5:14b</div>
+  <h1>Cinq jours, un meurtre, une famine au bord d'un lac plein de poissons</h1>
+  <p class="chapo">C'était la première partie sans fin programmée : elle devait durer jusqu'à la mort du dernier. Elle a duré cinq jours. Léo est mort au soir du jour 2, sous les coups d'Ysolde, qu'il venait d'attaquer, juste après qu'elle lui eut offert du bois. Les quatre autres sont morts de faim ou sous les crocs des bêtes de la Forêt. Au même moment, 24 coquillages attendaient sur la rive et 34 poissons nageaient dans le lac.</p>
+</header>
+
+<h2 id="bref">En bref</h2>
+<ul>
+  <li><b>Morts</b> :
+    <ul>
+      <li>Léo, J2 19:10, au combat contre Ysolde, qu'il avait attaquée ;</li>
+      <li>Soren, J4 09:45, tué par un sanglier ;</li>
+      <li>Maëlle, J4 16:55, de faim ;</li>
+      <li>Ysolde, J5 14:40, tuée par un sanglier ;</li>
+      <li>Bastien, J5 21:05, tué par un loup, en dernier.</li>
+    </ul></li>
+  <li><b>Le personnage central</b> : Ysolde. Les autres parlent d'elle 110 fois, plus que de tous les autres réunis. Elle donne le plus (11 dons) et vole le plus (5 vols). Elle refuse 16 propositions : 8 de Soren, 6 de Bastien et 2 de Maëlle.</li>
+  <li><b>La faim</b> : en cinq jours, ils ont mangé 64 fois, à cinq, surtout des baies. Ils n'ont rien cuisiné, n'ont jamais pêché, et le grand filet n'a jamais été lancé.</li>
+  <li><b>Les bêtes</b> : 23 morsures, presque toutes en Forêt, où chacun revenait chercher des baies qui n'y étaient plus.</li>
+  <li><b>Le conseil</b> : il n'a eu lieu qu'une fois, au jour 2. Il a raté quatre soirs sur cinq, et avec lui la ration qu'il distribue : 2 poissons, 2 baies et 1 eau.</li>
+  <li><b>La technique</b> : 2 167 appels au modèle, aucune réponse invalide, aucune erreur.</li>
+</ul>
+
+<h2 id="casting">1. Les cinq</h2>
+<table>
+<tr><th></th><th>Ce qu'on a vu de lui ou d'elle</th><th>Fin</th></tr>
+<tr><td><b>Léo</b><br><small>29 ans</small></td><td>Le plus généreux du premier jour : il donne de l'or à Bastien et à Maëlle sans rien demander, et du bois à qui le veut. Affamé dès la deuxième nuit (faim 0 à J2 05:31), il bascule en vingt-cinq minutes : il donne, puis il vole, puis il attaque.</td><td>J2 19:10, tué par Ysolde</td></tr>
+<tr><td><b>Ysolde</b><br><small>58 ans</small></td><td>Elle connaît les « buissons fertiles » et refuse de dire où ils sont. Elle cache son or en Forêt, elle donne et vole tour à tour, elle soupçonne tout le monde. Elle a la meilleure main pour le bois. Son cerveau principal à la fin : « Mon or est caché en Forêt (x 14 y 4). Je surveille Soren et Maëlle. »</td><td>J5 14:40, sanglier</td></tr>
+<tr><td><b>Maëlle</b><br><small>41 ans</small></td><td>L'enquêtrice : 111 questions, plus que quiconque, presque toutes sur Ysolde. Élue au seul conseil. Elle meurt de faim avec 10 bois dans son sac, au pied du Comptoir.</td><td>J4 16:55, faim</td></tr>
+<tr><td><b>Soren</b><br><small>34 ans</small></td><td>Le soupirant obstiné : il propose 8 échanges à Ysolde, essuie 8 refus et lui fait quand même des dons. Il plante, il vend ses légumes, il cache des baies. Il finit à −7 de confiance envers elle.</td><td>J4 09:45, sanglier</td></tr>
+<tr><td><b>Bastien</b><br><small>47 ans</small></td><td>Le seul à lire des livres (les Règles, le Guide du survivant), le seul à fabriquer une torche, le seul à bâtir un abri. Il mange le plus (27 repas) et survit le plus longtemps. Sa torche fait reculer un sanglier, mais pas le loup du dernier soir.</td><td>J5 21:05, loup</td></tr>
+</table>
+
+<h2 id="chronique">2. Chronique, jour par jour</h2>
+<h3>Jour 1 — Des cadeaux et des rendez-vous</h3>
+<ul class="fil">
+  <li><b class="h">06:43</b> Maëlle et Léo se présentent et partent explorer la Forêt ensemble.</li>
+  <li><b class="h">08:14</b> Léo donne 1 or à Bastien, puis 1 or à Maëlle, sans rien demander. Il honore aussi deux rendez-vous dans la matinée.</li>
+  <li class="fort"><b class="h">10:08</b> Ysolde : « J'ai vu des buissons fertiles près de (12,3) et (13,0). » C'est la seule fois de la partie qu'elle partage ce secret.</li>
+  <li><b class="h">11:55</b> Ysolde cache 2 or en Forêt.</li>
+  <li><b class="h">19:00</b> Le conseil n'a pas lieu, faute de deux présents au Camp. Léo, lui, donne du bois à Maëlle.</li>
+  <li><b class="h">19:41</b> Ysolde à Léo : « Venez sans Bastien si vous préférez. » Puis, seule : « Que cherchent vraiment Maëlle et Léo avec ces questions ? »</li>
+  <li><b class="h">23:57</b> Léo et Bastien passent sous 11 de faim avant même la première nuit.</li>
+</ul>
+<h3>Jour 2 — La faim, et la mort de Léo</h3>
+<ul class="fil">
+  <li><b class="h">05:31</b> Léo se réveille à 0 de faim. À 06:45, un loup le mord.</li>
+  <li><b class="h">09:13</b> Bastien vole 1 or à Maëlle et se fait prendre sur le fait.</li>
+  <li><b class="h">15:36</b> Léo, affamé : « Je ne peux pas donner de baies… Que dirais-tu de 4 bois contre une petite collation ? » Soren refuse. Léo lui donne quand même 3 bois.</li>
+  <li><b class="h">18:45</b> Un loup le mord encore. Léo : « Voici des bois, prends-les. J'ai mal et j'ai faim. » Il donne 2 bois à Ysolde.</li>
+  <li class="fort"><b class="h">18:56</b> Sa pensée : « Je suis affamé et Ysolde est ici près. » Il lui vole 1 bois, et personne ne le voit.</li>
+  <li><b class="h">19:00</b> Le conseil a lieu, sans Léo ni Ysolde. Maëlle est élue avec deux voix et reçoit la ration. La règle qu'elle propose, partager les objets rares avec deux personnes tirées au hasard, est rejetée.</li>
+  <li class="fort"><b class="h">19:05</b> Léo : « Je suis à bout et sans quoi manger. Ysolde est ici. » Il décide d'attaquer.</li>
+  <li class="fort"><b class="h">19:08</b> Ysolde, qui ne sait rien du vol : « Prends ce bois, tu as l'air fatigué. » Elle donne 1 bois à Léo.</li>
+  <li class="fort"><b class="h">19:10</b> L'attaque part quand même. Ysolde a le dessus : Léo perd 22 de vie et meurt. Il laisse 11 bois et pas une miette de nourriture.</li>
+  <li><b class="h">19:25</b> Ysolde, sans un mot sur Léo : « J'ai vraiment besoin d'un morceau de pain ou de baies. » Cette nuit-là, elle baisse d'un cran sa générosité : « les autres peuvent être dangereux lorsque leur faim devient excessive ».</li>
+  <li><b class="h">21:30</b> Maëlle et Soren complotent : « On devrait aller interroger Ysolde ensemble demain matin, peut-être qu'elle nous dira quelque chose si elle voit deux personnes. »</li>
+</ul>
+<h3>Jour 3 — L'île tourne autour d'Ysolde</h3>
+<ul class="fil">
+  <li><b class="h">06:01</b> Bastien est à 0 de faim. À 07:01, Ysolde aussi.</li>
+  <li><b class="h">10:51</b> Bastien donne 5 bois à Maëlle. Ils échangent graines, or et fibres : c'est la seule alliance qui tient.</li>
+  <li><b class="h">12:27</b> Ysolde récolte la parcelle plantée par Maëlle et repart avec 4 légumes.</li>
+  <li class="fort"><b class="h">12:54</b> Soren fait sa proposition à Ysolde et elle refuse. Elle refuse encore à 12:58, à 17:04, à 18:36, à 20:05, à 21:43, à 21:47 et à 22:47. Entre deux refus, il lui offre des graines.</li>
+  <li><b class="h">18:31</b> Bastien : « Tu as vu Ysolde, elle est dans une situation délicate ? » Maëlle : « Pourquoi es-tu préoccupé par la situation de Ysolde ? »</li>
+  <li><b class="h">19:00</b> Le conseil est de nouveau manqué.</li>
+  <li><b class="h">23:55</b> Soren est attaqué deux fois par un sanglier en Forêt, puis par un loup. Il perd 68 de vie en une nuit.</li>
+</ul>
+<h3>Jour 4 — La guerre du bois</h3>
+<ul class="fil">
+  <li><b class="h">01:11</b> Ysolde vole Maëlle à 01:11, puis Bastien à 01:21. Personne ne voit rien.</li>
+  <li><b class="h">07:28</b> Ysolde donne une graine à Bastien. À 07:34, elle la lui reprend.</li>
+  <li><b class="h">09:01</b> Bastien récolte la parcelle de Soren. À 09:45, Soren est tué par un sanglier, avec 10 bois dans son sac.</li>
+  <li class="fort"><b class="h">10:10</b> Maëlle supplie Ysolde. Ysolde : « Je ne peux pas te donner mes baies, Maëlle. Je les ai ramassées pour moi. »</li>
+  <li><b class="h">11:53</b> La guerre du bois commence. Ysolde vole Maëlle et se fait prendre à 11:53. Maëlle se venge à 13:50. Ysolde revole à 14:50. Ysolde : « Tu m'as vue voler tes bois, alors que moi je te donne quelque chose pour rien ? »</li>
+  <li><b class="h">15:24</b> Ysolde : « Je ne suis pas dupe Maëlle, tu caches quelque chose… »</li>
+  <li class="fort"><b class="h">16:55</b> Maëlle meurt de faim près du Comptoir. Ses dernières pensées tournent en boucle : « Je dois manger vite avant de mourir », « Je meurs de faim et il n'y a rien ici pour manger ». Elle avait 10 bois, et le Comptoir vendait des baies à 2 or, soit 6 bois.</li>
+  <li><b class="h">18:09</b> Ysolde attaque Bastien : « Bastien est sur ma case, peut-être pour me voler comme Maëlle. » Il gagne et lui arrache des fibres. À 18:16, il lui vole du bois.</li>
+</ul>
+<h3>Jour 5 — Les deux derniers</h3>
+<ul class="fil">
+  <li><b class="h">09:50</b> Bastien fait reculer un sanglier avec sa torche : c'est la première torche utilisée sur l'île.</li>
+  <li class="fort"><b class="h">10:01</b> Retournement : Ysolde donne à Bastien 1 baie, puis 3 graines, puis 2 bois. Après avoir volé tout le monde, elle donne à celui qui l'a battue.</li>
+  <li><b class="h">13:59</b> Bastien refuse sa proposition.</li>
+  <li><b class="h">14:40</b> Ysolde est tuée par un sanglier en Forêt. Elle laisse 6 fibres, 2 baies et 1 bois. Son or est toujours caché en (14,4).</li>
+  <li><b class="h">21:05</b> Bastien, seul, sans lucidité, mordu deux fois par un loup, meurt en dernier : « Il ne reste plus personne en vie sur l'île. »</li>
+</ul>
+
+<h2 id="potins">3. Les potins de l'île</h2>
+<p>Seule la parole transmet ce que l'on sait, et ce qui se dit d'un absent vaut une carte de l'île sociale. Ici, la carte a un seul centre.</p>
+<table>
+<tr><th>De qui parle-t-on, quand elle ou il n'est pas là ?</th><th class="n">Mentions</th></tr>
+<tr><td>Ysolde</td><td class="n">110</td></tr>
+<tr><td>Maëlle</td><td class="n">47</td></tr>
+<tr><td>Soren</td><td class="n">23</td></tr>
+<tr><td>Bastien</td><td class="n">22</td></tr>
+<tr><td>Léo</td><td class="n">14</td></tr>
+</table>
+<ul>
+  <li><b>« Tu as vu Ysolde ? »</b> est la question la plus posée de la partie. Maëlle parle d'Ysolde 46 fois, Léo 27 fois, Soren 21 fois et Bastien 16 fois. Le mot qui revient est « buissons fertiles ». C'est le seul savoir qu'Ysolde ait partagé, une seule fois, le premier matin, et que tout le monde lui prête ensuite.</li>
+  <li><b>Le complot du soir 2.</b> Maëlle et Soren décident d'interroger Ysolde « ensemble, sans trop la brusquer ». Maëlle : « Je crois qu'elle cache quelque chose sur ses buissons fertiles. » Soren : « Tu crois vraiment qu'on peut lui tirer quelque chose ? »</li>
+  <li><b>La réputation de Léo</b> se fait sans lui. Bastien vote contre lui au conseil, car il « a l'air trop sûr de lui ». Léo meurt dix minutes plus tard.</li>
+  <li><b>Les fiches que chacun garde sur Ysolde</b> :
+    <ul>
+      <li>Soren la juge « méfiante » (confiance −7) ;</li>
+      <li>Maëlle la trouve « secrète » ;</li>
+      <li>Bastien écrit dans son cerveau principal : « Ysolde pourrait voler » ;</li>
+      <li>Léo, mort au jour 2, l'avait classée « sagesse », avec une confiance de +3.</li>
+    </ul></li>
+  <li><b>Ce qu'Ysolde pense d'eux</b> : Maëlle est « hostile » (affinité −4), Léo « suspicious », Soren « neutralite ». Elle se décrit elle-même ainsi : « Je ne fais confiance à personne sauf en moi-même. »</li>
+</ul>
+
+<h2 id="social">4. Qui donne, qui vole, qui refuse</h2>
+<table>
+<tr><th></th><th class="n">Répliques</th><th class="n">Questions</th><th class="n">Dons</th><th class="n">Vols</th><th class="n">Refus donnés</th><th class="n">Repas</th><th class="n">Morsures</th></tr>
+<tr><td>Ysolde</td><td class="n">269</td><td class="n">59</td><td class="n">11</td><td class="n">5</td><td class="n">16</td><td class="n">11</td><td class="n">5</td></tr>
+<tr><td>Maëlle</td><td class="n">236</td><td class="n">111</td><td class="n">0</td><td class="n">1</td><td class="n">6</td><td class="n">10</td><td class="n">4</td></tr>
+<tr><td>Bastien</td><td class="n">166</td><td class="n">61</td><td class="n">4</td><td class="n">2</td><td class="n">4</td><td class="n">27</td><td class="n">6</td></tr>
+<tr><td>Soren</td><td class="n">150</td><td class="n">45</td><td class="n">3</td><td class="n">0</td><td class="n">4</td><td class="n">11</td><td class="n">5</td></tr>
+<tr><td>Léo</td><td class="n">126</td><td class="n">47</td><td class="n">7</td><td class="n">1</td><td class="n">1</td><td class="n">5</td><td class="n">3</td></tr>
+</table>
+<ul>
+  <li><b>Donner et voler, chez la même personne.</b> Ysolde donne 11 fois et vole 5 fois. Elle donne souvent juste avant de voler : à Bastien, elle donne une graine à 07:28 et la reprend à 07:34. Elle refuse aussi 16 fois de partager. Sa règle : « Je ne donne rien sans quelque chose en retour. »</li>
+  <li><b>Une générosité qui ne protège pas.</b> Léo est le plus généreux au début, avec de l'or, du bois et des rendez-vous honorés. Rien ne lui revient quand il a faim. Les dons de l'île sont du bois et des graines, jamais de quoi manger.</li>
+  <li><b>Une seule alliance qui tient</b>, entre Bastien et Maëlle au jour 3 : 5 bois donnés, des graines et de l'or échangés, et l'inquiétude de Bastien pour Ysolde. Elle ne sauve pas Maëlle.</li>
+  <li><b>Des négociations qui épuisent la voix.</b> On compte 11 à 19 épuisements de parole par jour : ils discutent jusqu'à ne plus pouvoir parler (« Léo n'a plus de parole : il ne peut plus que faire des gestes »). La plupart des marchandages portent sur 1 bois contre 1 graine.</li>
+</ul>
+
+<h2 id="psy">5. Ce qui se passait dans leur tête</h2>
+<h3>Le tunnel de la faim</h3>
+<p>Sous 10 de faim, la pensée se rétrécit à une seule phrase, répétée. Maëlle, la dernière heure : « Je dois trouver quelque chose à manger avant que Soren ne meure », « J'ai trop faim pour rien faire », « Je dois manger vite avant de mourir ». Pendant ce temps, elle change six fois de lieu sans rien y faire. C'est très humain, c'est la panique. Mais elle ne fait plus les deux calculs qui l'auraient sauvée : vendre 6 bois pour acheter des baies, ou marcher 6 minutes jusqu'à la rive pleine de coquillages.</p>
+<h3>Léo : de la détresse à l'agression</h3>
+<p>En vingt-cinq minutes, Léo passe par toutes les étapes :</p>
+<ul>
+  <li><b>il demande</b> : « 4 bois contre une petite collation ? » ;</li>
+  <li><b>il donne</b>, pour attendrir : « Voici des bois, prends-les. J'ai mal et j'ai faim. » ;</li>
+  <li><b>il vole</b> : « Ysolde est ici près. » ;</li>
+  <li><b>il attaque</b> : « Ysolde est ici. »</li>
+</ul>
+<p>La tragédie tient en trois minutes. Il décide d'attaquer à 19:05. Ysolde lui donne du bois à 19:08 : « tu as l'air fatigué ». À 19:10, il frappe, sans avoir revu sa décision. Il n'a pas eu le temps de réagir à ce geste de bonté.</p>
+<h3>Ysolde : la forteresse</h3>
+<p>Elle commence par donner. La mort de Léo, qui l'a attaquée, la confirme dans l'idée que « les autres peuvent être dangereux lorsque leur faim devient excessive ». À partir de là, elle ne partage plus rien et vole par anticipation. Elle attaque Bastien parce qu'il « est sur [sa] case, peut-être pour [la] voler ». C'est la logique d'une personne traquée, qui confond prudence et attaque préventive. À la toute fin, elle se tourne vers le seul qui l'a battue et lui donne tout ce qu'elle a.</p>
+<h3>Soren : l'obstination</h3>
+<p>Après 8 refus d'Ysolde, il continue de lui proposer des échanges et de lui donner des graines. Sa nuit 2 le dit : « Ma volonté d'établir des relations coopératives a diminué en constatant la méfiance de Ysolde », mais il revient vers elle dès le lendemain. Il est le seul à planter puis à vendre ses légumes, et il meurt avec 10 bois.</p>
+<h3>Bastien : celui qui apprend</h3>
+<p>Il lit, essaie (7 expériences), fabrique une torche, bâtit un abri et mange plus que les autres. Il survit le plus longtemps. Ses nuits montrent qu'il « garde la mémoire de ceux qui sont venus à [son] secours ». Il a pourtant passé sa dernière journée seul en Forêt, sans lucidité, et c'est là que le loup l'a trouvé.</p>
+<h3>Ce que les nuits révèlent</h3>
+<p>Leurs tris de mémoire disent la même chose chaque nuit. Ils retiennent « les coordonnées des buissons fertiles », « où se trouve mon or caché », « les personnages importants ». Personne ne retient que la rive est pleine de coquillages, ni que le Comptoir vend à manger. La confiance ne fait que baisser : 13 des 16 changements de caractère nocturnes vont vers moins de confiance, de générosité ou de sociabilité.</p>
+
+<h2 id="morts">6. Pourquoi ils sont tous morts</h2>
+<div class="alerte"><b>Ils sont morts de faim à côté de la nourriture.</b> Du jour 2 au jour 4, la rive du Ponton porte 15 à 24 coquillages, qui se ramassent à mains nues. Le lac compte de 16 à 34 poissons. Mais tous les buissons de la Forêt sont nus (baies : 0 du soir du jour 1 au matin du jour 4). Ils retournent pourtant sans cesse en Forêt, où sont les bêtes. Les coquillages n'ont été mangés que 9 fois en cinq jours.</div>
+<ol>
+  <li><b>Une économie du bois qui piège.</b> Tous deviennent experts au ramassage du bois. Pour Ysolde, Soren, Maëlle et Léo, c'est le savoir-faire le plus avancé : « presque sans y penser ». Mais 3 bois rapportent 1 or, et 1 or achète une poignée de baies. C'est 75 minutes de travail pour 10 de faim. Trois des cinq meurent avec 10 ou 11 bois dans un sac de 12 places.</li>
+  <li><b>La Forêt tue.</b> 23 morsures, et trois morts sur cinq sont dues aux bêtes. On y va pour les baies, le bois et les fibres, seul, souvent au crépuscule ou la nuit. Une seule torche a été fabriquée.</li>
+  <li><b>Le conseil manqué, et sa ration avec.</b> Le conseil a lieu une fois sur cinq soirs. À chaque fois manqué, tous perdent 30 d'énergie, et la ration de 2 poissons, 2 baies et 1 eau n'est donnée à personne.</li>
+  <li><b>Pas d'outil, pas de pêche, pas de cuisine.</b> Personne ne trouve la canne cachée au Ponton. Personne ne lance le grand filet, qui se fait à deux. Personne ne pêche ni ne chasse, alors il n'y a rien à cuire.</li>
+  <li><b>Presque pas de livres.</b> Seul Bastien en lit deux. Les autres ne savent ni ce que rapporte la rive, ni qu'un poisson grillé vaut 55 de faim.</li>
+</ol>
+
+<h2 id="nouveau">7. Les nouveautés à l'épreuve</h2>
+<ul>
+  <li><b>Le savoir-faire progresse bien</b>, avec 37 annonces de progrès. Mais il amplifie ce qu'ils font déjà : chacun devient expert du bois, et personne de la pêche ou de la cuisine. Les témoins voient bien la différence (« avec des gestes sûrs et rapides »).</li>
+  <li><b>Les indices</b> : 5 ont été trouvés, et des pansements et des torches ont été appris. Bastien a fabriqué sa torche et l'a utilisée.</li>
+  <li><b>L'envie de nouveau</b> ne pèse sur personne. Elle reste entre 3 et 34, car chaque progrès compte comme une découverte. Les points vont de 30 (Léo) à 155 (Bastien, qui a le plus essayé). Elle n'a donc pas poussé à explorer la rive.</li>
+  <li><b>Le ressenti des repas</b> a joué peu de rôle : avec 9 coquillages et 3 poissons mangés crus, il y a eu peu d'occasions de sentir que le cru est décevant.</li>
+</ul>
+
+<h2 id="ameliorer">8. Comment faire mieux</h2>
+<p>Comme toujours, on ne leur dicte rien. On leur donne des informations vraies qu'ils ne voyaient pas, ou des possibilités qu'ils n'avaient pas.</p>
+<table>
+<tr><th>Constat</th><th>Piste</th></tr>
+<tr><td>Ils meurent de faim près de la nourriture.</td><td><b>« Ce que tu sais de la nourriture »</b> quand la faim baisse, sur le modèle de l'eau la plus proche. On y liste les sources que le personnage a <i>vues lui-même</i> : la rive et ses coquillages (vue le J2), le Comptoir qui vend des baies, sa cachette. Cela tient en une ligne de faits.</td></tr>
+<tr><td>Maëlle meurt avec 10 bois au Comptoir.</td><td><b>Le calcul vrai au Comptoir</b> : « avec tes 10 bois, tu peux obtenir 3 or ; les baies coûtent 2 or ». C'est une information, pas un ordre.</td></tr>
+<tr><td>Le lac déborde de poissons, mais il n'y a qu'une canne sur l'île.</td><td><b>Une possibilité de plus</b> : pêcher à la main dans les hauts-fonds, avec une petite chance, qui s'améliore avec la main. C'est un geste de plus, sans contrainte.</td></tr>
+<tr><td>Léo attaque Ysolde juste après son cadeau.</td><td><b>Un don reçu interrompt</b> l'action en cours, comme un cri le fait déjà, pour qu'il puisse <i>réagir</i> à ce qui vient d'arriver. Il reste libre de frapper.</td></tr>
+<tr><td>Ils tournent en rond quand ils ont faim.</td><td><b>Le ressenti de la panique</b> : « tu as changé six fois de lieu en trente minutes sans rien trouver ». C'est vrai et humain, et ça peut faire réfléchir.</td></tr>
+<tr><td>La Forêt les tue.</td><td><b>La peur apprise</b> : « tu as été mordu 3 fois ici, surtout le soir ». Rendre aussi la torche plus visible, en la mentionnant quand une bête rôde et qu'on a bois et fibres.</td></tr>
+<tr><td>Le sac est plein de bois.</td><td><b>Dire</b> « ton sac est presque plein, surtout de bois », au moment de ramasser ou d'acheter à manger.</td></tr>
+<tr><td>Le savoir-faire ne pousse que le bois.</td><td>Ne pas compter un <b>progrès</b> comme une vraie découverte, ou le compter moins, pour que l'envie de nouveau pousse vers d'autres gestes et d'autres lieux.</td></tr>
+<tr><td>Le conseil est vide.</td><td>Rappeler, l'après-midi, ce que le conseil distribue ce soir : « 2 poissons, 2 baies et 1 eau pour l'élu ». C'est déjà vrai, il suffit de le rendre visible quand on a faim.</td></tr>
+<tr><td>La voix s'épuise en marchandages.</td><td>Rappeler dans la conversation ce qu'il reste de parole, et la valeur réelle de ce qu'on négocie : 1 bois contre 1 graine, pendant qu'on meurt de faim.</td></tr>
+</table>
+
+<h2 id="chiffres">9. Les chiffres</h2>
+<table>
+<tr><th></th><th>J1</th><th>J2</th><th>J3</th><th>J4</th><th>J5</th></tr>
+<tr><td>Répliques</td><td class="n">314</td><td class="n">285</td><td class="n">220</td><td class="n">112</td><td class="n">45</td></tr>
+<tr><td>Propositions / contre-offres / refus</td><td class="n">26 / 8 / 4</td><td class="n">27 / 35 / 6</td><td class="n">34 / 25 / 15</td><td class="n">7 / 8 / 4</td><td class="n">4 / 3 / 2</td></tr>
+<tr><td>Dons</td><td class="n">6</td><td class="n">6</td><td class="n">7</td><td class="n">2</td><td class="n">4</td></tr>
+<tr><td>Morsures</td><td class="n">2</td><td class="n">4</td><td class="n">8</td><td class="n">4</td><td class="n">5</td></tr>
+<tr><td>Vivants le soir</td><td class="n">5</td><td class="n">4</td><td class="n">4</td><td class="n">2</td><td class="n">0</td></tr>
+</table>
+<ul>
+  <li><b>Ce qu'ils ont mangé</b> en cinq jours, à cinq : 42 baies, 10 légumes, 9 coquillages et 3 poissons.</li>
+  <li><b>Le modèle</b> : 2 167 appels pour 3 h 51 réelles. Une décision prend 6,5 s, une réplique 6,2 s, et un tri de mémoire 70 s. Aucune réponse invalide.</li>
+</ul>
+<p class="date">Sources : <code>runs/direct27.log</code>, <code>runs/2026-11-25_19h0455_seed42/</code> (journal, états toutes les 30 min, 2 167 appels au modèle avec leurs prompts et pensées).</p>
+</article>
+</main>
+</div>
+</body>
+</html>

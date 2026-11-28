@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Survie IA — statistiques</title>
+<style>
+  .viz-root{color-scheme:light;--surface-0:#ffffff;--surface-1:#f8f9fa;--bord:#dadce0;--grid:#2a3158;--text-primary:#202124;--text-secondary:#5f6368;--accent:#1a73e8;
+    --s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--s5:#d55181;
+    --q1:#1c2a4a;--q2:#184f95;--q3:#1c5cab;--q4:#256abf;--q5:#2a78d6;--q6:#3987e5;--q7:#6da7ec}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--surface-0);color:var(--text-primary);font:15px/1.5 "Segoe UI",system-ui,sans-serif}
+  header{position:sticky;top:0;z-index:10;background:var(--surface-0);border-bottom:1px solid var(--bord);padding:12px 24px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+  header h1{margin:0;font-size:22px;color:var(--accent)}
+  header .mut{color:var(--text-secondary);font-size:13px}
+  header nav{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
+  header nav a{color:var(--text-primary);text-decoration:none;background:var(--surface-1);border:1px solid var(--bord);border-radius:999px;padding:3px 11px;font-size:13px}
+  main{max-width:1400px;margin:0 auto;padding:16px 24px 80px}
+  h2{font-size:19px;color:var(--accent);margin:34px 0 4px}
+  .sub{color:var(--text-secondary);font-size:13px;margin:0 0 12px}
+  .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+  .tile{background:var(--surface-1);border:1px solid var(--bord);border-radius:10px;padding:10px 14px}
+  .tile b{display:block;font-size:26px;line-height:1.15;font-variant-numeric:tabular-nums}
+  .tile span{color:var(--text-secondary);font-size:13px}
+  .legende{display:flex;flex-wrap:wrap;gap:14px;margin:6px 0 10px;font-size:14px}
+  .legende span{display:inline-flex;align-items:center;gap:6px}
+  .legende i{width:14px;height:3px;border-radius:2px;display:inline-block}
+  .grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:12px}
+  .carte{background:var(--surface-1);border:1px solid var(--bord);border-radius:10px;padding:10px 12px;position:relative}
+  .carte h3{margin:0 0 4px;font-size:14px;font-weight:600}
+  svg{display:block;width:100%;height:auto;overflow:visible}
+  svg text{fill:var(--text-secondary);font:11px "Segoe UI",system-ui,sans-serif}
+  .tip{position:absolute;pointer-events:none;background:#0c1022;border:1px solid var(--bord);border-radius:8px;padding:6px 9px;font-size:12.5px;display:none;z-index:5;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+  .tip b{color:var(--text-primary)}
+  .tip i{display:inline-block;width:10px;height:3px;border-radius:2px;margin-right:5px;vertical-align:middle}
+  table{border-collapse:collapse;width:100%;font-size:13px;margin-top:6px}
+  th,td{border:1px solid var(--bord);padding:4px 8px;text-align:left}
+  th{background:#e8f0fe;color:var(--text-secondary);font-weight:600}
+  td.n{text-align:right;font-variant-numeric:tabular-nums}
+  details{margin-top:6px} summary{cursor:pointer;color:var(--text-secondary);font-size:13px}
+  .defile{overflow-x:auto}
+  .hbar{display:grid;grid-template-columns:minmax(120px,220px) 1fr 44px;gap:4px 10px;align-items:center;font-size:13px}
+  .hbar span{color:var(--text-secondary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hbar u{display:block;height:12px;border-radius:0 4px 4px 0;background:var(--s1);text-decoration:none}
+  .hbar b{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+  .heat td{text-align:center;font-variant-numeric:tabular-nums;min-width:36px}
+  .heat td.z{color:#5b6390}
+  .deux{display:grid;grid-template-columns:repeat(auto-fill,minmax(520px,1fr));gap:12px}
+  #vide{display:none;padding:40px;text-align:center;color:var(--text-secondary)}
+</style>
+<link rel="icon" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js"></script>
+</head>
+<body class="viz-root">
+<header>
+  <h1>📊 Statistiques de la partie</h1>
+  <span class="mut" id="quand">chargement…</span>
+  <nav><a href="index.html">▶ La partie</a><a href="parties.html">🎬 Parties</a><a href="cerveau.html">🧠 Cerveau</a><a href="wiki.html">📖 Wiki</a><a href="journal.html">📰 Journal</a><a href="#survie">Survie</a><a href="#social">Social</a><a href="#actions">Actions</a><a href="#monde">Monde</a><a href="#modele">Modèle</a></nav>
+</header>
+<main>
+<div id="vide">Aucune partie en cours : les statistiques se calculent à partir de la partie qui tourne.</div>
+<section id="contenu">
+  <div class="tiles" id="tiles"></div>
+
+  <h2 id="survie">Survie : les jauges de chacun</h2>
+  <p class="sub">Toutes les 30 minutes de jeu. Survole un graphique pour lire les valeurs de tous à cet instant.</p>
+  <div class="legende" id="legende"></div>
+  <div class="grille" id="jauges"></div>
+
+  <h2 id="social">Vie sociale</h2>
+  <p class="sub">Qui s'adresse à qui (ligne : celui qui agit ; colonne : celui qui reçoit). Plus la case est foncée, plus c'est fréquent.</p>
+  <div class="deux" id="matrices"></div>
+  <div class="carte" style="margin-top:12px"><h3>Rythme de la journée : événements par heure de jeu</h3><div id="heures"></div></div>
+
+  <h2 id="actions">Ce qu'ils choisissent de faire</h2>
+  <p class="sub">Décisions de jour et répliques de conversation, par personnage.</p>
+  <div class="carte"><h3>Décisions de jour</h3><div id="act_jour" class="defile"></div></div><div class="carte" style="margin-top:12px"><h3>En conversation</h3><div id="act_conv" class="defile"></div></div>
+
+  <h2 id="monde">Le monde</h2>
+  <div class="grille" id="mondeg"></div>
+  <div class="carte" style="margin-top:12px"><h3>Tous les événements, par type</h3><div id="types"></div></div>
+
+  <h2 id="modele">Le modèle de langage</h2>
+  <div class="deux"><div class="carte"><h3>Temps de réponse moyen, par heure de jeu (secondes)</h3><div id="lat"></div></div><div class="carte"><h3>Taille moyenne du prompt, par heure de jeu (tokens)</h3><div id="tok"></div></div></div>
+  <div class="carte" style="margin-top:12px"><h3>Par type d'appel</h3><div id="modes"></div></div>
+</section>
+</main>
+<script>
+const $=q=>document.querySelector(q);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const COULEURS=["var(--s1)","var(--s2)","var(--s3)","var(--s4)","var(--s5)"];
+const RAMP=["var(--q1)","var(--q2)","var(--q3)","var(--q4)","var(--q5)","var(--q6)","var(--q7)"];
+const NOMJ={soif:"Soif",faim:"Faim",vie:"Vie",energie:"Énergie",moral:"Moral",lucidite:"Lucidité",memoire:"Mémoire gardée (tokens)"};
+const ACTN={observer:"observer",parler:"parler",aller_zone:"aller (lieu)",aller_case:"aller (case)",fouiller:"fouiller",cacher:"cacher",miner:"miner",se_reposer:"se reposer",consulter:"consulter",attendre:"attendre",
+  donner:"donner",se_deplacer:"se déplacer",boire:"boire",manger:"manger",pecher:"pêcher",cueillir:"cueillir",couper_bois:"couper du bois",chasser:"chasser",reflechir:"réfléchir",voler:"voler",attaquer:"attaquer",
+  cuisiner:"cuisiner",construire:"bâtir",crafter:"fabriquer",lire_livre:"lire",acheter:"acheter",vendre:"vendre",proposer_echange:"proposer un échange",proposer_rdv:"rendez-vous",proposer_ensemble:"faire ensemble",
+  accepter:"accepter",refuser:"refuser",conclure:"conclure",enseigner:"enseigner",promettre:"promettre",affronter:"affronter une bête",ramasser_coquillages:"ramasser des coquillages",ramasser_fibres:"arracher des fibres",creuser_racines:"creuser des racines",poser_piege:"poser un piège",relever:"relever un piège",ramasser_bois:"ramasser du bois",ramasser_pierres:"ramasser des pierres",experimenter:"expérimenter",expliquer:"expliquer une recette",jouer_musique:"musique",utiliser:"se soigner",dormir:"dormir",puiser:"remplir la gourde",ecrire_panneau:"écrire au panneau",lancer_tache:"lancer un travail de groupe",rejoindre:"rejoindre un groupe",planter:"planter",arroser:"arroser",recolter:"récolter",deposer:"ranger au coffre",prendre:"prendre au coffre",recuperer:"reprendre sa cachette"};
+let NOMS={},ORDRE=[];
+const TYPES={dialogue:"répliques",proposition:"propositions",projet:"projets fixés",cache:"cachettes",recolte:"récoltes",don:"dons",panneau:"messages au panneau",rdv_pris:"rendez-vous pris",
+  soif_critique:"soif critique",faim_critique:"faim critique",trouvaille:"trouvailles",enseignement:"leçons données",mort:"morts",evolution_persona:"caractères qui changent",systeme:"système",achat:"achats",
+  vente:"ventes",echange:"échanges",vol:"vols",vol_vu:"vols vus",combat:"bagarres",attaque_bete:"attaques de bêtes",bete_tuee:"bêtes abattues",craft:"plats et outils",construction:"constructions",
+  lecture_livre:"livres lus",repas:"repas",ensemble:"sorties à deux",musique:"musique",soin:"soins",reve:"tris de la nuit",cerveau:"cerveaux réécrits",contre_offre:"contre-offres",refus:"refus",
+  echec_action:"hésitations",epuisement_parole:"voix épuisée",arrivage:"arrivages",reveil:"réveils",sommeil:"couchers",endormi_dehors:"endormis dehors",conseil:"conseils",vote:"votes",election:"élections",
+  loi:"règles adoptées",recette:"recettes apprises",loi_rejetee:"règles rejetées",loi_proposee:"règles proposées",rdv_honore:"rendez-vous tenus",rdv_manque:"rendez-vous manqués",promesse:"promesses",promesse_tenue:"promesses tenues",trahison:"trahisons",
+  appel:"appels à l'aide",oubli:"oublis",mal_dormi:"mauvaises nuits",coffre:"coffres utilisés",plantation:"plantations",prise_record:"prises record",decouverte:"découvertes",outil_casse:"outils cassés"};
+const hhmm=t=>{const j=Math.floor(t/1440)+1,m=t%1440;return`J${j} ${String(Math.floor(m/60)).padStart(2,"0")}:${String(m%60).padStart(2,"0")}`};
+
+/* ---------- courbes : plusieurs séries, un seul axe, survol avec réticule ---------- */
+function courbes(el,series,{ymax=100,hauteur=170,fmt=v=>v}={}){
+  const W=Math.max(320,Math.round(el.clientWidth||440)),H=hauteur,g={l:34,r:8,t:8,b:22},w=W-g.l-g.r,h=H-g.t-g.b;
+  const ts=[...new Set(series.flatMap(s=>s.v.map(p=>p[0])))].sort((a,b)=>a-b);if(!ts.length){el.innerHTML='<p class="sub">Pas encore de données.</p>';return}
+  const t0=ts[0],t1=Math.max(ts[ts.length-1],t0+1),ym=ymax??Math.max(1,...series.flatMap(s=>s.v.map(p=>p[1])));
+  const X=t=>g.l+(t-t0)/(t1-t0)*w,Y=v=>g.t+h-(v/ym)*h;
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img">`;
+  for(let i=0;i<=4;i++){const v=ym*i/4;s+=`<line x1="${g.l}" x2="${W-g.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--grid)" stroke-width="1"/><text x="${g.l-5}" y="${Y(v)+4}" text-anchor="end">${Math.round(v)}</text>`}
+  const pas=Math.max(1,Math.ceil(ts.length/5));ts.forEach((t,i)=>{if(i%pas===0)s+=`<text x="${X(t)}" y="${H-5}" text-anchor="middle">${hhmm(t).slice(0,8)}</text>`});
+  series.forEach(se=>{if(!se.v.length)return;s+=`<path d="${se.v.map((p,i)=>(i?"L":"M")+X(p[0]).toFixed(1)+" "+Y(p[1]).toFixed(1)).join("")}" fill="none" stroke="${se.c}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`});
+  s+=`<line class="reticule" x1="0" x2="0" y1="${g.t}" y2="${g.t+h}" stroke="var(--text-secondary)" stroke-width="1" stroke-dasharray="3 3" visibility="hidden"/><g class="points"></g>`;
+  s+=`<rect x="${g.l}" y="${g.t}" width="${w}" height="${h}" fill="transparent"/></svg><div class="tip"></div>`;
+  el.innerHTML=s;const svg=el.querySelector("svg"),tip=el.querySelector(".tip"),ret=svg.querySelector(".reticule"),pts=svg.querySelector(".points");
+  svg.addEventListener("mousemove",e=>{const r=svg.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*W;const t=ts.reduce((a,b)=>Math.abs(X(b)-x)<Math.abs(X(a)-x)?b:a);
+    ret.setAttribute("x1",X(t));ret.setAttribute("x2",X(t));ret.setAttribute("visibility","visible");
+    const vals=series.map(se=>({n:se.n,c:se.c,p:se.v.find(p=>p[0]===t)})).filter(o=>o.p);
+    pts.innerHTML=vals.map(o=>`<circle cx="${X(t)}" cy="${Y(o.p[1])}" r="4" fill="${o.c}" stroke="var(--surface-1)" stroke-width="2"/>`).join("");
+    tip.innerHTML=`<b>${hhmm(t)}</b><br>`+vals.sort((a,b)=>b.p[1]-a.p[1]).map(o=>`<i style="background:${o.c}"></i>${esc(o.n)} : <b>${fmt(o.p[1])}</b>`).join("<br>");
+    tip.style.display="block";const er=el.getBoundingClientRect();let lx=e.clientX-er.left+14;if(lx>er.width-170)lx-=190;tip.style.left=lx+"px";tip.style.top=(e.clientY-er.top-10)+"px"});
+  svg.addEventListener("mouseleave",()=>{tip.style.display="none";ret.setAttribute("visibility","hidden");pts.innerHTML=""});
+}
+/* ---------- barres verticales (une série), survol par barre ---------- */
+function barres(el,donnees,{fmt=v=>v,unite=""}={}){
+  const W=Math.max(320,Math.round(el.clientWidth||520)),H=180,g={l:34,r:6,t:8,b:22},w=W-g.l-g.r,h=H-g.t-g.b;if(!donnees.length){el.innerHTML='<p class="sub">Pas encore de données.</p>';return}
+  const ym=Math.max(1,...donnees.map(d=>d.v)),bw=w/donnees.length,Y=v=>g.t+h-v/ym*h;
+  let s=`<svg viewBox="0 0 ${W} ${H}">`;for(let i=0;i<=4;i++){const v=ym*i/4;s+=`<line x1="${g.l}" x2="${W-g.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--grid)"/><text x="${g.l-5}" y="${Y(v)+4}" text-anchor="end">${fmt(Math.round(v*10)/10)}</text>`}
+  donnees.forEach((d,i)=>{const x=g.l+i*bw+1,bh=Math.max(0,h-(Y(d.v)-g.t)),y=Y(d.v);
+    s+=`<path data-i="${i}" d="M${x},${g.t+h}V${y+Math.min(4,bh)}q0,-4 4,-4h${Math.max(0,bw-10)}q4,0 4,4V${g.t+h}Z" fill="var(--s1)"/>`;
+    if(donnees.length<=26||i%2===0)s+=`<text x="${x+bw/2-1}" y="${H-5}" text-anchor="middle">${esc(d.l)}</text>`;
+    s+=`<rect data-i="${i}" x="${g.l+i*bw}" y="${g.t}" width="${bw}" height="${h}" fill="transparent"/>`});
+  el.innerHTML=s+"</svg><div class='tip'></div>";const svg=el.querySelector("svg"),tip=el.querySelector(".tip");
+  svg.addEventListener("mousemove",e=>{const r=e.target.closest("[data-i]");if(!r){tip.style.display="none";return}const d=donnees[+r.dataset.i];
+    tip.innerHTML=`<b>${esc(d.titre||d.l)}</b><br>${fmt(d.v)}${unite}`+(d.extra?"<br>"+d.extra:"");tip.style.display="block";const er=el.getBoundingClientRect();tip.style.left=(e.clientX-er.left+12)+"px";tip.style.top=(e.clientY-er.top-10)+"px"});
+  svg.addEventListener("mouseleave",()=>tip.style.display="none");
+}
+/* ---------- tableau-chaleur (une seule teinte, du clair au foncé) ---------- */
+function chaleur(el,lignes,colonnes,val,{titreL="",titreC=""}={}){
+  const max=Math.max(1,...lignes.flatMap(l=>colonnes.map(c=>val(l,c)||0)));
+  el.innerHTML=`<table class="heat"><tr><th>${esc(titreL)}</th>${colonnes.map(c=>`<th>${esc(c.n)}</th>`).join("")}</tr>`+
+    lignes.map(l=>`<tr><th>${esc(l.n)}</th>${colonnes.map(c=>{const v=val(l,c)||0,k=v?Math.min(6,1+Math.floor(v/max*5.99)):0;
+      return`<td class="${v?"":"z"}" style="${v?`background:${RAMP[k]};color:${k>=4?"#fff":"var(--text-primary)"}`:""}" title="${esc(l.n)} → ${esc(c.n)} : ${v}">${v||"·"}</td>`}).join("")}</tr>`).join("")+"</table>";
+}
+function tableau(lignes,entetes){return`<details><summary>Voir le tableau</summary><table><tr>${entetes.map(e=>`<th>${esc(e)}</th>`).join("")}</tr>${lignes.map(l=>`<tr>${l.map((c,i)=>`<td class="${i&&typeof c==="number"?"n":""}">${esc(c)}</td>`).join("")}</tr>`).join("")}</table></details>`}
+
+function dessiner(d){
+  if(!d.series||!Object.keys(d.series).length){$("#vide").style.display="block";$("#contenu").style.display="none";return}
+  $("#vide").style.display="none";$("#contenu").style.display="";
+  ORDRE=Object.keys(d.series).sort();const C=id=>COULEURS[ORDRE.indexOf(id)%5],N=id=>NOMS[id]||id;
+  $("#quand").textContent=`${d.partie} · ${d.horo||""} · mis à jour toutes les 30 s`;
+  const l=d.llm||{},tot=Object.values(l).reduce((a,v)=>a+v.n,0),inv=Object.values(l).reduce((a,v)=>a+v.invalides,0),vivants=(d.persos||[]).filter(p=>p.etat!=="mort").length;
+  const tiles=[[vivants+" / "+(d.persos||[]).length,"en vie"],[d.types.dialogue||0,"répliques"],[(d.types.don||0)+(d.types.echange||0),"dons et échanges"],[(d.types.vol||0)+(d.types.vol_vu||0)+(d.types.combat||0),"vols et bagarres"],
+    [(d.types.craft||0)+(d.types.construction||0),"plats et constructions"],[(d.lois||[]).length,"règles de vie votées"],[tot,"appels au modèle"],[inv,"réponses invalides"],[(l.jour||{}).latence_moy??"—","s par décision"],[(l.jour||{}).entree_max??"—","tokens, plus gros prompt"]];
+  $("#tiles").innerHTML=tiles.map(([v,t])=>`<div class="tile"><b>${esc(v)}</b><span>${esc(t)}</span></div>`).join("");
+  $("#legende").innerHTML=ORDRE.map(id=>`<span><i style="background:${C(id)}"></i>${esc(N(id))}</span>`).join("");
+  const box=$("#jauges");box.innerHTML="";
+  ["soif","faim","vie","energie","moral","lucidite","memoire"].forEach(j=>{const c=document.createElement("div");c.className="carte";c.innerHTML=`<h3>${NOMJ[j]}</h3><div></div>`;box.appendChild(c);
+    courbes(c.lastChild,ORDRE.map(id=>({n:N(id),c:C(id),v:(d.series[id][j]||[]).filter(p=>p[1]!==null)})),{ymax:j==="lucidite"||j==="memoire"?null:100})});
+  /* social */
+  const P=ORDRE.map(id=>({id,n:N(id)}));const mat=$("#matrices");mat.innerHTML="";
+  [["dialogue","Répliques adressées"],["ensemble","Sorties à deux (qui propose → qui accepte)"],["don","Dons"],["vol_vu","Vols (pris sur le fait)"]].forEach(([k,t])=>{const c=document.createElement("div");c.className="carte";c.innerHTML=`<h3>${t}</h3><div></div>`;mat.appendChild(c);
+    chaleur(c.lastChild,P,P,(a,b)=>((d.social||{})[k]||{})[a.id+">"+b.id],{titreL:"de ↓  à →"})});
+  barres($("#heures"),(d.heures||[]).map(h=>{const t=(h.social||0)+(h.conflit||0)+(h.survie||0)+(h.progression||0)+(h.autre||0);
+    return{l:String(h.h%24),titre:hhmm(h.h*60).slice(0,5)+"h",v:t,extra:`social ${h.social||0} · conflit ${h.conflit||0} · survie ${h.survie||0} · progression ${h.progression||0}`}}),{unite:" événements"});
+  /* actions */
+  const colsDe=src=>{const c={};Object.values(src||{}).forEach(o=>Object.entries(o).forEach(([k,v])=>c[k]=(c[k]||0)+v));return Object.keys(c).sort((a,b)=>c[b]-c[a]).map(k=>({id:k,n:ACTN[k]||k}))};
+  const PN=ORDRE.map(id=>({id,n:N(id)}));
+  chaleur($("#act_jour"),PN,colsDe(d.actions),(p,a)=>((d.actions||{})[p.n]||{})[a.id],{titreL:"perso"});
+  chaleur($("#act_conv"),PN,colsDe(d.actions_conv),(p,a)=>((d.actions_conv||{})[p.n]||{})[a.id],{titreL:"perso"});
+  /* monde */
+  const mg=$("#mondeg");mg.innerHTML="";const m=d.monde||{};
+  [["Vivres sauvages restants",[["poissons dans le lac","var(--s1)","poisson"],["baies sur les buissons","var(--s3)","baies"]]],["Bêtes dangereuses en vie",[["bêtes","var(--s2)","betes"]]]].forEach(([t,ss])=>{
+    const c=document.createElement("div");c.className="carte";c.innerHTML=`<h3>${t}</h3><div class="legende">${ss.length>1?ss.map(s=>`<span><i style="background:${s[1]}"></i>${s[0]}</span>`).join(""):""}</div><div></div>`;mg.appendChild(c);
+    courbes(c.lastChild,ss.map(s=>({n:s[0],c:s[1],v:m[s[2]]||[]})),{ymax:null,hauteur:150})});
+  const ty=Object.entries(d.types||{}),tmax=Math.max(1,...ty.map(([,v])=>v));   /* barres horizontales : les noms restent lisibles */
+  $("#types").innerHTML=`<div class="hbar">${ty.map(([k,v])=>`<span title="${esc(k)}">${esc(TYPES[k]||k)}</span><u style="width:${Math.max(.5,v/tmax*100)}%" title="${esc(TYPES[k]||k)} : ${v}"></u><b>${v}</b>`).join("")}</div>`;
+  /* modèle */
+  const lh=d.llm_heure||[];barres($("#lat"),lh.map(h=>({l:String(h.h%24),titre:hhmm(h.h*60).slice(0,5)+"h",v:h.latence,extra:h.n+" appels"})),{unite:" s"});
+  barres($("#tok"),lh.map(h=>({l:String(h.h%24),titre:hhmm(h.h*60).slice(0,5)+"h",v:h.entree,extra:h.n+" appels"})),{unite:" tokens"});
+  $("#modes").innerHTML=`<table><tr><th>type</th><th>appels</th><th>invalides</th><th>s / appel</th><th>tokens envoyés (moy.)</th><th>tokens envoyés (max)</th><th>tokens reçus (moy.)</th></tr>`+
+    Object.entries(l).map(([k,v])=>`<tr><td>${esc({jour:"décision de jour",conv:"réplique",nuit:"tri de la nuit",vote:"vote",loi:"vote des règles",sanction:"sanction"}[k]||k)}</td><td class="n">${v.n}</td><td class="n">${v.invalides}</td><td class="n">${v.latence_moy}</td><td class="n">${v.entree_moy}</td><td class="n">${v.entree_max}</td><td class="n">${v.sortie_moy}</td></tr>`).join("")+"</table>";
+}
+async function charger(){try{
+  if(!ORDRE.length){const c=await (await fetch("data/config.json",{cache:"no-store"})).json();(c.personnages||[]).forEach(p=>NOMS[p.id]=p.nom)}
+  const d=await (await fetch("data/stats/"+encodeURIComponent(new URLSearchParams(location.search).get("d")||"2026-11-27_01h0127_seed42")+".json",{cache:"no-store"})).json();dessiner(d)}catch(e){$("#vide").style.display="block";$("#contenu").style.display="none"}}
+charger();setInterval(charger,30000);
+</script>
+</body>
+</html>

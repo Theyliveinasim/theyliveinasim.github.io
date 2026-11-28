@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>They Live in a Sim — a session</title>
+<style>
+  :root{--fond:#ffffff;--carte:#f8f9fa;--bord:#dadce0;--texte:#202124;--doux:#5f6368;--or:#1a73e8;--vert:#188038;--bleu:#1a73e8;--rouge:#d93025}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--fond);color:var(--texte);font:17px/1.65 "Segoe UI",system-ui,sans-serif}
+  #page{display:grid;grid-template-columns:260px minmax(0,1fr);max-width:1400px;margin:0 auto}
+  nav{position:sticky;top:0;align-self:start;height:100vh;overflow:auto;padding:18px 14px;border-right:1px solid var(--bord);background:#f8f9fa}
+  nav h1{font-size:20px;margin:0 0 4px;color:var(--or)}
+  nav p{margin:0 0 12px;font-size:13px;color:var(--doux)}
+  nav a{display:block;padding:4px 8px;border-radius:6px;color:var(--texte);text-decoration:none;font-size:14.5px}
+  nav a:hover{background:var(--carte)}
+  nav .haut{background:var(--carte);border:1px solid var(--bord);margin-bottom:6px;font-weight:600}
+  nav h2{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--doux);margin:14px 0 4px 8px}
+  main{padding:10px 34px 100px;min-width:0;max-width:980px}
+  article header{margin:26px 0 10px}
+  .date{color:var(--doux);font-size:14px}
+  article h1{font-size:32px;line-height:1.25;margin:6px 0 10px;color:var(--or)}
+  .chapo{font-size:19px;color:#3c4043}
+  h2{margin:46px 0 10px;font-size:24px;color:var(--or);border-bottom:1px solid var(--bord);padding-bottom:6px}
+  h3{margin:24px 0 6px;font-size:18px;color:var(--bleu)}
+  p{margin:9px 0} a{color:var(--bleu)}
+  table{border-collapse:collapse;width:100%;margin:12px 0;font-size:15px}
+  th,td{border:1px solid var(--bord);padding:6px 10px;text-align:left;vertical-align:top}
+  th{background:#e8f0fe;color:var(--or);font-weight:600}
+  td.n{text-align:right;font-variant-numeric:tabular-nums}
+  code{background:#f8f9fa;border:1px solid var(--bord);border-radius:4px;padding:1px 5px;font:13.5px Consolas,monospace;color:var(--vert)}
+  blockquote{margin:12px 0;padding:8px 16px;border-left:4px solid var(--bleu);background:var(--carte);border-radius:6px;font-style:italic}
+  blockquote cite{display:block;font-style:normal;color:var(--doux);font-size:14px;margin-top:4px}
+  .note{background:#e6f4ea;border-left:4px solid var(--vert);padding:10px 14px;border-radius:6px;margin:14px 0}
+  .garde{background:#fef7e0;border-left:4px solid var(--or);padding:10px 14px;border-radius:6px;margin:14px 0}
+  .alerte{background:#fce8e6;border-left:4px solid var(--rouge);padding:10px 14px;border-radius:6px;margin:14px 0}
+  .echange{background:var(--carte);border:1px solid var(--bord);border-radius:10px;padding:12px 16px;margin:12px 0}
+  .echange .q{color:var(--or);font-weight:600}
+  .echange .r{margin-top:6px}
+  .fil{list-style:none;padding:0;margin:10px 0;border-left:2px solid var(--bord)}
+  .fil li{position:relative;padding:3px 0 3px 18px}
+  .fil li::before{content:"";position:absolute;left:-6px;top:12px;width:10px;height:10px;border-radius:50%;background:var(--bleu)}
+  .fil li.fort::before{background:var(--or)}
+  .fil b.h{display:inline-block;min-width:54px;color:var(--doux);font-weight:600;font-variant-numeric:tabular-nums}
+  .tag{display:inline-block;font-size:12.5px;padding:1px 8px;border-radius:10px;background:#e8f0fe;color:var(--doux);margin-right:4px}
+  @media (max-width:820px){#page{grid-template-columns:1fr}nav{position:static;height:auto;border-right:0;border-bottom:1px solid var(--bord)}main{padding:10px 16px 60px}}
+
+<style>
+  main{max-width:1040px}
+  .tuiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:10px;margin:14px 0}
+  .tuile{background:var(--carte);border:1px solid var(--bord);border-radius:10px;padding:10px 12px}
+  .tuile b{display:block;font-size:26px;color:var(--or);font-variant-numeric:tabular-nums}
+  .tuile span{font-size:13px;color:var(--doux)}
+  .acte{margin:34px 0 8px;padding:10px 16px;border-radius:10px;background:linear-gradient(90deg,#2a2350,#f8f9fa);border:1px solid var(--bord)}
+  .acte h3{margin:0;color:var(--or);font-size:20px}
+  .acte p{margin:4px 0 0;color:var(--doux);font-size:14px}
+  .scene{margin:16px 0 18px;padding:0 0 0 14px;border-left:3px solid var(--bord)}
+  .tete{font:700 14px/1.4 Consolas,monospace;letter-spacing:.04em;color:var(--bleu);text-transform:uppercase;margin-bottom:6px}
+  .tete small{color:var(--doux);font-weight:400;text-transform:none;letter-spacing:0}
+  .act{margin:4px 0;color:#3c4043}
+  .act.fort{color:#fff;font-weight:600}
+  .rep{margin:8px 0 8px 40px}
+  .rep .qui{font:700 13px Consolas,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--or)}
+  .rep .pens{font-style:italic;color:var(--doux);font-size:14.5px}
+  .rep .dit{margin-left:2px}
+  .h{color:var(--doux);font:12px Consolas,monospace;margin-right:6px}
+  .voix{margin:12px 0;padding:10px 14px;background:#1d1a33;border-left:4px solid #9334e6;border-radius:6px}
+  .voix .qui{font:700 13px Consolas,monospace;color:#9334e6;letter-spacing:.06em}
+  .perso{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:12px 16px;margin:12px 0}
+  .perso h3{margin:0 0 4px;display:flex;align-items:center;gap:8px}
+  .perso h3 i{display:inline-block;width:14px;height:14px;border-radius:50%}
+  .chips span{display:inline-block;background:#e8f0fe;border-radius:10px;padding:1px 9px;margin:2px 4px 2px 0;font-size:13.5px}
+  .barre{display:inline-block;width:90px;height:8px;border-radius:4px;background:#e8eaed;vertical-align:middle;overflow:hidden;margin:0 6px 0 4px}
+  .barre i{display:block;height:100%}
+  iframe{width:100%;height:1400px;border:1px solid var(--bord);border-radius:10px;background:var(--fond)}
+  .md h1{font-size:22px;color:var(--or)} .md h2{font-size:19px} .md h3{font-size:16px}
+  .mort{color:var(--rouge)}
+  .survie{display:grid;grid-template-columns:90px 1fr minmax(150px,auto);gap:7px 12px;align-items:center;margin:14px 0 4px}
+  .survie .nom{font-weight:600}
+  .survie .piste{position:relative;height:16px;background:#f8f9fa;border-radius:4px}
+  .survie .piste i{position:absolute;left:0;top:0;bottom:0;border-radius:0 4px 4px 0}
+  .survie .fin{font-size:13.5px;color:var(--doux)}
+  .axe{display:grid;grid-template-columns:90px 1fr minmax(150px,auto);gap:0 12px;font:12px Consolas,monospace;color:var(--doux);margin-bottom:14px}
+  .axe div{display:flex;justify-content:space-between}
+  details.jour{margin:0 0 6px} details.jour>summary{list-style:none;cursor:pointer} details.jour>summary::-webkit-details-marker{display:none}
+  details.jour>summary .acte h3::before{content:"▸ ";color:var(--doux)} details.jour[open]>summary .acte h3::before{content:"▾ "}
+  details.jour>summary:focus-visible .acte{outline:2px solid var(--or)}
+  .outils{display:flex;gap:8px;margin:8px 0}
+  .outils button{background:var(--carte);color:var(--texte);border:1px solid var(--bord);border-radius:8px;padding:4px 12px;cursor:pointer;font:inherit;font-size:14px}
+  .outils button:hover{border-color:var(--or)}
+  @media (max-width:700px){.survie,.axe{grid-template-columns:70px 1fr}.survie .fin{grid-column:1/-1;margin-top:-4px}.axe div:last-child{display:none}.rep{margin-left:14px}}
+</style>
+<link rel="icon" href="assets/favicon.svg">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js"></script>
+</head>
+<body>
+<div id="page">
+<nav>
+  <h1>🎬 A session</h1>
+  <p id="navdate">…</p>
+  <a class="haut garde" href="sessions.html">◀ All the sessions</a>
+  <a class="haut" href="index.html">▶ The live session</a>
+  <a class="haut" href="journal.html">📰 Logbook</a>
+  <a class="haut" href="rules.html">📖 Project wiki</a>
+  <h2>This session</h2>
+  <a href="#experience">1. The experiment</a>
+  <a href="#film">2. The film</a>
+  <div id="navactes"></div>
+  <a href="#epilogue">Epilogue</a>
+  <a href="#faits">3. The facts, day by day</a>
+  <a href="#gens">4. The five</a>
+  <a href="#potins">5. The gossip</a>
+  <a href="#stats">6. All the statistics</a>
+  <a href="#rapport" id="navrapport" style="display:none">7. The analysis report</a>
+</nav>
+<main>
+<article>
+<header style="margin:26px 0 10px">
+  <div class="date" id="date"></div>
+  <h1 id="titre" style="font-size:32px;color:var(--or);margin:6px 0">Loading…</h1>
+  <p class="chapo" id="accroche"></p>
+  <div class="tuiles" id="tuiles"></div>
+  <div id="survie"></div>
+</header>
+
+<h2 id="experience">1. The experiment</h2>
+<div id="exp"></div>
+
+<h2 id="film">2. The film</h2>
+<p class="date">The story is edited automatically from the session's log. Each day becomes an act, and we keep the strongest scenes: one place, the same people, less than 25 minutes apart. The lines are the ones they actually said. What is in brackets is what they thought without saying it. The voice-over is the night's memory sort.</p>
+<div class="outils"><button onclick="document.querySelectorAll('details.jour').forEach(d=>d.open=true)">Expand all</button><button onclick="document.querySelectorAll('details.jour').forEach(d=>d.open=false)">Collapse all</button></div>
+<div id="prologue"></div>
+<div id="actes"></div>
+<h3 id="epilogue">Epilogue</h3>
+<div id="epi"></div>
+
+<h2 id="faits">3. The facts, day by day</h2>
+<div id="jours"></div>
+<div id="conseils"></div>
+
+<h2 id="gens">4. The five</h2>
+<div id="persos"></div>
+
+<h2 id="potins">5. The gossip</h2>
+<p class="date">Who talks about whom: a first name mentioned in someone else's line.</p>
+<div id="pot"></div>
+
+<h2 id="stats">6. All the statistics</h2>
+<p class="date">The full charts and tables of this session: gauges hour by hour, actions, social life, world, model.</p>
+<iframe id="cadre" loading="lazy"></iframe>
+
+<div id="blocrapport" style="display:none"><h2 id="rapport">7. The analysis report</h2><div class="md" id="md"></div></div>
+</article>
+</main>
+</div>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const D=new URLSearchParams(location.search).get("d")||"";
+const ROMAIN=["","I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII","XIII","XIV","XV"];
+const NJ={dialogue:"Lines",proposition:"Proposals",contre_offre:"Counter-offers",refus:"Refusals",echange:"Trades",don:"Gifts",vol:"Unseen thefts",vol_vu:"Thefts seen",combat:"Fights",attaque_bete:"Bites",repas:"Meals",recolte:"Harvests",craft:"Items crafted",construction:"Buildings",recette:"Recipes learnt",progres:"Progress",indice:"Clues",mort:"Deaths",conseil:"Councils held"};
+function md(t){const L=t.split("\n");let h="",liste=null,table=null;
+  const inl=s=>esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/`([^`]+)`/g,"<code>$1</code>").replace(/\*(.+?)\*/g,"<i>$1</i>");
+  const fermer=()=>{if(liste){h+=`</${liste}>`;liste=null}if(table){h+="</table>";table=null}};
+  for(const l of L){let m;
+    if(/^\|/.test(l)){if(/^\|[\s:|-]+\|$/.test(l))continue;const c=l.replace(/^\||\|$/g,"").split("|");if(!table){fermer();h+="<table>";table=1;h+="<tr>"+c.map(x=>"<th>"+inl(x.trim())+"</th>").join("")+"</tr>"}else h+="<tr>"+c.map(x=>"<td>"+inl(x.trim())+"</td>").join("")+"</tr>";continue}
+    if(table){h+="</table>";table=null}
+    if(m=l.match(/^(#{1,4})\s+(.*)/)){fermer();h+=`<h${m[1].length+1}>${inl(m[2])}</h${m[1].length+1}>`}
+    else if(m=l.match(/^\s*[-*]\s+(.*)/)){if(liste!=="ul"){fermer();h+="<ul>";liste="ul"}h+="<li>"+inl(m[1])+"</li>"}
+    else if(m=l.match(/^\s*\d+\.\s+(.*)/)){if(liste!=="ol"){fermer();h+="<ol>";liste="ol"}h+="<li>"+inl(m[1])+"</li>"}
+    else if(l.trim()===""){fermer()}else{fermer();h+="<p>"+inl(l)+"</p>"}}
+  fermer();return h}
+function barre(v,c){v=Math.max(0,Math.min(100,v||0));return `<span class="barre"><i style="width:${v}%;background:${c}"></i></span>`}
+function rendre(x){const r=x.resume,n=x.notes||{},f=x.film;
+  document.title="They Live in a Sim — "+(n.titre||"session of "+r.date);
+  $("#navdate").textContent=r.date;$("#date").textContent=`Session of ${r.date} · ${r.id} · ${r.en_cours?"in progress":r.terminee?"over: no one left alive":"interrupted"}`;
+  $("#titre").textContent=n.titre||`The session of ${r.date}`;$("#accroche").textContent=n.accroche||"";
+  const t=[[r.jours,"simulated day"+(r.jours===1?"":"s")],[r.morts.length,"death"+(r.morts.length===1?"":"s")],[r.vivants.length,"still alive"],[r.dialogues,"lines"],[r.evenements,"events"],[r.llm&&r.llm.appels||"—","model calls"]];
+  $("#tuiles").innerHTML=t.map(([v,l])=>`<div class="tuile"><b>${typeof v==="number"?v.toLocaleString("en-GB"):v}</b><span>${l}</span></div>`).join("");
+  const heures=t=>{const m=/J(\d+)[ _](\d\d):?(\d\d)/.exec(t||"");return m?Math.max(0,(m[1]-1)*24+ +m[2]+m[3]/60-6.5):0};
+  const total=Math.max(heures(r.dernier),...r.morts.map(m=>heures(m.t)),12);
+  const court=s=>String(s??"").split(/\. (?:Son sac|(?:His|Her|Their|The) (?:bag|backpack|pack|sack)\b)/)[0];   /* la phrase de la mort, sans le contenu du sac (données en français ou en anglais) */
+  const cause=m=>{const x=m.texte||"";return /crocs|coups d'un|killed by an? |fangs|mauled/i.test(x)?"🐺 a beast":/de faim|starv|of hunger/i.test(x)?"🍽 hunger":/de soif|thirst/i.test(x)?"💧 thirst":/coups de /.test(x)?"⚔️ "+x.split("coups de ")[1].split(" ")[0]:/killed by /i.test(x)?"⚔️ "+x.split(/killed by /i)[1].split(" ")[0].replace(/[.,;:!]+$/,""):/moral|spirit/i.test(x)?"💔 morale":"wounds"};
+  $("#survie").innerHTML=`<h3 style="margin-top:18px">Who lasted until when</h3><div class="survie">${x.gens.map(g=>{const h=g.mort?heures(g.mort.t):total;return `<span class="nom">${esc(g.nom)}</span><div class="piste" role="img" aria-label="${esc(g.nom)}: ${g.mort?"died "+esc(g.mort.t):"alive"}"><i style="width:${(100*h/total).toFixed(1)}%;background:${esc(g.habit||"#888")}"></i></div><span class="fin">${g.mort?`✝ ${esc(g.mort.t)} · ${cause(g.mort)}`:"alive"}</span>`}).join("")}</div>
+    <div class="axe"><span></span><div>${Array.from({length:Math.ceil(total/24)},(_,i)=>`<span>${Math.ceil(total/24)<=14||i%2===0?"J"+(i+1):""}</span>`).join("")}<span></span></div><span></span></div>`;
+  // l'expérience
+  let e="";
+  if(n.hypothese)e+=`<h3>The question asked</h3><p>${esc(n.hypothese)}</p>`;
+  if(n.changements)e+=`<h3>What had changed in the game</h3><ul>${n.changements.map(c=>"<li>"+esc(c)+"</li>").join("")}</ul>`;
+  e+=`<h3>What happened, in facts</h3><ul><li>${r.jours} simulated day${r.jours===1?"":"s"}, ${r.dialogues} line${r.dialogues===1?"":"s"}, ${r.evenements} event${r.evenements===1?"":"s"}.</li>`
+    +(r.morts.length?`<li class="mort">Deaths: ${r.morts.map(m=>esc(court(m.texte))+" ("+esc(m.t)+")").join("; ")}.</li>`:"<li>No one died.</li>")
+    +(r.vivants.length?`<li>Still alive at the end: ${esc(r.vivants.join(", "))}.</li>`:"")
+    +(r.llm&&r.llm.appels?`<li>Model: ${r.llm.appels.toLocaleString("en-GB")} call${r.llm.appels===1?"":"s"}, ${r.llm.invalides} invalid response${r.llm.invalides===1?"":"s"}, ${r.llm.latence} s per response on average.</li>`:"")
+    +(x.monde?`<li>The island at the end: ${Object.entries(x.monde).map(([k,v])=>esc(({poisson:"fish",baies:"berries",coquillages:"shells",gibier:"game",bois:"wood"})[k]||k)+" "+v).join(", ")}.</li>`:"")+"</ul>";
+  if(n.verdict)e+=`<h3>What we learnt from it</h3><div class="note">${esc(n.verdict)}</div>`;
+  if(n.problemes&&n.problemes.length)e+=`<h3>Problems found and solutions</h3><table><tr><th>Observation</th><th>Solution</th><th>Status</th></tr>${n.problemes.map(x=>`<tr><td>${esc(x.probleme)}</td><td>${esc(x.solution)}</td><td>${x.fait?"✅ done":"⏳ to do"}</td></tr>`).join("")}</table>`;
+  const liens=[n.article&&`<a href="${esc(n.article)}">the article that tells the story of this session</a>`,n.rapport&&`<a href="#rapport">the full analysis report</a>`].filter(Boolean);
+  if(liens.length)e+=`<p>Further reading: ${liens.join(" · ")}.</p>`;
+  if(!n.hypothese&&!n.verdict)e+=`<p class="date">No notes written for this session yet: the facts below come straight from its logs.</p>`;
+  $("#exp").innerHTML=e;
+  // le film
+  $("#prologue").innerHTML=`<div class="acte"><h3>Prologue — Five castaways</h3><p>${x.gens.map(g=>`<b style="color:${esc(g.habit||"#fff")}">${esc(g.nom)}</b>, ${g.age}`).join(" · ")}. They wake up at the Camp knowing nothing about the island, or about one another.</p></div>`;
+  $("#navactes").innerHTML=f.actes.map(a=>`<a href="#acte${a.jour}" style="padding-left:22px;font-size:13.5px">Act ${ROMAIN[a.jour]||a.jour} — day ${a.jour}</a>`).join("");
+  const ouvert=a=>f.actes.length<=3||a.morts.length||a.jour===1;
+  $("#actes").innerHTML=f.actes.map(a=>`<details class="jour" id="acte${a.jour}"${ouvert(a)?" open":""}><summary><div class="acte"><h3>Act ${ROMAIN[a.jour]||a.jour} — Day ${a.jour}</h3><p>${esc(a.titre)} <small>· ${a.scenes.length} scene${a.scenes.length===1?"":"s"}</small></p>${a.morts.length?`<p class="mort">✝ ${a.morts.map(m=>esc(court(m))).join(" ✝ ")}</p>`:""}</div></summary>`
+    +a.scenes.map(s=>`<div class="scene"><div class="tete">EXT. ${esc(s.lieu)} — DAY ${a.jour}, ${esc(s.heure)}${s.fin!==s.heure?"–"+esc(s.fin):""} <small>· ${esc(s.gens.join(", "))}</small></div>`
+      +s.lignes.map(l=>l.genre==="replique"?`<div class="rep"><span class="h">${esc(l.t)}</span><span class="qui">${esc(l.qui)}</span>${l.pensee?` <span class="pens">(${esc(l.pensee)})</span>`:""}<div class="dit">“${esc(l.texte)}”</div></div>`
+        :`<p class="act${l.fort?" fort":""}"><span class="h">${esc(l.t)}</span>${esc(l.texte)}</p>`).join("")+"</div>").join("")
+    +(a.voix_off.length?`<div class="voix"><div class="qui">VOICE-OVER — THE NIGHT OF DAY ${a.jour}</div>${a.voix_off.map(v=>`<p><b>${esc(v.qui)}</b>: “${esc(v.texte)}”</p>`).join("")}</div>`:"")+"</details>").join("");
+  $("#epi").innerHTML=f.derniers.length?f.derniers.map(d=>`<div class="scene"><div class="tete">${esc(d.qui)} <small>· last words, ${esc(d.t)}</small></div>${d.dit?`<div class="rep"><span class="qui">${esc(d.qui)}</span>${d.pense?` <span class="pens">(${esc(d.pense)})</span>`:""}<div class="dit">“${esc(d.dit)}”</div></div>`:`<p class="act"><i>(${esc(d.pense||"")})</i></p>`}<p class="act fort mort">${esc(d.mort)}</p></div>`).join("")
+    :`<p>${r.en_cours?"The session goes on: the epilogue is not written yet.":"No one died: the session stopped before that."}</p>`;
+  // jour par jour
+  const cols=Object.keys(NJ).filter(k=>x.jours.some(j=>j[k]));
+  $("#jours").innerHTML=`<table><tr><th></th>${x.jours.map(j=>"<th>J"+j.jour+"</th>").join("")}</tr>${cols.map(k=>`<tr><td>${NJ[k]}</td>${x.jours.map(j=>`<td class="n">${j[k]||""}</td>`).join("")}</tr>`).join("")}</table>`;
+  $("#conseils").innerHTML=x.conseils.length?`<h3>At the evening council</h3><ul>${x.conseils.map(c=>"<li>"+esc(c)+"</li>").join("")}</ul>`:"";
+  // les personnages
+  $("#persos").innerHTML=x.gens.map(g=>{const j=g.jauges||{},elle=/^(femme|woman|female|f)$/i.test(g.sexe||"");return `<div class="perso"><h3><i style="background:${esc(g.habit||"#888")}"></i>${esc(g.nom)} <small class="date">aged ${g.age} · ${g.mort?`<span class="mort">${esc(court(g.mort.texte))} (${esc(g.mort.t)})</span>`:"alive"}</small></h3>
+    ${g.resume?`<p><i>“${esc(g.resume)}”</i></p>`:""}${g.noyau?`<p class="date">${elle?"Her":"His"} main brain: ${esc(g.noyau)}</p>`:""}
+    <p class="date">Last seen${g.mort?" alive":""} ${esc(g.vu_la_derniere_fois||"")}: life ${barre(j.vie,"#d01884")}${j.vie??"?"} · hunger ${barre(j.faim,"#188038")}${j.faim??"?"} · thirst ${barre(j.soif,"#1a73e8")}${j.soif??"?"} · morale ${barre(j.moral,"#9334e6")}${j.moral??"?"}</p>
+    <p class="chips">${Object.entries(g.faits||{}).map(([k,v])=>`<span>${esc(NJ[k]||k)} ${v}</span>`).join("")}${g.decouvertes!=null?`<span>✨ ${g.decouvertes} discovery point${g.decouvertes===1?"":"s"}</span>`:""}</p>
+    ${Object.keys(g.mange||{}).length?`<p class="date">Ate: ${Object.entries(g.mange).map(([k,v])=>v+" "+esc(k)).join(", ")}.</p>`:`<p class="date">Ate nothing.</p>`}
+    ${g.maitrise&&Object.keys(g.maitrise).length?`<p class="chips">${Object.entries(g.maitrise).map(([k,v])=>`<span>✋ ${esc(k)}: ${esc(v)}</span>`).join("")}</p>`:""}
+    ${g.rel&&Object.keys(g.rel).length?`<p class="date">What ${elle?"she":"he"} thought of the others: ${Object.entries(g.rel).map(([k,v])=>`${esc(k)} (trust ${v.c>0?"+":""}${v.c}, “${esc(v.e)}”)`).join(" · ")}</p>`:""}
+    ${g.inv&&Object.keys(g.inv).length?`<p class="date">In ${elle?"her":"his"} bag: ${Object.entries(g.inv).map(([k,v])=>v+" "+esc(k)).join(", ")}.</p>`:""}</div>`}).join("");
+  $("#pot").innerHTML=x.potins.length?`<table><tr><th>Who talks</th><th>About whom</th><th class="n">Times</th></tr>${x.potins.map(p=>`<tr><td>${esc(p.de)}</td><td>${esc(p.sur)}</td><td class="n">${p.n}</td></tr>`).join("")}</table>`:"<p>No one talked about the others.</p>";
+  $("#cadre").src="stats.html?d="+encodeURIComponent(D);
+  if(n.rapport){$("#blocrapport").style.display="";$("#navrapport").style.display="";fetch("fr/data/rapports/"+encodeURIComponent(n.rapport)).then(r=>r.text()).then(t=>$("#md").innerHTML=md(t))}
+  if(location.hash){const el=document.querySelector(location.hash);if(el){if(el.tagName==="DETAILS")el.open=true;el.scrollIntoView()}}
+  document.querySelectorAll("#navactes a").forEach(a=>a.addEventListener("click",()=>{const d=document.querySelector(a.getAttribute("href"));if(d)d.open=true}))}
+fetch("data/session/"+encodeURIComponent(D)+".json",{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(rendre)
+  .catch(e=>{$("#titre").textContent="Session not found";$("#accroche").textContent=String(e)});
+</script>
+</body>
+</html>

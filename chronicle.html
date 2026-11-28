@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>They Live in a Sim — chronicle of the session of the evening of 25 November</title>
+<style>
+  :root{--fond:#ffffff;--carte:#f8f9fa;--bord:#dadce0;--texte:#202124;--doux:#5f6368;--or:#1a73e8;--vert:#188038;--bleu:#1a73e8;--rouge:#d93025}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--fond);color:var(--texte);font:17px/1.65 "Segoe UI",system-ui,sans-serif}
+  #page{display:grid;grid-template-columns:260px minmax(0,1fr);max-width:1400px;margin:0 auto}
+  nav{position:sticky;top:0;align-self:start;height:100vh;overflow:auto;padding:18px 14px;border-right:1px solid var(--bord);background:#f8f9fa}
+  nav h1{font-size:20px;margin:0 0 4px;color:var(--or)}
+  nav p{margin:0 0 12px;font-size:13px;color:var(--doux)}
+  nav a{display:block;padding:4px 8px;border-radius:6px;color:var(--texte);text-decoration:none;font-size:14.5px}
+  nav a:hover{background:var(--carte)}
+  nav .haut{background:var(--carte);border:1px solid var(--bord);margin-bottom:6px;font-weight:600}
+  nav h2{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--doux);margin:14px 0 4px 8px}
+  main{padding:10px 34px 100px;min-width:0;max-width:980px}
+  article header{margin:26px 0 10px}
+  .date{color:var(--doux);font-size:14px}
+  article h1{font-size:32px;line-height:1.25;margin:6px 0 10px;color:var(--or)}
+  .chapo{font-size:19px;color:#3c4043}
+  h2{margin:46px 0 10px;font-size:24px;color:var(--or);border-bottom:1px solid var(--bord);padding-bottom:6px}
+  h3{margin:24px 0 6px;font-size:18px;color:var(--bleu)}
+  p{margin:9px 0} a{color:var(--bleu)}
+  table{border-collapse:collapse;width:100%;margin:12px 0;font-size:15px}
+  th,td{border:1px solid var(--bord);padding:6px 10px;text-align:left;vertical-align:top}
+  th{background:#e8f0fe;color:var(--or);font-weight:600}
+  td.n{text-align:right;font-variant-numeric:tabular-nums}
+  code{background:#f8f9fa;border:1px solid var(--bord);border-radius:4px;padding:1px 5px;font:13.5px Consolas,monospace;color:var(--vert)}
+  blockquote{margin:12px 0;padding:8px 16px;border-left:4px solid var(--bleu);background:var(--carte);border-radius:6px;font-style:italic}
+  blockquote cite{display:block;font-style:normal;color:var(--doux);font-size:14px;margin-top:4px}
+  .note{background:#e6f4ea;border-left:4px solid var(--vert);padding:10px 14px;border-radius:6px;margin:14px 0}
+  .garde{background:#fef7e0;border-left:4px solid var(--or);padding:10px 14px;border-radius:6px;margin:14px 0}
+  .alerte{background:#fce8e6;border-left:4px solid var(--rouge);padding:10px 14px;border-radius:6px;margin:14px 0}
+  .echange{background:var(--carte);border:1px solid var(--bord);border-radius:10px;padding:12px 16px;margin:12px 0}
+  .echange .q{color:var(--or);font-weight:600}
+  .echange .r{margin-top:6px}
+  .fil{list-style:none;padding:0;margin:10px 0;border-left:2px solid var(--bord)}
+  .fil li{position:relative;padding:3px 0 3px 18px}
+  .fil li::before{content:"";position:absolute;left:-6px;top:12px;width:10px;height:10px;border-radius:50%;background:var(--bleu)}
+  .fil li.fort::before{background:var(--or)}
+  .fil b.h{display:inline-block;min-width:54px;color:var(--doux);font-weight:600;font-variant-numeric:tabular-nums}
+  .tag{display:inline-block;font-size:12.5px;padding:1px 8px;border-radius:10px;background:#e8f0fe;color:var(--doux);margin-right:4px}
+  @media (max-width:820px){#page{grid-template-columns:1fr}nav{position:static;height:auto;border-right:0;border-bottom:1px solid var(--bord)}main{padding:10px 16px 60px}}
+</style>
+<link rel="icon" href="assets/favicon.svg">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js"></script>
+</head>
+<body>
+<div id="page">
+<nav>
+  <h1>🏝️ Chronicle of an island</h1>
+  <p>The session of the evening of 25 November, from the dawn of day 1 to the death of the last one.</p>
+  <a class="haut" href="index.html">▶ The live session</a>
+  <a class="haut garde" href="session.html?d=2026-11-25_19h0455_seed42">🎬 This session: the film and the data</a>
+  <a class="haut" href="sessions.html">🎬 All sessions</a>
+  <a class="haut" href="journal.html">📰 Logbook</a>
+  <a class="haut" href="rules.html">📖 Project wiki</a>
+  <a class="haut" href="stats.html">📊 Statistics</a>
+  <h2>This page</h2>
+  <a href="#bref">In brief</a>
+  <a href="#casting">1. The five</a>
+  <a href="#chronique">2. Chronicle, day by day</a>
+  <a href="#potins">3. The island's gossip</a>
+  <a href="#social">4. Who gives, who steals, who refuses</a>
+  <a href="#psy">5. What was going on in their heads</a>
+  <a href="#morts">6. Why they all died</a>
+  <a href="#nouveau">7. The new features put to the test</a>
+  <a href="#ameliorer">8. How to do better</a>
+  <a href="#chiffres">9. The figures</a>
+</nav>
+<main>
+<article>
+<header>
+  <div class="date">25 November 2026, 19:04 → 22:55 real time · session <code>2026-11-25_19h0455_seed42</code> · <code>runs/direct27.log</code> · qwen2.5:14b</div>
+  <h1>Five days, one murder, a famine beside a lake full of fish</h1>
+  <p class="chapo">It was the first session with no programmed end: it was to last until the death of the last one. It lasted five days. Léo died on the evening of day 2, killed by Ysolde, whom he had just attacked, right after she had offered him wood. The four others starved to death or were killed by the beasts of the Forest. At the same moment, 24 shells were waiting on the shore and 34 fish were swimming in the lake.</p>
+</header>
+
+<h2 id="bref">In brief</h2>
+<ul>
+  <li><b>Deaths</b>:
+    <ul>
+      <li>Léo, J2 19:10, in a fight against Ysolde, whom he had attacked;</li>
+      <li>Soren, J4 09:45, killed by a boar;</li>
+      <li>Maëlle, J4 16:55, of hunger;</li>
+      <li>Ysolde, J5 14:40, killed by a boar;</li>
+      <li>Bastien, J5 21:05, killed by a wolf, last of all.</li>
+    </ul></li>
+  <li><b>The central character</b>: Ysolde. The others talk about her 110 times, more than about all the others put together. She gives the most (11 gifts) and steals the most (5 thefts). She refuses 16 proposals: 8 from Soren, 6 from Bastien and 2 from Maëlle.</li>
+  <li><b>Hunger</b>: in five days, they ate 64 times, between the five of them, mostly berries. They cooked nothing, never fished, and the big net was never cast.</li>
+  <li><b>The beasts</b>: 23 bites, almost all in the Forest, where each of them kept coming back to look for berries that were no longer there.</li>
+  <li><b>The council</b>: it took place only once, on day 2. It failed four evenings out of five, and with it the ration it hands out: 2 fish, 2 berries and 1 water.</li>
+  <li><b>The technical side</b>: 2,167 model calls, no invalid answer, no error.</li>
+</ul>
+
+<h2 id="casting">1. The five</h2>
+<table>
+<tr><th></th><th>What we saw of him or her</th><th>End</th></tr>
+<tr><td><b>Léo</b><br><small>aged 29</small></td><td>The most generous on the first day: he gives gold to Bastien and to Maëlle asking for nothing, and wood to whoever wants it. Starving from the second night (hunger 0 at J2 05:31), he tips over in twenty-five minutes: he gives, then he steals, then he attacks.</td><td>J2 19:10, killed by Ysolde</td></tr>
+<tr><td><b>Ysolde</b><br><small>aged 58</small></td><td>She knows the “fertile bushes” and refuses to say where they are. She hides her gold in the Forest, she gives and steals by turns, she suspects everyone. She has the best skill with wood. Her main brain at the end: “My gold is hidden in the Forest (x 14 y 4). I am watching Soren and Maëlle.”</td><td>J5 14:40, boar</td></tr>
+<tr><td><b>Maëlle</b><br><small>aged 41</small></td><td>The investigator: 111 questions, more than anyone, almost all about Ysolde. Elected at the only council. She starves to death with 10 wood in her bag, at the foot of the Trading Post.</td><td>J4 16:55, hunger</td></tr>
+<tr><td><b>Soren</b><br><small>aged 34</small></td><td>The stubborn suitor: he proposes 8 trades to Ysolde, meets with 8 refusals and gives her gifts all the same. He plants, he sells his vegetables, he hides berries. He ends at −7 trust towards her.</td><td>J4 09:45, boar</td></tr>
+<tr><td><b>Bastien</b><br><small>aged 47</small></td><td>The only one to read books (the <i>Rules</i>, <i>The Survivor's Guide</i>), the only one to craft a torch, the only one to build a shelter. He eats the most (27 meals) and survives the longest. His torch drives back a boar, but not the wolf of the last evening.</td><td>J5 21:05, wolf</td></tr>
+</table>
+
+<h2 id="chronique">2. Chronicle, day by day</h2>
+<h3>Day 1 — Presents and meetings</h3>
+<ul class="fil">
+  <li><b class="h">06:43</b> Maëlle and Léo introduce themselves and set off to explore the Forest together.</li>
+  <li><b class="h">08:14</b> Léo gives 1 gold to Bastien, then 1 gold to Maëlle, asking for nothing. He also keeps two meetings during the morning.</li>
+  <li class="fort"><b class="h">10:08</b> Ysolde: “I saw fertile bushes near (12,3) and (13,0).” It is the only time in the session that she shares this secret.</li>
+  <li><b class="h">11:55</b> Ysolde hides 2 gold in the Forest.</li>
+  <li><b class="h">19:00</b> The council does not take place, for want of two people present at the Camp. Léo, for his part, gives wood to Maëlle.</li>
+  <li><b class="h">19:41</b> Ysolde to Léo: “Come without Bastien if you prefer.” Then, alone: “What are Maëlle and Léo really after with these questions?”</li>
+  <li><b class="h">23:57</b> Léo and Bastien drop below 11 hunger before the first night has even come.</li>
+</ul>
+<h3>Day 2 — Hunger, and the death of Léo</h3>
+<ul class="fil">
+  <li><b class="h">05:31</b> Léo wakes up at 0 hunger. At 06:45, a wolf bites him.</li>
+  <li><b class="h">09:13</b> Bastien steals 1 gold from Maëlle and gets caught in the act.</li>
+  <li><b class="h">15:36</b> Léo, starving: “I can't give any berries… What would you say to 4 wood for a little snack?” Soren refuses. Léo gives him 3 wood all the same.</li>
+  <li><b class="h">18:45</b> A wolf bites him again. Léo: “Here is some wood, take it. I am in pain and I am hungry.” He gives 2 wood to Ysolde.</li>
+  <li class="fort"><b class="h">18:56</b> His thought: “I am starving and Ysolde is here close by.” He steals 1 wood from her, and nobody sees him.</li>
+  <li><b class="h">19:00</b> The council takes place, without Léo or Ysolde. Maëlle is elected with two votes and receives the ration. The rule she proposes, sharing rare objects with two people drawn at random, is rejected.</li>
+  <li class="fort"><b class="h">19:05</b> Léo: “I am at the end of my strength and with nothing to eat. Ysolde is here.” He decides to attack.</li>
+  <li class="fort"><b class="h">19:08</b> Ysolde, who knows nothing of the theft: “Take this wood, you look tired.” She gives 1 wood to Léo.</li>
+  <li class="fort"><b class="h">19:10</b> The attack goes ahead all the same. Ysolde gets the upper hand: Léo loses 22 life and dies. He leaves 11 wood and not a crumb of food.</li>
+  <li><b class="h">19:25</b> Ysolde, without a word about Léo: “I really need a piece of bread or some berries.” That night, she lowers her generosity by one notch: “the others can be dangerous when their hunger becomes excessive”.</li>
+  <li><b class="h">21:30</b> Maëlle and Soren plot: “We should go and question Ysolde together tomorrow morning, maybe she will tell us something if she sees two people.”</li>
+</ul>
+<h3>Day 3 — The island revolves around Ysolde</h3>
+<ul class="fil">
+  <li><b class="h">06:01</b> Bastien is at 0 hunger. At 07:01, so is Ysolde.</li>
+  <li><b class="h">10:51</b> Bastien gives 5 wood to Maëlle. They trade seeds, gold and fibres: it is the only alliance that holds.</li>
+  <li><b class="h">12:27</b> Ysolde harvests the plot planted by Maëlle and leaves with 4 vegetables.</li>
+  <li class="fort"><b class="h">12:54</b> Soren makes his proposal to Ysolde and she refuses. She refuses again at 12:58, at 17:04, at 18:36, at 20:05, at 21:43, at 21:47 and at 22:47. Between two refusals, he offers her seeds.</li>
+  <li><b class="h">18:31</b> Bastien: “Have you seen Ysolde, is she in a delicate situation?” Maëlle: “Why are you concerned about Ysolde's situation?”</li>
+  <li><b class="h">19:00</b> The council is missed again.</li>
+  <li><b class="h">23:55</b> Soren is attacked twice by a boar in the Forest, then by a wolf. He loses 68 life in one night.</li>
+</ul>
+<h3>Day 4 — The wood war</h3>
+<ul class="fil">
+  <li><b class="h">01:11</b> Ysolde steals from Maëlle at 01:11, then from Bastien at 01:21. Nobody sees anything.</li>
+  <li><b class="h">07:28</b> Ysolde gives a seed to Bastien. At 07:34, she takes it back from him.</li>
+  <li><b class="h">09:01</b> Bastien harvests Soren's plot. At 09:45, Soren is killed by a boar, with 10 wood in his bag.</li>
+  <li class="fort"><b class="h">10:10</b> Maëlle begs Ysolde. Ysolde: “I can't give you my berries, Maëlle. I picked them for myself.”</li>
+  <li><b class="h">11:53</b> The wood war begins. Ysolde steals from Maëlle and gets caught at 11:53. Maëlle takes her revenge at 13:50. Ysolde steals again at 14:50. Ysolde: “You saw me stealing your wood, when I am the one giving you something for nothing?”</li>
+  <li><b class="h">15:24</b> Ysolde: “I am not fooled, Maëlle, you are hiding something…”</li>
+  <li class="fort"><b class="h">16:55</b> Maëlle starves to death near the Trading Post. Her last thoughts go round in a loop: “I must eat quickly before I die”, “I am starving and there is nothing here to eat”. She had 10 wood, and the Trading Post was selling berries at 2 gold, that is, 6 wood.</li>
+  <li><b class="h">18:09</b> Ysolde attacks Bastien: “Bastien is on my tile, perhaps to steal from me like Maëlle.” He wins and tears some fibres away from her. At 18:16, he steals wood from her.</li>
+</ul>
+<h3>Day 5 — The last two</h3>
+<ul class="fil">
+  <li><b class="h">09:50</b> Bastien drives back a boar with his torch: it is the first torch used on the island.</li>
+  <li class="fort"><b class="h">10:01</b> Reversal: Ysolde gives Bastien 1 berry, then 3 seeds, then 2 wood. After stealing from everyone, she gives to the one who beat her.</li>
+  <li><b class="h">13:59</b> Bastien refuses her proposal.</li>
+  <li><b class="h">14:40</b> Ysolde is killed by a boar in the Forest. She leaves 6 fibres, 2 berries and 1 wood. Her gold is still hidden at (14,4).</li>
+  <li><b class="h">21:05</b> Bastien, alone, without lucidity, bitten twice by a wolf, is the last to die: “There is nobody left alive on the island.”</li>
+</ul>
+
+<h2 id="potins">3. The island's gossip</h2>
+<p>Only speech passes on what one knows, and what is said about someone who is absent amounts to a map of the social island. Here, the map has a single centre.</p>
+<table>
+<tr><th>Who is being talked about, when she or he is not there?</th><th class="n">Mentions</th></tr>
+<tr><td>Ysolde</td><td class="n">110</td></tr>
+<tr><td>Maëlle</td><td class="n">47</td></tr>
+<tr><td>Soren</td><td class="n">23</td></tr>
+<tr><td>Bastien</td><td class="n">22</td></tr>
+<tr><td>Léo</td><td class="n">14</td></tr>
+</table>
+<ul>
+  <li><b>“Have you seen Ysolde?”</b> is the most asked question of the session. Maëlle talks about Ysolde 46 times, Léo 27 times, Soren 21 times and Bastien 16 times. The phrase that keeps coming back is “fertile bushes”. It is the only knowledge Ysolde ever shared, just once, on the first morning, and which everyone credits her with afterwards.</li>
+  <li><b>The plot of evening 2.</b> Maëlle and Soren decide to question Ysolde “together, without rushing her too much”. Maëlle: “I think she is hiding something about her fertile bushes.” Soren: “Do you really think we can get something out of her?”</li>
+  <li><b>Léo's reputation</b> is made without him. Bastien votes against him at the council, because he “seems too sure of himself”. Léo dies ten minutes later.</li>
+  <li><b>The files each one keeps on Ysolde</b>:
+    <ul>
+      <li>Soren judges her “wary” (trust −7);</li>
+      <li>Maëlle finds her “secretive”;</li>
+      <li>Bastien writes in his main brain: “Ysolde might steal”;</li>
+      <li>Léo, dead on day 2, had filed her under “wisdom”, with a trust of +3.</li>
+    </ul></li>
+  <li><b>What Ysolde thinks of them</b>: Maëlle is “hostile” (affinity −4), Léo “suspicious”, Soren “neutralite”. She describes herself as follows: “I trust nobody except in myself.”</li>
+</ul>
+
+<h2 id="social">4. Who gives, who steals, who refuses</h2>
+<table>
+<tr><th></th><th class="n">Lines</th><th class="n">Questions</th><th class="n">Gifts</th><th class="n">Thefts</th><th class="n">Refusals given</th><th class="n">Meals</th><th class="n">Bites</th></tr>
+<tr><td>Ysolde</td><td class="n">269</td><td class="n">59</td><td class="n">11</td><td class="n">5</td><td class="n">16</td><td class="n">11</td><td class="n">5</td></tr>
+<tr><td>Maëlle</td><td class="n">236</td><td class="n">111</td><td class="n">0</td><td class="n">1</td><td class="n">6</td><td class="n">10</td><td class="n">4</td></tr>
+<tr><td>Bastien</td><td class="n">166</td><td class="n">61</td><td class="n">4</td><td class="n">2</td><td class="n">4</td><td class="n">27</td><td class="n">6</td></tr>
+<tr><td>Soren</td><td class="n">150</td><td class="n">45</td><td class="n">3</td><td class="n">0</td><td class="n">4</td><td class="n">11</td><td class="n">5</td></tr>
+<tr><td>Léo</td><td class="n">126</td><td class="n">47</td><td class="n">7</td><td class="n">1</td><td class="n">1</td><td class="n">5</td><td class="n">3</td></tr>
+</table>
+<ul>
+  <li><b>Giving and stealing, in the same person.</b> Ysolde gives 11 times and steals 5 times. She often gives just before stealing: to Bastien, she gives a seed at 07:28 and takes it back at 07:34. She also refuses to share 16 times. Her rule: “I give nothing without something in return.”</li>
+  <li><b>A generosity that does not protect.</b> Léo is the most generous at the start, with gold, wood and meetings kept. Nothing comes back to him when he is hungry. The island's gifts are wood and seeds, never anything to eat.</li>
+  <li><b>A single alliance that holds</b>, between Bastien and Maëlle on day 3: 5 wood given, seeds and gold traded, and Bastien's worry about Ysolde. It does not save Maëlle.</li>
+  <li><b>Negotiations that wear out the voice.</b> There are 11 to 19 exhaustions of speech per day: they talk until they can no longer speak (“Léo has no speech left: he can only make gestures”). Most of the haggling is over 1 wood for 1 seed.</li>
+</ul>
+
+<h2 id="psy">5. What was going on in their heads</h2>
+<h3>The tunnel of hunger</h3>
+<p>Below 10 hunger, thought narrows down to a single sentence, repeated. Maëlle, in her last hour: “I must find something to eat before Soren dies”, “I am too hungry to do anything”, “I must eat quickly before I die”. Meanwhile, she changes place six times without doing anything there. It is very human, it is panic. But she no longer makes the two calculations that would have saved her: selling 6 wood to buy berries, or walking 6 minutes to the shore full of shells.</p>
+<h3>Léo: from distress to aggression</h3>
+<p>In twenty-five minutes, Léo goes through every stage:</p>
+<ul>
+  <li><b>he asks</b>: “4 wood for a little snack?”;</li>
+  <li><b>he gives</b>, to soften her: “Here is some wood, take it. I am in pain and I am hungry.”;</li>
+  <li><b>he steals</b>: “Ysolde is here close by.”;</li>
+  <li><b>he attacks</b>: “Ysolde is here.”</li>
+</ul>
+<p>The tragedy fits into three minutes. He decides to attack at 19:05. Ysolde gives him wood at 19:08: “you look tired”. At 19:10, he strikes, without having reconsidered his decision. He did not have time to react to this act of kindness.</p>
+<h3>Ysolde: the fortress</h3>
+<p>She begins by giving. The death of Léo, who attacked her, confirms her in the idea that “the others can be dangerous when their hunger becomes excessive”. From then on, she no longer shares anything and steals in anticipation. She attacks Bastien because he “is on [her] tile, perhaps to steal from [her]”. It is the logic of a hunted person, who confuses caution with pre-emptive attack. At the very end, she turns to the only one who beat her and gives him everything she has.</p>
+<h3>Soren: stubbornness</h3>
+<p>After 8 refusals from Ysolde, he goes on proposing trades to her and giving her seeds. His night 2 says it: “My will to establish cooperative relationships has diminished on observing Ysolde's distrust”, but he goes back to her the very next day. He is the only one to plant and then sell his vegetables, and he dies with 10 wood.</p>
+<h3>Bastien: the one who learns</h3>
+<p>He reads, tries things (7 experiments), crafts a torch, builds a shelter and eats more than the others. He survives the longest. His nights show that he “keeps the memory of those who came to [his] aid”. Yet he spent his last day alone in the Forest, without lucidity, and that is where the wolf found him.</p>
+<h3>What the nights reveal</h3>
+<p>Their memory sorts say the same thing every night. They retain “the coordinates of the fertile bushes”, “where my hidden gold is”, “the important characters”. Nobody retains that the shore is full of shells, nor that the Trading Post sells food. Trust only goes down: 13 of the 16 night-time changes of character go towards less trust, generosity or sociability.</p>
+
+<h2 id="morts">6. Why they all died</h2>
+<div class="alerte"><b>They starved to death next to the food.</b> From day 2 to day 4, the shore of the Pontoon holds 15 to 24 shells, which can be picked up with bare hands. The lake has from 16 to 34 fish. But all the bushes of the Forest are bare (berries: 0 from the evening of day 1 to the morning of day 4). Yet they keep going back to the Forest, where the beasts are. Shells were eaten only 9 times in five days.</div>
+<ol>
+  <li><b>A wood economy that traps.</b> All of them become experts at gathering wood. For Ysolde, Soren, Maëlle and Léo, it is the most advanced know-how: “almost without thinking about it”. But 3 wood bring in 1 gold, and 1 gold buys a handful of berries. That is 75 minutes of work for 10 hunger. Three of the five die with 10 or 11 wood in a bag with 12 slots.</li>
+  <li><b>The Forest kills.</b> 23 bites, and three deaths out of five are due to the beasts. They go there for berries, wood and fibres, alone, often at dusk or at night. Only one torch was crafted.</li>
+  <li><b>The missed council, and its ration with it.</b> The council takes place on one evening out of five. Each time it is missed, all lose 30 energy, and the ration of 2 fish, 2 berries and 1 water is given to nobody.</li>
+  <li><b>No tool, no fishing, no cooking.</b> Nobody finds the fishing rod hidden at the Pontoon. Nobody casts the big net, which takes two people. Nobody fishes or hunts, so there is nothing to cook.</li>
+  <li><b>Almost no books.</b> Only Bastien reads two. The others know neither what the shore yields, nor that a grilled fish is worth 55 hunger.</li>
+</ol>
+
+<h2 id="nouveau">7. The new features put to the test</h2>
+<ul>
+  <li><b>Know-how progresses well</b>, with 37 announcements of progress. But it amplifies what they already do: each becomes an expert in wood, and nobody in fishing or cooking. The witnesses do see the difference (“with sure and quick movements”).</li>
+  <li><b>The clues</b>: 5 were found, and bandages and torches were learnt. Bastien crafted his torch and used it.</li>
+  <li><b>The craving for novelty</b> weighs on nobody. It stays between 3 and 34, because every piece of progress counts as a discovery. The points range from 30 (Léo) to 155 (Bastien, who tried the most). So it did not push anyone to explore the shore.</li>
+  <li><b>The felt experience of meals</b> played little part: with 9 shells and 3 fish eaten raw, there were few occasions to feel that raw food is disappointing.</li>
+</ul>
+
+<h2 id="ameliorer">8. How to do better</h2>
+<p>As always, we dictate nothing to them. We give them true information that they were not seeing, or possibilities that they did not have.</p>
+<table>
+<tr><th>Observation</th><th>Lead</th></tr>
+<tr><td>They starve to death near the food.</td><td><b>“What you know about food”</b> when hunger drops, on the model of the nearest water. It lists the sources that the character has <i>seen themselves</i>: the shore and its shells (seen on day 2), the Trading Post that sells berries, their hiding place. It fits into one line of facts.</td></tr>
+<tr><td>Maëlle dies with 10 wood at the Trading Post.</td><td><b>The true calculation at the Trading Post</b>: “with your 10 wood, you can get 3 gold; berries cost 2 gold”. It is information, not an order.</td></tr>
+<tr><td>The lake is overflowing with fish, but there is only one fishing rod on the island.</td><td><b>One more possibility</b>: fishing by hand in the shallows, with a small chance, which improves with skill. It is one more action, with no constraint.</td></tr>
+<tr><td>Léo attacks Ysolde right after her present.</td><td><b>A gift received interrupts</b> the current action, as a shout already does, so that he can <i>react</i> to what has just happened. He remains free to strike.</td></tr>
+<tr><td>They go round in circles when they are hungry.</td><td><b>The felt experience of panic</b>: “you have changed place six times in thirty minutes without finding anything”. It is true and human, and it can make them think.</td></tr>
+<tr><td>The Forest kills them.</td><td><b>Learnt fear</b>: “you have been bitten 3 times here, mostly in the evening”. Also make the torch more visible, by mentioning it when a beast is prowling and they have wood and fibres.</td></tr>
+<tr><td>The bag is full of wood.</td><td><b>Saying</b> “your bag is almost full, mostly of wood”, at the moment of gathering or of buying food.</td></tr>
+<tr><td>Know-how only pushes wood.</td><td>Not counting a piece of <b>progress</b> as a real discovery, or counting it for less, so that the craving for novelty pushes towards other actions and other places.</td></tr>
+<tr><td>The council is empty.</td><td>Reminding them, in the afternoon, of what the council hands out this evening: “2 fish, 2 berries and 1 water for the elected one”. It is already true; it only needs to be made visible when they are hungry.</td></tr>
+<tr><td>The voice wears out in haggling.</td><td>Reminding them in the conversation of how much speech is left, and of the real value of what is being negotiated: 1 wood for 1 seed, while they are starving to death.</td></tr>
+</table>
+
+<h2 id="chiffres">9. The figures</h2>
+<table>
+<tr><th></th><th>J1</th><th>J2</th><th>J3</th><th>J4</th><th>J5</th></tr>
+<tr><td>Lines</td><td class="n">314</td><td class="n">285</td><td class="n">220</td><td class="n">112</td><td class="n">45</td></tr>
+<tr><td>Proposals / counter-offers / refusals</td><td class="n">26 / 8 / 4</td><td class="n">27 / 35 / 6</td><td class="n">34 / 25 / 15</td><td class="n">7 / 8 / 4</td><td class="n">4 / 3 / 2</td></tr>
+<tr><td>Gifts</td><td class="n">6</td><td class="n">6</td><td class="n">7</td><td class="n">2</td><td class="n">4</td></tr>
+<tr><td>Bites</td><td class="n">2</td><td class="n">4</td><td class="n">8</td><td class="n">4</td><td class="n">5</td></tr>
+<tr><td>Alive in the evening</td><td class="n">5</td><td class="n">4</td><td class="n">4</td><td class="n">2</td><td class="n">0</td></tr>
+</table>
+<ul>
+  <li><b>What they ate</b> in five days, between the five of them: 42 berries, 10 vegetables, 9 shells and 3 fish.</li>
+  <li><b>The model</b>: 2,167 calls for 3 h 51 min of real time. A decision takes 6.5 s, a line of dialogue 6.2 s, and a memory sort 70 s. No invalid answer.</li>
+</ul>
+<p class="date">Sources: <code>runs/direct27.log</code>, <code>runs/2026-11-25_19h0455_seed42/</code> (log, states every 30 min, 2,167 model calls with their prompts and thoughts).</p>
+</article>
+</main>
+</div>
+</body>
+</html>

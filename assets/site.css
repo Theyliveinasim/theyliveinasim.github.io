@@ -1,0 +1,55 @@
+/* They Live in a Sim — one stylesheet for the whole website: a single side navigation and a light, sober theme. */
+@import url("https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,700;1,400&family=Roboto+Mono:wght@400;500&display=swap");
+html{color-scheme:light;scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:#fff !important;color:#202124;font-family:Roboto,"Segoe UI",system-ui,sans-serif}
+body.st{padding-left:272px}
+h1,h2,h3,h4{font-weight:500}
+h1,h2,h3,h4,main h1,main h2,main h3{color:#202124 !important}
+pre,code{font-family:"Roboto Mono",ui-monospace,Consolas,monospace}
+
+/* the single navigation */
+.st-side{position:fixed;inset:0 auto 0 0;width:272px;overflow-y:auto;background:#fff;border-right:1px solid #dadce0;padding:18px 14px 28px;font:14px/1.4 Roboto,"Segoe UI",system-ui,sans-serif;z-index:60;box-sizing:border-box}
+.st-logo{display:flex;align-items:center;gap:10px;color:#202124 !important;font-weight:500;font-size:17px;text-decoration:none !important;padding:4px 8px 14px;white-space:nowrap}
+.st-dots{display:grid;grid-template-columns:8px 8px;gap:3px;flex:none}
+.st-dots i{width:8px;height:8px;border-radius:50%;display:block}
+.st-side a.st-l{display:block;color:#3c4043;text-decoration:none;padding:8px 10px;border-radius:0 18px 18px 0;margin:1px 0 1px -14px;padding-left:24px;border:0;background:none;font-weight:400}
+.st-side a.st-l:hover{background:#f1f3f4;color:#202124}
+.st-side a.st-l.st-ici{background:#e8f0fe;color:#1a73e8;font-weight:500}
+.st-sub{margin:2px 0 8px 10px;border-left:1px solid #dadce0}
+.st-sub a{display:block;color:#5f6368;text-decoration:none;padding:4px 8px 4px 14px;font-size:13.5px;margin-left:-1px;border-left:2px solid transparent}
+.st-sub a:hover{color:#1a73e8}
+.st-sub a.st-ici{color:#1a73e8;border-left-color:#1a73e8;font-weight:500}
+.st-sub a.st-n2{padding-left:26px;font-size:13px}
+.st-sep{height:1px;background:#dadce0;margin:12px -14px}
+.st-lang{display:flex;gap:6px;padding:0 8px;align-items:center;color:#5f6368;font-size:13px}
+.st-lang a,.st-lang b{padding:3px 10px;border-radius:14px;border:1px solid #dadce0;text-decoration:none;color:#5f6368;font-weight:400}
+.st-lang b{background:#e8f0fe;border-color:#e8f0fe;color:#1a73e8;font-weight:500}
+.st-lang a:hover{background:#f1f3f4}
+.st-foot{padding:10px 8px 0;color:#5f6368;font-size:12.5px;line-height:1.5}
+.st-menu{display:none}
+
+/* the pages of the local viewer bring their own menus: on the website there is only one */
+body.st #page{display:block !important;max-width:none !important;margin:0 !important}
+body.st #page>nav,body.st>header>nav,body.st .sv-top{display:none !important}
+body.st #page>main,body.st>main{max-width:1000px;margin:0;padding:8px 40px 90px}
+body.st>header{padding:22px 40px 6px;max-width:1000px;background:none;border:0;position:static}
+html.st-embed body{padding:0}
+
+@media (max-width:900px){
+  body.st{padding-left:0}
+  .st-side{position:static;width:auto;border-right:0;border-bottom:1px solid #dadce0;padding:10px 14px}
+  .st-side .st-logo{padding-bottom:4px;display:inline-flex}
+  .st-menu{display:inline-block;float:right;background:#fff;border:1px solid #dadce0;border-radius:4px;padding:6px 12px;font:500 14px Roboto,sans-serif;color:#1a73e8;cursor:pointer}
+  .st-side .st-body{display:none;padding-top:8px}
+  .st-side.st-open .st-body{display:block}
+  body.st #page>main,body.st>main,body.st>header{padding-left:16px;padding-right:16px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{.st-side{display:none}body.st{padding-left:0}}
+
+/* the viewer pages style every <nav>: keep the site menu out of it */
+.st-side nav{position:static !important;height:auto !important;background:none !important;border:0 !important;padding:0 !important;margin:0 !important;overflow:visible !important;display:block !important;top:auto !important}
+.st-side nav a{font-family:inherit}
+.st-side .st-sub a{background:none !important;border-radius:0 !important;margin:0 0 0 -1px !important;font-weight:400}
+.st-side .st-sub a.st-ici{font-weight:500}
+.st-side .st-sub a{border-top:0 !important;border-right:0 !important;border-bottom:0 !important;display:block !important}

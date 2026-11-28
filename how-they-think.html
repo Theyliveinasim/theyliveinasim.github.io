@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>They Live in a Sim — how they think</title>
+<style>
+  :root{--fond:#ffffff;--carte:#f8f9fa;--bord:#dadce0;--texte:#202124;--doux:#5f6368;--or:#1a73e8;--vert:#188038;--bleu:#1a73e8;--rose:#d01884}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--fond);color:var(--texte);font:16px/1.6 "Segoe UI",system-ui,sans-serif}
+  header{padding:28px 20px 8px;max-width:1080px;margin:0 auto}
+  h1{margin:0 0 6px;font-size:30px;color:var(--or)}
+  h2{margin:44px 0 10px;font-size:22px;color:var(--or);border-bottom:1px solid var(--bord);padding-bottom:6px}
+  h3{margin:22px 0 6px;font-size:17px;color:var(--bleu)}
+  main{max-width:1080px;margin:0 auto;padding:0 20px 80px}
+  p{margin:8px 0}
+  a{color:var(--bleu)}
+  nav{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;position:sticky;top:0;z-index:10;background:var(--fond);padding:10px 0;border-bottom:1px solid var(--bord)}
+  nav a{background:var(--carte);border:1px solid var(--bord);border-radius:999px;padding:4px 12px;text-decoration:none;font-size:14px;color:var(--texte)}
+  .sch{background:var(--carte);border:1px solid var(--bord);border-radius:10px;padding:14px;margin:12px 0;overflow-x:auto;text-align:center}
+  table{border-collapse:collapse;width:100%;margin:12px 0;font-size:15px}
+  th,td{border:1px solid var(--bord);padding:7px 10px;text-align:left;vertical-align:top}
+  th{background:#e8f0fe;color:var(--or);font-weight:600}
+  td code,p code,li code{background:#f8f9fa;border:1px solid var(--bord);border-radius:4px;padding:1px 5px;font:13px Consolas,monospace;color:var(--vert)}
+  .note{background:#e6f4ea;border-left:4px solid var(--vert);padding:10px 14px;border-radius:6px;margin:12px 0}
+  .garde{background:#fef7e0;border-left:4px solid var(--or);padding:10px 14px;border-radius:6px;margin:12px 0}
+  #direct{background:var(--carte);border:1px solid var(--bord);border-radius:10px;padding:14px}
+  #qui{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+  #qui button{background:#e8f0fe;color:var(--texte);border:1px solid var(--bord);border-radius:8px;padding:6px 12px;cursor:pointer;font:inherit}
+  #qui button.on{background:var(--or);color:#1b1b1b;border-color:var(--or);font-weight:700}
+  pre{white-space:pre-wrap;word-break:break-word;background:#f8f9fa;border:1px solid var(--bord);border-radius:8px;padding:12px;font:13px/1.5 Consolas,monospace;margin:8px 0;max-height:640px;overflow:auto}
+  pre b{color:var(--or)} pre i{color:var(--rose);font-style:normal}
+  .sch pre.mermaid{background:none;border:0;max-height:none;white-space:pre;font:inherit;padding:0;margin:0;overflow:visible}
+  details summary{cursor:pointer;color:var(--bleu);margin:6px 0}
+  .mut{color:var(--doux)}
+  .cle{color:var(--doux);font-size:14px}
+</style>
+<link rel="icon" href="assets/favicon.svg">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header>
+  <h1>🧠 How they think</h1>
+  <p class="mut">The complete workings of the simulation, so that their behaviour can be improved afterwards. Each section says where the corresponding setting is found.</p>
+  <nav>
+    <a href="#boucle">1. The loop</a><a href="#cerveau">2. The brain</a><a href="#memoire">3. Day and night</a><a href="#carte">4. The map</a>
+    <a href="#survie">5. Surviving</a><a href="#parler">6. Talking to each other</a><a href="#conseil">7. The council</a><a href="#leviers">8. Where to act</a><a href="#direct">9. Their prompt, live</a><a href="sessions.html">🎬 All sessions</a><a href="rules.html">📖 Project wiki</a><a href="journal.html">📰 Logbook</a><a href="stats.html">📊 Statistics</a><a href="index.html">← the session</a>
+  </nav>
+</header>
+<main>
+
+<h2 id="boucle">1. The loop: one minute at a time</h2>
+<p>The engine advances by one simulated minute per turn. The language model is called only when a character is free and has to decide something. Everything else (gauges, working time, luck, distances) is code, with no model.</p>
+<div class="sch"><pre class="mermaid">
+flowchart TD
+  T["One minute passes"] --> J["The body: thirst, hunger and energy go down"]
+  J --> M{"Life at zero?"}
+  M -- yes --> X["Permanent death. The bag stays on the tile"]
+  M -- no --> L{"Free?<br/>not walking, working or in conversation"}
+  L -- no --> A["The current action moves forward"]
+  L -- yes --> AP["The engine lists the possible actions<br/>here and now, from the terrain and the bag"]
+  AP --> I["Instinct: if thirst or hunger is critical,<br/>it removes what cannot help"]
+  I --> P["Prompt = brain + perceptions + body + actions"]
+  P --> Q["Local model: Ollama, Qwen"]
+  Q --> V{"Valid JSON<br/>and action in the list?"}
+  V -- no --> R["One retry with the error,<br/>otherwise a reflex with no model"]
+  V -- yes --> E["The engine applies it:<br/>time, luck, energy"]
+  E --> N["The result arrives in the next prompt:<br/>'what has just happened'"]
+  R --> N
+  A --> T
+  N --> T
+</pre></div>
+<div class="note"><b>The principle that avoids constraining them:</b> the model does not receive orders, it receives what is true (its state, what it sees, what is feasible) and chooses from the list. The JSON schema sent to Ollama contains one variant per action possible at that instant: an impossible answer cannot be produced.</div>
+<p class="cle">Code: <code>src/moteur.py</code> (<code>tick</code>, <code>actions_possibles</code>, <code>instinct</code>, <code>appliquer</code>, <code>resoudre</code>) · prompts: <code>src/contexte.py</code>.</p>
+
+<h2 id="cerveau">2. The brain: one text always there, four stored memories</h2>
+<p>Not everything is in the prompt all the time. Only one text is always there: the <b>main brain</b>, which the character writes themselves. The four other memories are <b>stored</b>: the character sees only what concerns the place where they are, the people in front of them, what they are carrying and the places in their plan, unless they decide to reopen them. They also see the next steps of the <b>progression tree</b> (what they can cook, build or craft, what they lack and what it costs). They also know their <b>consumption</b>: the prompt tells them how much they lose per hour and how long it will be before their thirst and hunger reach zero.</p>
+<div class="sch"><pre class="mermaid">
+flowchart LR
+  subgraph TOUJOURS["Always there"]
+    CP["MAIN BRAIN<br/>their name + a text they write themselves<br/>150 words at most"]
+  end
+  subgraph RANGE["Stored memories"]
+    CA["MAP<br/>one note per place<br/>+ what they saw there with their own eyes"]
+    GE["PEOPLE<br/>one file per person<br/>+ trust and affinity"]
+    OB["OBJECTS<br/>what they have measured of each thing<br/>+ their notes"]
+    SA["KNOWLEDGE<br/>rules, belongings, projects,<br/>lessons, questions"]
+  end
+  subgraph JOUR["Memory of the day"]
+    VU["Seen and heard<br/>the last 8 perceptions"]
+    CN["Notebook<br/>the notes they chose to write"]
+  end
+  PR(["PROMPT of the decision"])
+  CP ==> PR
+  VU ==> PR
+  CN ==> PR
+  CA -- "only the place where they are" --> PR
+  GE -- "only the people in sight" --> PR
+  OB -- "only what they carry" --> PR
+  OB -. "consult" .-> PR
+  CA -. "consult" .-> PR
+  GE -. "consult" .-> PR
+  SA -. "consult" .-> PR
+</pre></div>
+<table>
+  <tr><th>Part</th><th>What it contains</th><th>Who writes it, and when</th><th>When it is in the prompt</th><th>Setting</th></tr>
+  <tr><td><b>Main brain</b></td><td>“I am X.” followed by a free text. At the start: thirst and hunger kill, I can only see 2 tiles away, my memories are stored.</td><td>The character: by day with <code>reflechir</code> (field <code>cerveau</code>), and every night (<code>cerveau_principal</code>).</td><td>Always.</td><td><code>[memoire] cerveau_mots</code> · starting text: <code>NOYAU</code> in <code>contexte.py</code></td></tr>
+  <tr><td><b>Map</b></td><td>Per place: their note from the night, the terrains they have seen there (water, rock, shelter…), the state of the resources as observed (bare bushes, fish).</td><td>The note: the character, at night. What they have seen: the engine, when they look.</td><td>The place where they are. Everything, for 3 decisions, after <code>consulter carte</code>.</td><td rowspan="3"><code>[memoire] consultation_decisions</code><br>total budget: <code>memoire_tokens</code> in each file of <code>personnages/</code></td></tr>
+  <tr><td><b>People</b></td><td>One file per person (3 to 5 sentences), a label, trust and affinity from -10 to +10, the promises given.</td><td>The character, at night.</td><td>The people in sight or mentioned. Everything after <code>consulter gens</code>.</td></tr>
+  <tr><td><b>Objects</b></td><td>Per object, what they have discovered by using it: the hunger restored by a food (unknown until they have eaten some), the prices seen at the Trading Post, what the Trading Post buys back, how it is crafted, their successes in figures with a tool or with bare hands. Plus their personal note.</td><td>The measurements: the engine, at the moment they live it. The note: the character, at night.</td><td>The objects they carry and their bare-handed actions. Everything after <code>consulter objets</code>.</td></tr>
+  <tr><td><b>Knowledge</b></td><td>Five headings: rules understood, my belongings, projects, lessons, what I want to know.</td><td>The character, at night.</td><td>On waking, during their first 3 decisions. After that, only after <code>consulter savoir</code>.</td></tr>
+  <tr><td><b>Memory of the day</b></td><td>Recent perceptions (they fade) and the notebook (the facts they chose to keep, each one filed: map, people or knowledge).</td><td>Perceptions: the engine. Notebook: the character, with <code>retenir</code> and <code>ranger</code>.</td><td>Always. Erased on waking: only the night's sort survives.</td><td><code>memoire_du_jour</code> in each file of <code>personnages/</code></td></tr>
+  <tr><td><b>Books read</b></td><td>The full text of each book paid for or learnt from someone else.</td><td>The game, at the end of the reading or the teaching.</td><td>Always (in the fixed part of the prompt).</td><td><code>[livres]</code> in <code>config.toml</code></td></tr>
+</table>
+<p>The character has no personality written in advance: a name and some measurements (stamina, speed of thirst and hunger, size of the memories). Their traits and the summary “what the island has made of you” are rewritten every night from what they have lived through.</p>
+
+<h3>What they keep in view, and their project</h3>
+<p>So as not to drown the model (and not to exceed the context size), some of the blocks are <b>folded</b>. The character chooses themselves, while thinking or at night, the 4 blocks they want to see: their consumption and reserves, what they can reach, what they know about their objects, the Trading Post, what their objects are for, what they do not know, the places in their plan. The situation unfolds some of them by itself: consumption when their gauges drop or in the evening, the Trading Post when they are there. A “REPLIÉ” (folded) line reminds them of what they are not seeing.</p>
+<p>They can also set themselves a <b>project</b> (a dish, a building, a tool). The game then breaks it down into steps with figures: what is missing, where it comes from (if they know), how long their own attempts suggest it will take, and what it will open up next. The calculations are done for them; the decision remains theirs.</p>
+<div class="sch"><pre class="mermaid">
+flowchart LR
+  R["reflechir (thinking), or the night"] --> A["attention: 4 chosen blocks"]
+  R --> P["project: oven, stew, boots…"]
+  A --> PR(["shorter prompt"])
+  S["the situation: low gauges, place"] --> PR
+  P --> C["the game calculates: what is missing, source, estimated time, what it opens up"]
+  C --> PR
+  X["their past attempts: 3 attempts at mining = 2 stones"] --> C
+</pre></div>
+
+<h2 id="memoire">3. Day and night: what is kept, what is lost</h2>
+<div class="sch"><pre class="mermaid">
+sequenceDiagram
+  participant M as The world
+  participant P as The character
+  participant C as Notebook of the day
+  participant R as Map, People, Knowledge
+  participant N as Main brain
+  M->>P: what they see, hear, obtain
+  P->>C: retenir, they note a fact and file it
+  P->>N: reflechir, they rewrite their main brain
+  P->>R: consulter, a memory comes back for 3 decisions
+  Note over P,C: What is not noted fades away
+  M->>P: they fall asleep
+  P->>R: they rewrite the map, the knowledge and the files within their budget
+  P->>N: they rewrite the main brain
+  P->>P: they say what they chose to keep and to forget
+  Note over R,N: Whatever exceeds the budget is trimmed from the end
+  M->>P: waking up with the schedule they set themselves
+</pre></div>
+<p>The night is one model call per character, the way a long conversation is compacted: the character receives their notebook, what they still have in mind, their current memories, and returns the whole lot rewritten. If the answer is unreadable (another language, a heading reduced to its title), it is requested once more, then the unreadable pieces are thrown away.</p>
+<p class="cle">Code: <code>prompt_nuit</code> and <code>schema_nuit</code> in <code>contexte.py</code>, <code>appliquer_nuit</code> in <code>moteur.py</code> · settings: <code>[llm.nuit]</code>.</p>
+
+<h2 id="carte">4. The map: a single island, terrains</h2>
+<p>There are no longer separate boards or roads. The island is a single grid of hexagons drawn in <code>config.toml</code> (<code>[carte] lignes</code>, one character per tile). The places are only the names of the regions (<code>[carte.regions]</code>). What can be done depends on the terrain of the region you are in, and on the tile you are standing on.</p>
+<table>
+  <tr><th>Tile</th><th>Terrain</th><th>What it allows</th></tr>
+  <tr><td><code>~</code></td><td>water</td><td>It cannot be walked on. From the shore: <code>boire</code>, <code>puiser</code>, and <code>pecher</code> if there is no pontoon.</td></tr>
+  <tr><td><code>=</code></td><td>pontoon</td><td><code>pecher</code></td></tr>
+  <tr><td><code>.</code> <code>,</code></td><td>grass, sand</td><td><code>planter</code> (the tile becomes garden soil) · <code>construire</code> a shelter or a fire · <code>cacher</code>, <code>fouiller</code></td></tr>
+  <tr><td><code>#</code></td><td>rock</td><td><code>miner</code></td></tr>
+  <tr><td><code>T</code> <code>b</code> <code>g</code></td><td>trees, berry bush, game thicket</td><td><code>couper_bois</code> · <code>cueillir</code> (as long as berries remain) · <code>chasser</code></td></tr>
+  <tr><td><code>A</code> <code>F</code> <code>E</code></td><td>shelter, fire, workbench</td><td><code>dormir</code> in the shelter · <code>cuire</code> and <code>se_reposer</code> around the fire · <code>crafter</code></td></tr>
+  <tr><td><code>C</code> <code>P</code> <code>L</code></td><td>stall, noticeboard, books</td><td><code>acheter</code>, <code>vendre</code> · <code>ecrire_panneau</code> · <code>lire_livre</code></td></tr>
+  <tr><td><code>j</code> <code>o</code></td><td>garden soil, well</td><td><code>planter</code>, <code>arroser</code>, <code>recolter</code> · drinking at the Camp once the well has been dug by several people</td></tr>
+</table>
+<div class="sch"><pre class="mermaid">
+flowchart LR
+  V2["Normal view<br/>2 tiles"] -->|"observe, 3 min"| V6["Wide view<br/>6 tiles for 10 min"]
+  AR["Arriving in a place"] -->|"a 3-minute glance"| V6
+  V6 -->|"time passes"| V2
+  V6 --> S["What they see is added<br/>to their MAP memory"]
+  V2 --> D["Speaking: 2 tiles<br/>Giving, trading, stealing, fighting: in contact"]
+</pre></div>
+<p>Each tile has coordinates (x,y), x from west to east, y from north to south. The character always knows their own, sees things and people with their coordinates, and their MAP memory keeps them. Each bush bears its own berries.</p>
+<p>Moving: <code>aller_case</code> walks towards a precise tile, <code>aller_zone</code> walks straight towards a place (1 minute per tile), <code>se_deplacer</code> advances 1 to 6 tiles in one of the six directions and stops at the water's edge. What a character sees of the others, they see only within sight range: someone 4 tiles away does not exist for them until they have observed.</p>
+<p class="cle">Code: <code>src/carte.py</code> · settings: <code>[grille]</code> (vue, vue_observer, parole, contact), <code>[carte]</code>, <code>[construire.*]</code>.</p>
+
+<h2 id="survie">5. Surviving: the body</h2>
+<div class="sch"><pre class="mermaid">
+stateDiagram-v2
+  state "Fine" as Bien
+  state "Alert" as Alerte
+  state "Emergency" as Urgence
+  state "Dying" as Agonie
+  state "Dead" as Mort
+  [*] --> Bien
+  Bien --> Alerte : thirst or hunger below 30
+  Alerte --> Urgence : below 15
+  Urgence --> Agonie : gauge at 0, life drains away
+  Agonie --> Mort : life at 0
+  Alerte --> Bien : drink or eat
+  Urgence --> Bien : drink or eat
+  Agonie --> Bien : drink or eat in time
+  Mort --> [*]
+</pre></div>
+<table>
+  <tr><th>Gauge</th><th>What empties it</th><th>What fills it</th><th>At zero</th></tr>
+  <tr><td>Thirst</td><td>time (specific to each character)</td><td>drinking at the shore, or one portion from a flask</td><td>life drops by 10 per hour</td></tr>
+  <tr><td>Hunger</td><td>time (specific to each character)</td><td>berries +10, small fish +14, fish +25, meat +35, hot dish +55</td><td>life drops by 6 per hour</td></tr>
+  <tr><td>Energy</td><td>working, walking, fighting</td><td>resting, eating, sleeping</td><td>no more work is possible</td></tr>
+  <tr><td>Speech</td><td>every word spoken</td><td>time, sleep</td><td>they can only make gestures</td></tr>
+  <tr><td>Lucidity</td><td>every model call</td><td>sleep</td><td>they act by reflexes, with no model</td></tr>
+</table>
+<div class="garde">Only two safeguards remove choices. <b>Act before leaving again</b>: on arriving somewhere, the character must do one thing there before being able to leave for another place (<code>agir_avant_de_repartir</code>). <b>The survival instinct</b>: Critical thirst: all that remains is drinking, or walking towards water. Critical hunger with food in the bag: all that remains is eating. Critical hunger with nothing: everything stays open (asking, trading, stealing, fishing, sleeping, going to the council), only what cannot feed is removed, and the prompt says what is true (the council gives a ration, someone here may have something to eat, your energy is at zero). Setting: <code>[garde_fous] instinct_survie</code>.</div>
+
+<h2 id="parler">6. Talking to each other</h2>
+<div class="sch"><pre class="mermaid">
+sequenceDiagram
+  participant A as The one who opens
+  participant B as The other
+  A->>B: speak, they must be within 2 tiles
+  loop each in turn
+    B->>A: speak, propose a trade or a meeting
+    A->>B: accept, refuse, counter-offer
+    B->>A: explain in their own words, promise
+  end
+  Note over A,B: Those within 2 tiles hear everything
+  A->>B: conclude
+  Note over A,B: Nothing passes by itself. Each keeps only what they note with retenir
+</pre></div>
+<p><b>No automatic transfer</b>: a book, a recipe, a promise, a voted rule pass from one head to another only through speech; the listener retains what they want, where they want. A conversation is a series of model calls, one per line. It is possible to work while talking. A promise is recorded by the game: if it concerns a vote, the council says whether it was kept or betrayed. As long as they do not know a name, the character sees “the man in red” in their prompt.</p>
+<p class="cle">Code: <code>actions_conv</code> and <code>prompt_conv</code> in <code>contexte.py</code>, <code>tour_conv</code> in <code>moteur.py</code>.</p>
+
+<h2 id="conseil">7. The evening council</h2>
+<div class="sch"><pre class="mermaid">
+flowchart TD
+  H["19:00"] --> Q{"At least 2 people at the Camp?"}
+  Q -- no --> P["Council missed: everyone loses 30 energy"]
+  Q -- yes --> V["Each person present votes aloud:<br/>for someone present, against anyone"]
+  V --> E["The elected one receives the ration: 2 fish, 2 berries, 1 water"]
+  V --> S["The most designated must give an object to the elected one"]
+  V --> PR["Vote promises checked: kept or betrayed"]
+</pre></div>
+
+<h2 id="leviers">8. Where to act to change their behaviour</h2>
+<p>In the order in which I advise trying: first what they know and see, then what is possible, the numbers last.</p>
+<table>
+  <tr><th>What is observed</th><th>Probable cause</th><th>Where to act</th></tr>
+  <tr><td>They repeat the same action that fails</td><td>The result of the action does not say why it failed</td><td>The <code>p.nouvelles.append(...)</code> sentences of <code>resoudre</code> in <code>moteur.py</code>: state the fact (“the bushes are bare”), not a piece of advice</td></tr>
+  <tr><td>They ignore a possibility (fishing, building, teaching)</td><td>Its description in the list of actions is vague or discouraging</td><td>The texts of <code>actions_possibles</code>: give the chances and the costs in figures</td></tr>
+  <tr><td>They forget from one day to the next</td><td>The main brain is badly filled, or they do not consult</td><td><code>prompt_nuit</code> (instruction for the main brain), <code>cerveau_mots</code>, <code>consultation_decisions</code></td></tr>
+  <tr><td>They do not find each other</td><td>View of 2 tiles and nobody observes</td><td><code>[grille] vue</code>, <code>vue_observer</code>, <code>coup_d_oeil_arrivee_min</code></td></tr>
+  <tr><td>Their talk is hollow, or they make things up</td><td>Not enough true facts in view at the moment of speaking</td><td><code>prompt_conv</code>, the “what you do not know yet” block (<code>bloc_inconnu</code>)</td></tr>
+  <tr><td>Everyone starves to death</td><td>Too little food, or tools priced out of reach</td><td><code>[monde.stocks_initiaux]</code>, <code>[monde.renouvellement_nuit]</code>, <code>[chances]</code>, <code>[boutique.prix_base]</code></td></tr>
+  <tr><td>They walk about without doing anything</td><td>Nothing tempting on the spot, or the plan is never revised</td><td>What they see on arriving (<code>constater</code>, <code>regard</code>); the <code>agir_avant_de_repartir</code> safeguard</td></tr>
+  <tr><td>They make no progress (no oven, no smokehouse, no hut)</td><td>They do not see the next step, or it costs too much</td><td>The “CE QUE TU PEUX ATTEINDRE” (what you can reach) block (<code>arbre</code> in <code>moteur.py</code>), the sections <code>[cuisine.*]</code>, <code>[construire.*]</code>, <code>[conservation]</code>, the price of the books</td></tr>
+  <tr><td>The model answers malformed or slowly</td><td>Prompt too long, output too short</td><td><code>[llm]</code>: <code>num_ctx</code>, <code>max_tokens</code>, <code>temperature</code>; the <code>--rapide</code> option</td></tr>
+</table>
+<div class="note">To judge a change, look at a real prompt (next section): if a human who read only that text would not know what to do, neither will the model. The prompts and answers of the whole session are also recorded in <code>runs/&lt;partie&gt;/llm/J1.jsonl</code>.</div>
+
+<h2 id="direct">9. Their prompt, live</h2>
+<p>The last text actually sent to the model for each character, and its answer. Updated every 5 seconds while a session is running.</p>
+<p class="mut">This is the real prompt, shown in French exactly as the model received it.</p>
+<div id="direct-zone"><div id="qui"></div><div id="contenu" class="mut">No session in progress, or no call yet.</div></div>
+
+</main>
+<script src="vendor/mermaid.min.js"></script>
+<script>
+mermaid.initialize({startOnLoad:true,theme:"neutral",securityLevel:"loose",flowchart:{htmlLabels:true,curve:"basis"},themeVariables:{fontSize:"15px"}});
+const esc=s=>String(s??"").replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+let choisi=null,donnees={};
+const MODES={jour:"daytime decision",conv:"line of conversation",nuit:"night-time sort",vote:"council vote",sanction:"council sanction"};
+function colorer(t){return esc(t).replace(/^(\[[^\]\n]+\])/gm,"<b>$1</b>").replace(/(URGENCE[^·\n]*|Tu es en train de mourir[^\n]*)/g,"<i>$1</i>")}
+let vu="";
+function afficher(){const ids=Object.keys(donnees);if(!ids.length)return;if(!donnees[choisi])choisi=ids[0];
+  const cle=choisi+"|"+donnees[choisi].quand+"|"+donnees[choisi].mode+"|"+ids.join();if(cle===vu)return;vu=cle;     /* rien de neuf : on ne touche pas à la page */
+  const ouvert=document.querySelector("#contenu details")?.open,hauts=[...document.querySelectorAll("#contenu pre")].map(p=>p.scrollTop);
+  document.getElementById("qui").innerHTML=ids.map(i=>`<button data-id="${i}" class="${i===choisi?"on":""}">${esc(donnees[i].nom)}</button>`).join("");
+  const d=donnees[choisi],mots=t=>String(t||"").split(/\s+/).length;
+  document.getElementById("contenu").innerHTML=`<p><b>${esc(d.nom)}</b> · ${esc(MODES[d.mode]||d.mode)} · ${esc(d.quand)} · about ${mots(d.systeme)+mots(d.utilisateur)} words sent${d.budget?` · memory used: ~${d.mem} / ${d.budget} tokens`:""}</p>
+    <h3>Their answer</h3><pre>${esc(JSON.stringify(d.sortie,null,1))}</pre>
+    <h3>What they had in view</h3><pre>${colorer(d.utilisateur)}</pre>
+    <details><summary>The fixed part of the prompt: rules of the game, identity, books read</summary><pre>${colorer(d.systeme)}</pre></details>`;
+  if(ouvert)document.querySelector("#contenu details").open=true;document.querySelectorAll("#contenu pre").forEach((p,i)=>{if(hauts[i])p.scrollTop=hauts[i]})}
+document.getElementById("qui").addEventListener("click",e=>{const b=e.target.closest("button");if(b){choisi=b.dataset.id;vu="";afficher()}});
+async function charger(){try{const r=await fetch("fr/data/prompts.json",{cache:"no-store"});if(r.ok){donnees=await r.json();afficher()}}catch(e){}}
+charger();setInterval(charger,5000);
+</script>
+</body>
+</html>
