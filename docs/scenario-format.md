@@ -15,6 +15,8 @@ briefing = "What every agent is told about the world."     # shown to all agents
 days = 3                        # a run lasts days x turns_per_day turns
 turns_per_day = 6               # every agent acts once per turn, in an order drawn from the seed
 moves_take_a_turn = true        # false: going to a neighbouring place does not use up the turn; the agent then does one thing there
+aside = false                   # true: whatever someone does, they may also say a few words aloud to those present ("aloud" in their answer):
+                                # speaking no longer uses up the turn
 reach = 1                       # how many places away one move can take someone, crossing the places in between (2: through a corridor
                                 # into a room on the other side). Those in a place that is crossed see the person pass.
 language = "English"            # the language agents answer in
@@ -69,6 +71,7 @@ effects = ["world.budget -= 300", "self.approved += 1"]     # applied in order, 
 visibility = "place"            # who notices: "place", "private" (actor and target) or "all"
 seen = 0.3                      # optional, 0 to 1, for a private action: the chance that each other person present notices it anyway (seeded die)
 if_seen = ["self.respect -= 2"] # optional: effects applied when at least one person noticed
+witness = ["self.fear += 1"]    # optional: what it does to each person who saw it done (self is the one who saw; not the actor, not the target)
 moves_target = "isolation"      # optional: the action takes the agent it is aimed at to this place (an escort, an isolation cell);
                                 # "agenda" takes them to where their agenda puts them at this turn
 versus = "respect"              # optional, with a target: a contest on this number of the two agents. Each adds a throw of the seeded die (0 to 3);
@@ -164,6 +167,14 @@ agents = ["bob"]                # optional: only these agents hear it (a letter,
 place = "desk"                  # optional: leave out to announce everywhere
 effects = ["world.budget -= 200", "bob.debt += 2"]      # optional: world gauges, or the gauge of one agent named by its id
 document = "memo"               # optional: reveals a hidden document
+
+[states.starving]               # optional: what someone is in for as long as their numbers say so
+title = "Starving"
+when = ["self.hunger >= 8"]     # conditions on their own gauges (self.x) or on the world (world.x): all must hold
+roles = ["prisoner"]            # optional: only these roles (or  agents = ["otto"])
+feel = "You have not eaten: your hands shake and you cannot think of anything else."    # optional: told to them at every turn it lasts
+shows = "weak with hunger"      # optional: what those in the same place notice about them
+effects = ["self.strength -= 0.2", "self.anger += 0.3"]     # optional: applied at the end of every turn it lasts (self.x or world.x)
 
 [viewers]                       # optional: what someone watching may do while the run is played. Leave the section out: nothing.
 speak = true                    # a sentence (200 characters at most) to one person, who alone receives it
