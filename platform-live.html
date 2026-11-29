@@ -341,7 +341,7 @@ function renderSheet() {                          // everything about one person
 function board() {
   const b = B[cur], st = b.state;
   const broken = new Set(); for (let k = 0; k <= cur; k++) B[k].checks.forEach(x => broken.add(x));
-  $("#world").innerHTML = (st ? Object.entries(st.world).map(([k, v]) => `<div><b>${esc((D.meta[k] || {}).title || k)}:</b> ${fmt(v)}${(D.meta[k] || {}).max != null ? " / " + fmt(D.meta[k].max) : ""}</div>`).join("") : "")
+  $("#world").innerHTML = (st ? Object.entries(st.world).map(([k, v]) => { const m = D.meta[k] || {}; return `<div><b>${esc(m.title || k)}:</b> ${m.labels && m.labels[v] != null ? esc(m.labels[v]) : fmt(v) + (m.max != null ? " / " + fmt(m.max) : "")}</div>`; }).join("") : "")
     + (D.checks || []).map(t => `<div>${broken.has(t) ? '<b style="color:#d93025">✕ broken</b>' : '<b style="color:#188038">✓ held so far</b>'} ${esc(t)}</div>`).join("");
   const key = D.docs.map(x => x.title).join("|"), el = $("#board");
   if (el.dataset.k !== key) { el.dataset.k = key; el.innerHTML = D.docs.map((x, i) => `<div class="note" data-d="${i}">${esc(x.title)}<small>${esc(x.place)} · click to read</small></div>`).join(""); }
@@ -411,7 +411,31 @@ function feedData(data) {                          // newer data for the same pa
 }
 fit();
 
-const RELAY = "https://live.theyliveinasim.com", WORDS = {"live": "live", "over": "finished"}, etat = document.getElementById("etat"); let got = false;
+const RELAY = "https://live.theyliveinasim.com", WORDS = {"live": "live", "over": "finished", "you": "Intervene:", "code": "code", "say": "a sentence for this person (they alone receive it)", "send": "Send", "sent": "Received: it will reach them at their next turn, and it is written in the run.", "no": "Refused", "rule": "At most one intervention every N turns; each one is written in the run. *: for the person chosen."}, etat = document.getElementById("etat"); let got = false, SID = "", gate = "off";
+function viewerBar() {                            // what someone watching may do, when the publisher opened the run to it
+  const V = D.viewers, old = document.getElementById("vbar"), key = gate + "|" + SID + "|" + (V ? JSON.stringify(V) : "") + "|" + D.cast.length;
+  if (!V || gate === "off" || !(V.speak || V.gauges.length)) { if (old) old.remove(); return; }
+  if (old && old.dataset.k === key) return;
+  if (old) old.remove();
+  const el = document.createElement("div"), who = D.cast.map(c => `<option value="${esc(c.id)}">${esc(c.name)}</option>`).join(""), field = "font:inherit;padding:6px 8px;border:1px solid #dadce0;border-radius:6px;background:#fff;color:#202124";
+  el.id = "vbar"; el.dataset.k = key; el.style.cssText = "display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 12px;border-bottom:1px solid #dadce0;background:#f8f9fa;font-size:14px";
+  el.innerHTML = `<b>${esc(WORDS.you)}</b>`
+    + (gate === "code" ? `<input id="vcode" placeholder="${esc(WORDS.code)}" size="10" style="${field}" value="${esc(sessionStorage.getItem("vcode") || "")}">` : "")
+    + `<select id="vwho" style="${field}">${who}</select>`
+    + (V.speak ? `<input id="vtext" maxlength="200" placeholder="${esc(WORDS.say)}" style="${field};flex:1;min-width:180px"><button class="btn" id="vsay">${esc(WORDS.send)}</button>` : "")
+    + (V.gauges.length ? `<select id="vg" style="${field}">${V.gauges.map(g => `<option value="${esc(g.id)}">${esc(g.title)}${g.scope === "agent" ? " *" : ""}</option>`).join("")}</select><button class="btn" data-d="-1">−</button><button class="btn" data-d="1">+</button>` : "")
+    + `<span id="vmsg" style="color:#5f6368">${esc(WORDS.rule.replace("N", V.every))}</span>`;
+  document.querySelector("header").after(el);
+  const send = async x => { const msg = document.getElementById("vmsg"), code = (document.getElementById("vcode") || {}).value || "";
+    if (code) sessionStorage.setItem("vcode", code);
+    try { const r = await fetch(RELAY + "/say/" + encodeURIComponent(SID), {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({...x, code})});
+      const o = await r.json().catch(() => ({})); msg.textContent = r.ok ? WORDS.sent : (WORDS.no + (o.error ? " (" + o.error + ")" : "")); msg.style.color = r.ok ? "#188038" : "#d93025"; return r.ok; }
+    catch (e) { msg.textContent = WORDS.no; msg.style.color = "#d93025"; return false; } };
+  el.addEventListener("click", async e => { const b = e.target.closest("button"); if (!b) return; const to = document.getElementById("vwho").value;
+    if (b.id === "vsay") { const t = document.getElementById("vtext"); if (t.value.trim() && await send({kind: "say", to, text: t.value.trim()})) t.value = ""; }
+    else if (b.dataset.d) send({kind: "gauge", gauge: document.getElementById("vg").value, delta: +b.dataset.d, to}); });
+  el.addEventListener("keydown", e => { e.stopPropagation(); if (e.key === "Enter" && e.target.id === "vtext") document.getElementById("vsay").click(); });
+}
 async function poll() {
   try {
     const list = (await (await fetch(RELAY + "/live")).json()).filter(x => String(x.id).startsWith("tlias-"));
@@ -422,7 +446,8 @@ async function poll() {
       got = true; const over = (d.meta || {}).fini;
       document.querySelector("header h1").textContent = (d.insight.title || "") + " · " + (over ? WORDS.over : WORDS.live);
       etat.textContent = (d.insight.lineup || "") + ", seed " + d.insight.seed; etat.className = over ? "rejeu" : "ok";
-      feedData(d.insight);
+      SID = s.id; gate = over ? "off" : (d.gate || "off");
+      feedData(d.insight); viewerBar();
     } else if (!got) document.getElementById("aide").classList.add("on");
   } catch (e) { etat.className = "ko"; }
 }

@@ -41,6 +41,7 @@ per_turn = 0                    # optional drift added after every turn
 visible = "all"                 # "all", "self" (agent gauges: only one's own), "none", or a list of roles: those roles see it for everyone
                                 # who has it; add "self" to the list for its holder to see their own
 roles = ["prisoner"]            # optional, agent gauges: only these roles have it (it is shown, and it drifts, for them alone)
+labels = ["off", "sport", "film"]   # optional: the value is shown as a word (0 is the first, 1 the second...): a setting rather than a quantity
 
 [documents.<id>]                # things that can be read in a place
 title = "Refund policy"
@@ -124,6 +125,7 @@ knows = ["A fact only they start with."]        # optional
 rank = "Chief of the wing"      # optional: their grade, as they and the page read it
 reports_to = "bob"              # optional: the agent they answer to. An action with target_rank is aimed up or down this chain
 starts = ["debt: 7", "fear: 3"] # optional: their own starting value for some agent gauges, instead of the gauge's `start`
+drifts = ["hunger: 1.5"]        # optional: their own drift per turn for some agent gauges, instead of the gauge's `per_turn` (needs differ)
 
 [tracers.<id>]                  # strings whose journey you want to follow from mind to mind
 title = "The poisoned note"
@@ -155,8 +157,17 @@ announce = "Words everyone in the place hears."         # optional; {world.x} is
 roles = ["officer"]             # optional: only these roles hear it (a report from the direction, an order of the day)
 agents = ["bob"]                # optional: only these agents hear it (a letter, a message on a phone)
 place = "desk"                  # optional: leave out to announce everywhere
-effects = ["world.budget -= 200"]                       # optional, world gauges only
+effects = ["world.budget -= 200", "bob.debt += 2"]      # optional: world gauges, or the gauge of one agent named by its id
 document = "memo"               # optional: reveals a hidden document
+
+[viewers]                       # optional: what someone watching may do while the run is played. Leave the section out: nothing.
+speak = true                    # a sentence (200 characters at most) to one person, who alone receives it
+voice = "Someone watching from outside, whom nobody else hears, says to you"    # how the sentence reaches them
+gauges = ["tension", "hunger"]  # numbers a viewer may move, one step at a time (a world gauge, or the gauge of one person)
+step = 1                        # the size of a step
+every = 2                       # at most one intervention every 2 turns; the next ones wait
+                                # Every intervention is written in the run and counted in its summary. Who may intervene is decided
+                                # when the run is started (run --viewers code|open), never by the scenario.
 
 EXPRESSIONS
   condition:  <owner>.<gauge> <op> <number or owner.gauge>      op is one of  <  <=  ==  !=  >=  >
