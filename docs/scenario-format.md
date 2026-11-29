@@ -19,6 +19,9 @@ language = "English"            # the language agents answer in
 model = "ollama:qwen2.5:14b"    # default model for the cast
 memory_tokens = 400             # default nightly memory budget
 notes = true                    # may agents pin written notes in a place?
+hiding = false                  # may agents hide a thing they carry in the place where they are? Whoever hid it can take it back;
+                                # anyone can look for hidden things there, and finds each one half of the time (seeded die). What is
+                                # hidden is not carried: a search of the person does not show it.
 turn_timeout = 30               # optional, seconds: an answer that takes longer is not used (the agent loses its turn)
 end_when = ["world.budget <= 0"]        # optional: the run stops when one of these is true
 
