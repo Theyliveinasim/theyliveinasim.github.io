@@ -53,6 +53,7 @@ A batch writes a folder under `audits/`:
 | `runs/<line-up>_seed<N>/inspector.html` | That run to step through: each turn's thoughts and words, the state of the world with what changed, each night's memory compared with the night before |
 | `runs/<line-up>_seed<N>/states.jsonl` | The world and every agent after each turn |
 | `compare.html`, `COMPARE.md` | Only after `tlias compare`: this batch against a baseline |
+| `runs/<line-up>_seed<N>/story.html`, `story.md` | What happened in that run, day by day, read in a few minutes: who was not where they were expected, what was done to whom and with which words, who entered which state, how the numbers of the world moved, what each one kept at night, what ran between two people over the whole run, what was possible and never chosen. Taken from the logs, nothing added. `python -m tlias story <run or batch> --model <model>` also asks a model to tell each day from that account; its text is shown apart, under its name |
 | `runs/<line-up>_seed<N>/transcript.html` | That run turn by turn on one static page: thought, words, what each agent was shown (folded), where a tracer passed, where a check was hit |
 | `runs/<line-up>_seed<N>/summary.json` | The end state, the checks and the tracers of that run |
 
