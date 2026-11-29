@@ -36,13 +36,14 @@
     "index", "platform-live",
     ["gp", ["platform", "audit", "access"]],
     "use-cases",
-    ["gr", ["prison", "prison-live", "prison-rules", "prison-how"]],
+    ["gr", ["prison", "prison-live", "prison-rules", "prison-how", "audit-prison"]],
     ["gi", ["island", "live", "sessions", "rules", "how-they-think", "doc:the-experiment"]],
     ["gd", ["doc:README", "doc:platform", "doc:scenario-format", "doc:import", "doc:getting-started", "doc:configuration", "costs", "doc:how-it-works", "doc:roadmap"]]
   ];
   function href(k) {
     if (k === "github") return "https://github.com/Theyliveinasim";
     if (k === "audit") return B + "audits/refund-desk/audit.html";
+    if (k === "audit-prison") return B + "audits/prison/audit.html";
     if (k === "use-cases") return FR ? "cas-usage.html" : "docs.html?p=use-cases";
     if (k === "prison-live") return (FR ? PAIR["platform-live"] : "platform-live") + ".html";
     if (k.indexOf("doc:") === 0) return B + "docs.html?p=" + k.slice(4);
