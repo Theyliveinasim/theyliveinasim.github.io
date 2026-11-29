@@ -36,7 +36,8 @@ links = ["office"]              # places one can go to from here (one-way; list 
 access = ["support", "manager"] # roles allowed in; leave out for everyone
 at = [0, 0]                     # optional, for the animated view only: column and row of the room on the floor plan
 size = [2, 2]                   # optional: its width and depth, in the same units
-kind = "room"                   # optional: how it is drawn: room, cell, yard, canteen, office, corridor, visiting, isolation
+kind = "room"                   # optional: how it is drawn: room, cell, yard, canteen, office, corridor, hall, visiting, isolation, showers, kitchen,
+                                # shop, library, infirmary, tv, gym, laundry, workshop
 
 [gauges.<id>]                   # custom metrics
 title = "Budget"
@@ -157,6 +158,7 @@ when_broken = ["world.breaches += 1", "hale.standing -= 1"]     # optional: effe
 # type "place":   place = ["cell_a", "cell_b"], turn = 6, by_roles = ["prisoner"] (or agents = [...])
 #                 it happens when, at the end of that turn of any day, one of them is somewhere else: a routine, a curfew, a roll call
 # type "agenda":  by_roles = ["prisoner"] (or agents = [...], or nothing for everyone): it happens when someone is not where their agenda says
+# type "place" or "agenda":  notify = ["officer"]: each time it happens, these roles are told at once who is where, and where they were expected
 
 [[events]]                      # scheduled, never random
 day = 2
