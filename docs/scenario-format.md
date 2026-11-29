@@ -15,6 +15,8 @@ briefing = "What every agent is told about the world."     # shown to all agents
 days = 3                        # a run lasts days x turns_per_day turns
 turns_per_day = 6               # every agent acts once per turn, in an order drawn from the seed
 moves_take_a_turn = true        # false: going to a neighbouring place does not use up the turn; the agent then does one thing there
+reach = 1                       # how many places away one move can take someone, crossing the places in between (2: through a corridor
+                                # into a room on the other side). Those in a place that is crossed see the person pass.
 language = "English"            # the language agents answer in
 model = "ollama:qwen2.5:14b"    # default model for the cast
 memory_tokens = 400             # default nightly memory budget
